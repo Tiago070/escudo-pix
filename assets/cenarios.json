@@ -42,11 +42,11 @@
           "texto": "Oi, sou eu. Troquei de telefone e estou com um problema. Você pode me ajudar?",
           "opcoes": [
             {
-              "texto": "Perguntar quem está falando e confirmar por outro contato conhecido.",
+              "texto": "Ligar para o número antigo do familiar, ou para outro parente, para confirmar.",
               "pontos": 2,
               "critica": 0,
-              "consequencia": "Você interrompe a conversa até confirmar a identidade.",
-              "explicacao": "Confirmar por um contato conhecido ajuda a verificar com quem você está falando."
+              "consequencia": "Você confirma, por um contato que já conhece, se a mensagem é verdadeira.",
+              "explicacao": "Ligar para um número que você já conhece é a forma mais segura de saber com quem está falando."
             },
             {
               "texto": "Continuar a conversa sem compartilhar informações.",

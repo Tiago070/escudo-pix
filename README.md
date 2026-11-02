@@ -48,9 +48,9 @@ Checkpoint da semana 2 (novembro de 2026). O documento de requisitos completo (v
 | Banco SQLite com 9 tabelas, chaves estrangeiras e restrições de domínio | Concluído |
 | Carga inicial dos cenários a partir de JSON, sem duplicar dados | Concluído (1 cenário de exemplo) |
 | Repositórios de dados (usuário, cenário, tentativa e histórico) | Concluído |
-| Testes automatizados de dados e de interface | Em andamento |
+| Testes automatizados de dados e de interface | Concluído |
 | Telas do simulador (conversa, feedback e resumo), perfil e histórico | Pendente |
-| Cálculo do resultado do cenário (RN04) | Pendente |
+| Cálculo do resultado do cenário (RN04) | Concluído |
 | Demais cenários, incluindo os legítimos | Pendente |
 | Teste com pessoas idosas | Pendente |
 

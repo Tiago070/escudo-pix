@@ -6,13 +6,19 @@ import 'data/banco.dart';
 import 'data/carga_inicial.dart';
 import 'providers/fonte_provider.dart';
 import 'screens/cenarios_screen.dart';
+import 'screens/erro_inicializacao_screen.dart';
 import 'screens/historico_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final banco = await Banco.abrir();
-  await CargaInicial(banco).carregar();
-  runApp(const MyApp());
+  try {
+    final banco = await Banco.abrir();
+    await CargaInicial(banco).carregar();
+    runApp(const MyApp());
+  } catch (erro, stackTrace) {
+    debugPrint('Falha ao inicializar o aplicativo: $erro\n$stackTrace');
+    runApp(const ErroInicializacaoScreen());
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -21,9 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => FonteProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => FonteProvider())],
       child: MaterialApp(
         title: 'Escudo Pix',
         theme: AppTheme.light,
@@ -43,10 +47,7 @@ class InicioScreen extends StatefulWidget {
 class _InicioScreenState extends State<InicioScreen> {
   int _abaSelecionada = 0;
 
-  static const List<Widget> _telas = [
-    CenariosScreen(),
-    HistoricoScreen(),
-  ];
+  static const List<Widget> _telas = [CenariosScreen(), HistoricoScreen()];
 
   @override
   Widget build(BuildContext context) {

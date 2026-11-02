@@ -1,26 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:escudo_pix/data/banco.dart';
+import 'package:sqflite/sqflite.dart';
+
 import 'package:escudo_pix/data/carga_inicial.dart';
 import 'package:escudo_pix/data/historico_repository.dart';
 
+import 'helpers/banco_teste.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-
-  setUpAll(() {
-    sqfliteFfiInit();
-  });
-
-  Future<Database> abrirBancoDeTeste() {
-    return databaseFactoryFfi.openDatabase(
-      inMemoryDatabasePath,
-      options: OpenDatabaseOptions(
-        version: Banco.versao,
-        onConfigure: Banco.configurar,
-        onCreate: Banco.criarTabelas,
-      ),
-    );
-  }
 
   test('cria todas as tabelas do esquema', () async {
     final banco = await abrirBancoDeTeste();
@@ -67,7 +54,10 @@ void main() {
     expect(await banco.query('cenario'), hasLength(1));
     expect(await banco.query('mensagem'), hasLength(2));
     expect(await banco.query('opcao'), hasLength(6));
-    expect((await banco.query('cenario')).single['titulo'], 'Título já existente');
+    expect(
+      (await banco.query('cenario')).single['titulo'],
+      'Título já existente',
+    );
   });
 
   test('rejeita violações de chave estrangeira e de CHECK', () async {

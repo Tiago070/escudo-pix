@@ -2,6 +2,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models/cenario.dart';
 import '../models/cenario_completo.dart';
+import '../models/cenario_resumo.dart';
 import '../models/mensagem.dart';
 import '../models/mensagem_com_opcoes.dart';
 import '../models/opcao.dart';
@@ -13,19 +14,24 @@ class CenarioRepository {
 
   final Database banco;
 
-  Future<Map<String, List<String>>> listarPorTema() async {
+  Future<Map<String, List<CenarioResumo>>> listarPorTema() async {
     final registros = await banco.rawQuery('''
-      SELECT tipo_golpe.tema AS tema, cenario.titulo AS titulo
+      SELECT cenario.id AS id, tipo_golpe.tema AS tema, cenario.titulo AS titulo
       FROM cenario
       INNER JOIN tipo_golpe ON tipo_golpe.id = cenario.tipo_golpe_id
       ORDER BY tipo_golpe.tema, cenario.titulo
     ''');
-    final porTema = <String, List<String>>{};
+    final porTema = <String, List<CenarioResumo>>{};
     for (final registro in registros) {
       final tema = registro['tema'] as String;
-      porTema.putIfAbsent(tema, () => <String>[]).add(
-        registro['titulo'] as String,
-      );
+      porTema
+          .putIfAbsent(tema, () => <CenarioResumo>[])
+          .add(
+            CenarioResumo(
+              id: registro['id'] as int,
+              titulo: registro['titulo'] as String,
+            ),
+          );
     }
     return porTema;
   }

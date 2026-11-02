@@ -1,5 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
+import '../core/resultado_cenario.dart';
+
 class TentativaRepository {
   const TentativaRepository(this.banco);
 
@@ -60,31 +62,18 @@ class TentativaRepository {
         ''',
         [tentativaId, mensagemId],
       );
-      if (escolhasExistentes.isEmpty) {
-        await transacao.insert('escolha', {
-          'tentativa_id': tentativaId,
-          'opcao_id': opcaoId,
-        });
-      } else {
-        await transacao.update(
-          'escolha',
-          {'opcao_id': opcaoId},
-          where: 'id = ?',
-          whereArgs: [escolhasExistentes.first['id']],
-        );
+      if (escolhasExistentes.isNotEmpty) {
+        throw StateError('Esta etapa já foi respondida.');
       }
+      await transacao.insert('escolha', {
+        'tentativa_id': tentativaId,
+        'opcao_id': opcaoId,
+      });
     });
   }
 
-  Future<void> concluir({
-    required int tentativaId,
-    required int resultado,
-  }) async {
-    if (resultado < 0 || resultado > 2) {
-      throw ArgumentError.value(resultado, 'resultado');
-    }
-
-    await banco.transaction((transacao) async {
+  Future<ResultadoCenario> concluir({required int tentativaId}) {
+    return banco.transaction((transacao) async {
       final tentativas = await transacao.query(
         'tentativa',
         columns: ['cenario_id', 'concluida'],
@@ -126,29 +115,58 @@ class TentativaRepository {
         throw StateError('É necessário registrar uma escolha em cada etapa.');
       }
 
+      final escolhasCriticas = await transacao.rawQuery(
+        '''
+        SELECT COUNT(*) AS escolhas_criticas
+        FROM escolha
+        INNER JOIN opcao ON opcao.id = escolha.opcao_id
+        WHERE escolha.tentativa_id = ? AND opcao.critica = 1
+        ''',
+        [tentativaId],
+      );
+      final resultado = calcularResultado(
+        pontosObtidos: pontos.first['pontos'] as int,
+        etapas: etapas,
+        houveEscolhaCritica:
+            (escolhasCriticas.first['escolhas_criticas'] as int) > 0,
+      );
+
       await transacao.update(
         'tentativa',
         {
           'concluida': 1,
           'pontos_obtidos': pontos.first['pontos'] as int,
           'pontos_maximos': etapas * 2,
-          'resultado': resultado,
+          'resultado': resultado.valor,
         },
         where: 'id = ?',
         whereArgs: [tentativaId],
       );
+      return resultado;
     });
   }
 
   Future<void> abandonar(int tentativaId) async {
-    final atualizadas = await banco.update(
-      'tentativa',
-      {'concluida': 0, 'resultado': null},
-      where: 'id = ?',
-      whereArgs: [tentativaId],
-    );
-    if (atualizadas == 0) {
-      throw StateError('Tentativa não encontrada.');
-    }
+    await banco.transaction((transacao) async {
+      final tentativas = await transacao.query(
+        'tentativa',
+        columns: ['concluida'],
+        where: 'id = ?',
+        whereArgs: [tentativaId],
+        limit: 1,
+      );
+      if (tentativas.isEmpty) {
+        throw StateError('Tentativa não encontrada.');
+      }
+      if (tentativas.first['concluida'] == 1) {
+        throw StateError('Não é possível abandonar uma tentativa concluída.');
+      }
+      await transacao.update(
+        'tentativa',
+        {'concluida': 0, 'resultado': null},
+        where: 'id = ? AND concluida = 0',
+        whereArgs: [tentativaId],
+      );
+    });
   }
 }
