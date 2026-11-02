@@ -2,7 +2,7 @@
 
 **Simulador educativo de prevenção a golpes digitais para o público idoso**
 
-Documento de requisitos de software (versão 2), elaborado para a disciplina de Programação para Dispositivos Móveis do curso de Bacharelado em Sistemas de Informação do Instituto Federal Goiano, Campus Ceres.
+Aplicativo móvel em Flutter, 100% offline, em que a pessoa idosa lê uma conversa simulada, escolhe como reagir a uma tentativa de golpe e aprende os sinais de alerta, com o histórico salvo em SQLite no próprio aparelho. Projeto da disciplina de Programação para Dispositivos Móveis do curso de Bacharelado em Sistemas de Informação do Instituto Federal Goiano, Campus Ceres.
 
 - **Autores:** Tiago Cardoso Ferreira, Felipe Ramos Silva Reis e Luanna Fernandes da Silva
 - **Docente:** Paulo César Melo
@@ -10,6 +10,10 @@ Documento de requisitos de software (versão 2), elaborado para a disciplina de 
 
 ## Sumário
 
+- [Estado atual](#estado-atual)
+- [Como executar](#como-executar)
+- [Estrutura do projeto](#estrutura-do-projeto)
+  - [Como adicionar um cenário](#como-adicionar-um-cenário)
 - [1 INTRODUÇÃO](#1-introdução)
   - [1.1 Contexto](#11-contexto)
   - [1.2 Objetivos](#12-objetivos)
@@ -32,6 +36,67 @@ Documento de requisitos de software (versão 2), elaborado para a disciplina de 
   - [8.2 Pendências](#82-pendências)
 - [9 CRONOGRAMA PRELIMINAR](#9-cronograma-preliminar)
 - [REFERÊNCIAS](#referências)
+
+## Estado atual
+
+Checkpoint da semana 2 (novembro de 2026). O documento de requisitos completo (versão 2) está nas seções 1 a 9 deste README.
+
+| Entrega | Situação |
+|---------|----------|
+| Documento de requisitos (versão 2) | Concluído |
+| Estrutura do projeto Flutter, tema acessível e navegação por abas | Concluído (as telas ainda são provisórias) |
+| Banco SQLite com 9 tabelas, chaves estrangeiras e restrições de domínio | Concluído |
+| Carga inicial dos cenários a partir de JSON, sem duplicar dados | Concluído (1 cenário de exemplo) |
+| Repositórios de dados (usuário, cenário, tentativa e histórico) | Concluído |
+| Testes automatizados de dados e de interface | Em andamento |
+| Telas do simulador (conversa, feedback e resumo), perfil e histórico | Pendente |
+| Cálculo do resultado do cenário (RN04) | Pendente |
+| Demais cenários, incluindo os legítimos | Pendente |
+| Teste com pessoas idosas | Pendente |
+
+## Como executar
+
+**Pré-requisitos:** Flutter SDK estável (Dart compatível com `^3.13.5`, conforme o `pubspec.yaml`) e um emulador ou aparelho Android com depuração USB.
+
+```bash
+flutter pub get      # baixa as dependências
+flutter run          # executa no emulador ou aparelho Android
+flutter analyze      # análise estática
+flutter test         # testes automatizados
+```
+
+O aplicativo funciona sem internet. O banco `escudo_pix.db` é criado na primeira execução e os cenários são carregados do arquivo `assets/cenarios.json`.
+
+## Estrutura do projeto
+
+```text
+lib/
+  core/          tema acessível (app_theme.dart)
+  data/          banco, carga inicial e repositórios
+  models/        uma classe por tabela, com fromMap e toMap
+  providers/     estado da escala de fonte
+  screens/       telas (provisórias: Cenários e Histórico)
+  widgets/       BotaoPrincipal e SeloTreino
+  main.dart      abertura do banco, carga inicial e navegação por abas
+assets/
+  cenarios.json  tipos de golpe, sinais de alerta e cenários
+test/            testes de dados e de interface
+```
+
+### Como adicionar um cenário
+
+Os cenários são dados, não código (RNF08). Para incluir um novo, basta acrescentá-lo a `assets/cenarios.json` com um `codigo` ainda inexistente, e ele é inserido na próxima abertura do aplicativo. Os cenários já existentes não são alterados.
+
+```text
+cenarios[]
+  codigo, tipo_golpe (codigo de um tipo existente), titulo (neutro),
+  eh_legitimo (0 ou 1), dificuldade, explicacao_final,
+  sinais[] (codigos de sinais de alerta),
+  mensagens[]
+    ordem, remetente, texto,
+    opcoes[]
+      texto, pontos (0 a 2), critica (0 ou 1), consequencia, explicacao
+```
 
 ## 1 INTRODUÇÃO
 
