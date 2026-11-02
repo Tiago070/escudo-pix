@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_theme.dart';
+import 'data/banco.dart';
+import 'data/carga_inicial.dart';
 import 'providers/fonte_provider.dart';
 import 'screens/cenarios_screen.dart';
 import 'screens/historico_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final banco = await Banco.abrir();
+  await CargaInicial(banco).carregar();
   runApp(const MyApp());
 }
 
