@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:sqflite/sqflite.dart';
 
 import 'core/app_theme.dart';
 import 'data/banco.dart';
@@ -14,7 +15,7 @@ Future<void> main() async {
   try {
     final banco = await Banco.abrir();
     await CargaInicial(banco).carregar();
-    runApp(const MyApp());
+    runApp(MyApp(banco: banco));
   } catch (erro, stackTrace) {
     debugPrint('Falha ao inicializar o aplicativo: $erro\n$stackTrace');
     runApp(const ErroInicializacaoScreen());
@@ -22,12 +23,17 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key, required this.banco});
+
+  final Database banco;
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [ChangeNotifierProvider(create: (_) => FonteProvider())],
+      providers: [
+        Provider<Database>.value(value: banco),
+        ChangeNotifierProvider(create: (_) => FonteProvider()),
+      ],
       child: MaterialApp(
         title: 'Escudo Pix',
         theme: AppTheme.light,
@@ -47,12 +53,12 @@ class InicioScreen extends StatefulWidget {
 class _InicioScreenState extends State<InicioScreen> {
   int _abaSelecionada = 0;
 
-  static const List<Widget> _telas = [CenariosScreen(), HistoricoScreen()];
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _telas[_abaSelecionada],
+      body: _abaSelecionada == 0
+          ? const CenariosScreen()
+          : const HistoricoScreen(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _abaSelecionada,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,

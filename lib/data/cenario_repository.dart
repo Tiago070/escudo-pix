@@ -14,13 +14,28 @@ class CenarioRepository {
 
   final Database banco;
 
-  Future<Map<String, List<CenarioResumo>>> listarPorTema() async {
-    final registros = await banco.rawQuery('''
-      SELECT cenario.id AS id, tipo_golpe.tema AS tema, cenario.titulo AS titulo
+  Future<Map<String, List<CenarioResumo>>> listarPorTema({
+    required int? usuarioId,
+  }) async {
+    final registros = await banco.rawQuery(
+      '''
+      SELECT
+        cenario.id AS id,
+        tipo_golpe.tema AS tema,
+        cenario.titulo AS titulo,
+        CASE WHEN EXISTS (
+          SELECT 1
+          FROM tentativa
+          WHERE tentativa.cenario_id = cenario.id
+            AND tentativa.usuario_id = ?
+            AND tentativa.concluida = 1
+        ) THEN 1 ELSE 0 END AS concluido
       FROM cenario
       INNER JOIN tipo_golpe ON tipo_golpe.id = cenario.tipo_golpe_id
       ORDER BY tipo_golpe.tema, cenario.titulo
-    ''');
+    ''',
+      [usuarioId],
+    );
     final porTema = <String, List<CenarioResumo>>{};
     for (final registro in registros) {
       final tema = registro['tema'] as String;
@@ -30,6 +45,7 @@ class CenarioRepository {
             CenarioResumo(
               id: registro['id'] as int,
               titulo: registro['titulo'] as String,
+              concluido: (registro['concluido'] as int) == 1,
             ),
           );
     }
