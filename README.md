@@ -1,91 +1,759 @@
-# Escudo Pix
+# ESCUDO PIX: SIMULADOR EDUCATIVO DE PREVENÇÃO A GOLPES DIGITAIS PARA PESSOAS IDOSAS
 
-**Simulador educativo de prevenção a golpes digitais para o público idoso**
+*Documentação Técnica e de Planejamento do Projeto*
 
-Aplicativo móvel em Flutter, 100% offline, em que a pessoa idosa lê uma conversa simulada, escolhe como reagir a uma tentativa de golpe e aprende os sinais de alerta, com o histórico salvo em SQLite no próprio aparelho. Projeto da disciplina de Programação para Dispositivos Móveis do curso de Bacharelado em Sistemas de Informação do Instituto Federal Goiano, Campus Ceres.
+**Instituto Federal Goiano, Campus Ceres**
+Bacharelado em Sistemas de Informação
 
-- **Autores:** Tiago Cardoso Ferreira, Felipe Ramos Silva Reis e Luanna Fernandes da Silva
-- **Docente:** Paulo César Melo
-- **Local e ano:** Ceres, GO, 2026
+**Autores:** Tiago Cardoso Ferreira, Felipe Ramos Silva Reis e Luanna Fernandes da Silva
+
+> Projeto final da disciplina de Programação para Dispositivos Móveis, sob orientação do Prof. Paulo César Melo.
+
+Ceres - GO, 2026
+
+---
 
 ## Sumário
 
-- [Estado atual](#estado-atual)
-- [Como executar](#como-executar)
-- [Estrutura do projeto](#estrutura-do-projeto)
-  - [Como adicionar um cenário](#como-adicionar-um-cenário)
-- [1 INTRODUÇÃO](#1-introdução)
+- [1 DESCRIÇÃO DO PROBLEMA](#1-descrição-do-problema)
   - [1.1 Contexto](#11-contexto)
-  - [1.2 Objetivos](#12-objetivos)
-  - [1.3 Escopo do produto](#13-escopo-do-produto)
-  - [1.4 Definições e siglas](#14-definições-e-siglas)
-- [2 DESCRIÇÃO GERAL](#2-descrição-geral)
-  - [2.1 Perspectiva do produto](#21-perspectiva-do-produto)
-  - [2.2 Usuários](#22-usuários)
-  - [2.3 Restrições](#23-restrições)
-  - [2.4 Premissas e dependências](#24-premissas-e-dependências)
-- [3 REQUISITOS FUNCIONAIS](#3-requisitos-funcionais)
-- [4 REQUISITOS NÃO FUNCIONAIS](#4-requisitos-não-funcionais)
-- [5 REGRAS DE NEGÓCIO](#5-regras-de-negócio)
-- [6 MODELO DE DADOS](#6-modelo-de-dados)
-  - [6.1 Entidades](#61-entidades)
-  - [6.2 Integridade e carga de dados](#62-integridade-e-carga-de-dados)
-- [7 TELAS E FLUXO DE NAVEGAÇÃO](#7-telas-e-fluxo-de-navegação)
-- [8 RISCOS E PENDÊNCIAS](#8-riscos-e-pendências)
-  - [8.1 Riscos](#81-riscos)
+  - [1.2 Problema central](#12-problema-central)
+  - [1.3 Objetivos](#13-objetivos)
+  - [1.4 Justificativa](#14-justificativa)
+- [2 ANÁLISE DO PROBLEMA](#2-análise-do-problema)
+  - [2.1 Golpes por mensagem e o público idoso](#21-golpes-por-mensagem-e-o-público-idoso)
+  - [2.2 Evidências da literatura e limites da abordagem](#22-evidências-da-literatura-e-limites-da-abordagem)
+  - [2.3 Premissas e dependências](#23-premissas-e-dependências)
+- [3 ESCOPO DO PROJETO](#3-escopo-do-projeto)
+  - [3.1 Dentro do escopo](#31-dentro-do-escopo)
+  - [3.2 Fora do escopo](#32-fora-do-escopo)
+- [4 ENTREGÁVEIS DO PROJETO](#4-entregáveis-do-projeto)
+- [5 ESTRUTURA ANALÍTICA DO PROJETO (EAP)](#5-estrutura-analítica-do-projeto-eap)
+- [6 CRONOGRAMA](#6-cronograma)
+  - [6.1 Marcos do projeto](#61-marcos-do-projeto)
+- [7 RECURSOS DO PROJETO](#7-recursos-do-projeto)
+  - [7.1 Equipe](#71-equipe)
+  - [7.2 Ferramentas e tecnologias](#72-ferramentas-e-tecnologias)
+  - [7.3 Prazos e ritos de acompanhamento](#73-prazos-e-ritos-de-acompanhamento)
+- [8 PLANO DE RISCOS E PENDÊNCIAS](#8-plano-de-riscos-e-pendências)
+  - [8.1 Registro de riscos](#81-registro-de-riscos)
   - [8.2 Pendências](#82-pendências)
-- [9 CRONOGRAMA PRELIMINAR](#9-cronograma-preliminar)
+- [9 REQUISITOS FUNCIONAIS](#9-requisitos-funcionais)
+  - [9.1 Módulo 1: Perfil do usuário](#91-módulo-1-perfil-do-usuário)
+  - [9.2 Módulo 2: Cenários e simulação](#92-módulo-2-cenários-e-simulação)
+  - [9.3 Módulo 3: Registro e histórico](#93-módulo-3-registro-e-histórico)
+  - [9.4 Módulo 4: Apoio ao aprendizado e acessibilidade](#94-módulo-4-apoio-ao-aprendizado-e-acessibilidade)
+- [10 REQUISITOS NÃO FUNCIONAIS](#10-requisitos-não-funcionais)
+  - [10.1 Acessibilidade e usabilidade](#101-acessibilidade-e-usabilidade)
+  - [10.2 Privacidade e segurança do conteúdo](#102-privacidade-e-segurança-do-conteúdo)
+  - [10.3 Disponibilidade, desempenho e portabilidade](#103-disponibilidade-desempenho-e-portabilidade)
+  - [10.4 Manutenibilidade e qualidade](#104-manutenibilidade-e-qualidade)
+- [11 REGRAS DE NEGÓCIO](#11-regras-de-negócio)
+- [12 MODELO DE DADOS](#12-modelo-de-dados)
+  - [12.1 Visão geral](#121-visão-geral)
+  - [12.2 Entidades e atributos](#122-entidades-e-atributos)
+  - [12.3 Relacionamentos](#123-relacionamentos)
+  - [12.4 Integridade e carga de dados](#124-integridade-e-carga-de-dados)
+- [13 ARQUITETURA DO SOFTWARE](#13-arquitetura-do-software)
+  - [13.1 Padrão arquitetural em camadas](#131-padrão-arquitetural-em-camadas)
+  - [13.2 Estrutura de diretórios](#132-estrutura-de-diretórios)
+  - [13.3 Fluxo de um treino](#133-fluxo-de-um-treino)
+  - [13.4 Decisões de projeto](#134-decisões-de-projeto)
+- [14 TELAS E FLUXO DE NAVEGAÇÃO](#14-telas-e-fluxo-de-navegação)
+- [15 PLANO DE TESTES E VALIDAÇÃO](#15-plano-de-testes-e-validação)
+  - [15.1 Estratégia](#151-estratégia)
+  - [15.2 Casos de teste planejados](#152-casos-de-teste-planejados)
+  - [15.3 Validação com pessoas idosas](#153-validação-com-pessoas-idosas)
+  - [15.4 Critérios de aceitação da versão final](#154-critérios-de-aceitação-da-versão-final)
+- [16 ACOMPANHAMENTO, CONTROLE DE MUDANÇAS E ENCERRAMENTO](#16-acompanhamento-controle-de-mudanças-e-encerramento)
+  - [16.1 Acompanhamento](#161-acompanhamento)
+  - [16.2 Controle de mudanças](#162-controle-de-mudanças)
+  - [16.3 Encerramento](#163-encerramento)
 - [REFERÊNCIAS](#referências)
 
-## Estado atual
+---
 
-Checkpoint da semana 2 (novembro de 2026). O documento de requisitos completo (versão 2) está nas seções 1 a 9 deste README.
+## 1 DESCRIÇÃO DO PROBLEMA
 
-| Entrega | Situação |
-|---------|----------|
-| Documento de requisitos (versão 2) | Concluído |
-| Estrutura do projeto Flutter, tema acessível e navegação por abas | Concluído (as telas ainda são provisórias) |
-| Banco SQLite com 9 tabelas, chaves estrangeiras e restrições de domínio | Concluído |
-| Carga inicial dos cenários a partir de JSON, sem duplicar dados | Concluído (1 cenário de exemplo) |
-| Repositórios de dados (usuário, cenário, tentativa e histórico) | Concluído |
-| Testes automatizados de dados e de interface | Concluído |
-| Telas do simulador (conversa, feedback e resumo), perfil e histórico | Pendente |
-| Cálculo do resultado do cenário (RN04) | Concluído |
-| Demais cenários, incluindo os legítimos | Pendente |
-| Teste com pessoas idosas | Pendente |
+Este documento reúne a documentação técnica e de planejamento do Escudo Pix, aplicativo móvel educativo que será desenvolvido na disciplina de Programação para Dispositivos Móveis do curso de Bacharelado em Sistemas de Informação do Instituto Federal Goiano, Campus Ceres. Como o desenvolvimento ainda será realizado, o texto descreve o que será construído, de que forma e em que prazo, sem relatar resultados. Os requisitos aqui consolidados correspondem à versão 2 do documento de requisitos mantido no arquivo README do repositório do projeto, que permanece como fonte única de referência em caso de divergência.
 
-## Como executar
+### 1.1 Contexto
 
-**Pré-requisitos:** Flutter SDK estável (Dart compatível com `^3.13.5`, conforme o `pubspec.yaml`) e um emulador ou aparelho Android com depuração USB.
+Golpes aplicados por meios digitais, sobretudo por mensagens de texto e aplicativos de conversa, tornaram-se um problema de grande escala no Brasil. O 20º Anuário Brasileiro de Segurança Pública registrou 2.261.055 ocorrências de estelionato em 2025, número que reúne fraudes tradicionais e eletrônicas e que mantém esse crime como o principal delito patrimonial do país (FÓRUM BRASILEIRO DE SEGURANÇA PÚBLICA, 2026).
 
-```bash
-flutter pub get      # baixa as dependências
-flutter run          # executa no emulador ou aparelho Android
-flutter analyze      # análise estática
-flutter test         # testes automatizados
+Ao mesmo tempo, a pessoa idosa está cada vez mais presente no ambiente digital. Em 2025, 74,5% das pessoas com 60 anos ou mais utilizaram a internet no Brasil, e o telefone celular foi o principal meio de acesso entre os usuários de 10 anos ou mais (IBGE, 2026). O Estatuto da Pessoa Idosa define como pessoa idosa aquela com idade igual ou superior a 60 anos (BRASIL, 2003), critério adotado neste projeto para delimitar o público-alvo.
+
+Considera-se, como hipótese a ser validada em testes com usuários, que parte desse público tem familiaridade variável com tecnologia e, por isso, está exposta a abordagens que exploram urgência, medo e confiança em familiares ou instituições. Propõe-se, então, uma abordagem educativa: o usuário lê uma conversa simulada, escolhe como reagir e aprende a reconhecer os sinais de alerta em um ambiente seguro, sem que o aplicativo acesse as conversas reais da pessoa. O Escudo Pix será desenvolvido em Flutter, funcionará integralmente sem internet e guardará o histórico do usuário em banco SQLite no próprio aparelho.
+
+### 1.2 Problema central
+
+Como ajudar pessoas idosas a reconhecer e a reagir de forma adequada a tentativas de golpe por mensagem, por meio de prática simulada, acessível e privada, sem depender de conexão com a internet e sem acessar as conversas reais do usuário?
+
+**Quadro 1 - Dimensões do problema central**
+
+| **Dimensão**                                  | **Manifestação do problema**                                                                                                                               |
+|-----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Exposição ao golpe**                        | Mensagens que simulam familiares, bancos, benefícios e cobranças exploram urgência, medo e confiança.                                                      |
+| **Aprendizagem**                              | Materiais apenas informativos permitem a leitura, mas não oferecem prática de decisão com retorno imediato (premissa do grupo, a validar).                 |
+| **Acessibilidade**                            | Fontes pequenas, áreas de toque reduzidas e navegação complexa podem afastar o público idoso.                                                              |
+| **Privacidade**                               | Analisar mensagens reais exigiria acesso a dados pessoais, o que é inviável por restrições dos sistemas operacionais móveis e por questões de privacidade. |
+| **Distinção entre golpe e mensagem legítima** | Sem exemplos de contraste, o usuário pode passar a desconfiar de toda mensagem recebida (RF09).                                                            |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 1.3 Objetivos
+
+O objetivo geral é desenvolver um aplicativo móvel em Flutter que simule cenários de golpes digitais por mensagens, para a educação de pessoas idosas, com funcionamento offline e registro de desempenho em SQLite. Os objetivos específicos são:
+
+1. simular cenários de golpe e de comunicação legítima por meio de conversas em etapas, com opções de reação;
+
+2. informar, a cada escolha, a consequência da ação e uma explicação em linguagem simples;
+
+3. calcular o resultado de cada cenário por uma regra explícita e verificável (RN04);
+
+4. registrar as tentativas e o desempenho do usuário no próprio dispositivo;
+
+5. atender a critérios de acessibilidade para pessoas idosas quanto a fonte, contraste e área de toque;
+
+6. validar o aplicativo com ao menos três pessoas idosas antes da entrega final.
+
+### 1.4 Justificativa
+
+1. **Relevância social.** O crescimento do estelionato e a presença cada vez maior de pessoas idosas na internet (seção 1.1) tornam relevante um recurso de prevenção voltado a esse público.
+
+2. **Plausibilidade da abordagem.** Estudos sobre phishing sugerem que a educação e a prática interativa podem ajudar as pessoas a reconhecer fraudes (seção 2.2). Esses estudos tratam de e-mails e sites, e não de aplicativos de mensagem, de modo que servem como indício, e não como comprovação do efeito do Escudo Pix.
+
+3. **Privacidade e viabilidade técnica.** O funcionamento offline e o uso exclusivo de cenários fictícios evitam a coleta de dados pessoais reais, em consonância com os princípios da finalidade e da necessidade previstos na Lei Geral de Proteção de Dados Pessoais (BRASIL, 2018).
+
+4. **Valor acadêmico.** O projeto aplica, em um problema real, os conteúdos da disciplina: desenvolvimento em Flutter e Dart, gerenciamento de estado com Provider, persistência em SQLite e testes automatizados.
+
+5. **Sustentabilidade do conteúdo.** Os cenários serão tratados como dados, e não como código (RNF08), o que permitirá ampliar o conteúdo sem alterar o aplicativo.
+
+## 2 ANÁLISE DO PROBLEMA
+
+### 2.1 Golpes por mensagem e o público idoso
+
+O aplicativo abordará quatro tipos de golpe aplicados por mensagem: falso parente, falsa central bancária, benefício ou INSS falso e cobrança ou boleto falso. Na lista de cenários, cada tipo será representado por um tema neutro, para que o título não revele se a situação é golpe ou comunicação legítima (RN08). O Quadro 2 apresenta uma relação preliminar de sinais de alerta, que será refinada na redação dos cenários a partir de cartilhas e materiais públicos sobre golpes digitais.
+
+**Quadro 2 - Tipos de golpe, temas neutros e sinais de alerta preliminares**
+
+| **Tipo de golpe**            | **Tema exibido na lista** | **Sinais de alerta preliminares**                                                      | **Orientação central**                                        |
+|------------------------------|---------------------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------|
+| **Falso parente**            | Mensagens de familiares   | Número desconhecido que se diz de um familiar; pedido de dinheiro com urgência.        | Ligar para o familiar no número conhecido antes de agir.      |
+| **Falsa central bancária**   | Mensagens do banco        | Urgência; pedido de código de verificação ou de senha; link suspeito.                  | Confirmar por canal oficial do banco; nunca informar códigos. |
+| **Benefício ou INSS falso**  | Mensagens de benefícios   | Link para “regularizar” o benefício; pedido de dados pessoais; prazo curto.            | Consultar o benefício somente por canais oficiais.            |
+| **Cobrança ou boleto falso** | Mensagens de cobranças    | Cobrança desconhecida; boleto ou link de pagamento inesperado; ameaça de consequência. | Confirmar a cobrança com a empresa por contato oficial.       |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+As orientações seguem a regra de negócio RN06: priorizar a confirmação da informação por um canal oficial ou por contato direto com a pessoa envolvida. Os cenários legítimos, por sua vez, servirão de contraste para que o usuário não passe a desconfiar de toda mensagem recebida (RF09).
+
+### 2.2 Evidências da literatura e limites da abordagem
+
+Gavett et al. (2017) compararam adultos jovens e idosos quanto à desconfiança diante de tentativas de phishing e observaram que, entre os idosos, o conhecimento prévio sobre phishing ajudou a explicar se a pessoa desconfiava ou não dos ataques. Os autores concluem que intervenções educativas simples podem ser eficazes para reduzir a vulnerabilidade, o que oferece uma base plausível para um aplicativo de treino.
+
+Sheng et al. (2007) avaliaram um jogo educativo, o Anti-Phishing Phil, e verificaram que os participantes que o jogaram identificaram melhor sites fraudulentos do que os que leram um tutorial ou materiais on-line já existentes. Esse resultado oferece um indício a favor de uma simulação com escolhas e retorno imediato, em vez de um texto meramente informativo.
+
+Esses trabalhos, porém, tratam de e-mails e sites, e não de mensagens em aplicativos de conversa, e não permitem afirmar que o Escudo Pix reduzirá golpes reais. Por isso, o projeto limita o seu objetivo ao desempenho em cenários simulados e trata suas premissas como hipóteses, conforme o Quadro 3.
+
+**Quadro 3 - Hipóteses do projeto e forma de validação**
+
+| **ID** | **Hipótese**                                                                                                 | **Como será validada**                                                                                                            |
+|--------|--------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| **H1** | A prática simulada com retorno imediato ajuda a reconhecer sinais de alerta melhor do que a leitura passiva. | Observação do desempenho e das reações de ao menos três pessoas idosas, sem grupo de controle; o resultado não será generalizado. |
+| **H2** | Fonte mínima de 18 sp, contraste de 4,5:1 e botões de 48 dp permitem leitura e toque confortáveis.           | Teste de usabilidade com pessoas idosas e verificação do tema (RNF01 e RNF02).                                                    |
+| **H3** | Os limites de 50% e 80% da RN04 classificam adequadamente o desempenho.                                      | Análise dos resultados obtidos nos testes com usuários e ajuste, se necessário.                                                   |
+| **H4** | O público tem familiaridade variável com tecnologia e eventuais limitações visuais e motoras.                | Registro informal do perfil dos participantes nos testes.                                                                         |
+| **H5** | Cenários legítimos reduzem a desconfiança excessiva.                                                         | Análise das escolhas feitas nos cenários legítimos (RN10).                                                                        |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 2.3 Premissas e dependências
+
+1. o docente não exigiu o uso de API nem de autenticação, de modo que o aplicativo funcionará de forma autônoma e offline;
+
+2. os cenários serão elaborados pela equipe com base em fontes públicas sobre golpes digitais;
+
+3. o protótipo de telas em HTML é referência visual e de textos e, em caso de divergência com este documento ou com o README, prevalece o documento de requisitos;
+
+4. haverá acesso a pessoas idosas para a validação do aplicativo.
+
+## 3 ESCOPO DO PROJETO
+
+### 3.1 Dentro do escopo
+
+1. **Simulador de cenários:** conversa simulada em etapas, com duas a quatro opções por etapa em ordem aleatória, consequência e explicação após cada escolha, e resumo final com resultado, classificação, sinais de alerta e orientação para a situação real;
+
+2. **Conteúdo:** cenários para os quatro tipos de golpe e cenários legítimos de contraste, armazenados em arquivo JSON incluído no aplicativo;
+
+3. **Persistência local:** banco SQLite com nove tabelas, chaves estrangeiras ativas e restrições de domínio, com registro de tentativas, histórico e desempenho por tipo de golpe;
+
+4. **Perfil local simples:** nome ou apelido, sem senha;
+
+5. **Acessibilidade:** fonte mínima de 18 sp, contraste mínimo de 4,5:1, botões de ao menos 48 dp, aviso de treino em todas as telas de simulação e tema apenas claro nesta versão;
+
+6. **Recursos desejáveis e opcionais, conforme o prazo:** refazer cenário, consulta rápida por tipo de golpe, ajuste do tamanho da fonte, revisão de erros e dificuldade progressiva;
+
+7. **Documentação técnica:** requisitos, regras de negócio, modelo de dados, arquitetura, telas, plano de testes e README do repositório.
+
+### 3.2 Fora do escopo
+
+1. a leitura automática de mensagens do dispositivo;
+
+2. a análise de textos ou mensagens reais fornecidos pelo usuário, que poderá ser considerada em versões futuras;
+
+3. o uso de aprendizado de máquina;
+
+4. a autenticação com senha;
+
+5. a sincronização com serviços em nuvem e qualquer servidor ou API;
+
+6. o envio de notificações;
+
+7. a integração real com contatos ou com o recurso de chamadas do dispositivo;
+
+8. o suporte a iOS, que é desejável apenas se não comprometer o prazo.
+
+A leitura de mensagens reais foi descartada por restrições de acesso impostas pelos sistemas operacionais móveis e por questões de privacidade.
+
+## 4 ENTREGÁVEIS DO PROJETO
+
+Os entregáveis seguem o formato de apresentações semanais de andamento ao docente, com uma entrega demonstrável em cada semana e a entrega final na primeira semana de dezembro de 2026.
+
+**Quadro 4 - Entregáveis do projeto**
+
+| **Entregável**                             | **Descrição**                                                                                                                    | **Entrega** |
+|--------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|-------------|
+| **Documento de requisitos**                | Requisitos funcionais e não funcionais, regras de negócio, modelo de dados, telas, riscos e cronograma.                          | Semana 1    |
+| **Protótipo e modelo de dados**            | Protótipo de telas em HTML como referência visual e diagrama entidade-relacionamento em notação pé de galinha.                   | Semana 2    |
+| **Estrutura do projeto e camada de dados** | Projeto Flutter em camadas, tema acessível, banco SQLite com carga inicial por JSON e repositórios.                              | Semana 2    |
+| **Simulador funcional parcial**            | Perfil, lista de cenários, conversa, feedback, resumo, cálculo do resultado (RN04) e saída do treino, com os primeiros cenários. | Semana 3    |
+| **Histórico e conteúdo completo**          | Registro de tentativas, histórico e desempenho por tipo de golpe; demais cenários, incluindo os legítimos.                       | Semana 4    |
+| **Versão para testes**                     | Ajustes de acessibilidade, consulta rápida, ajuste de fonte e testes com pessoas idosas.                                         | Semana 5    |
+| **Versão final**                           | Aplicativo Android executável, correções, documentação final e apresentação.                                                     | Semana 6    |
+| **Código-fonte e README**                  | Repositório versionado, com o documento de requisitos e as instruções de execução.                                               | Contínua    |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 5 ESTRUTURA ANALÍTICA DO PROJETO (EAP)
+
+A EAP decompõe o projeto em pacotes de trabalho, de modo a organizar as entregas, os responsáveis e os prazos (PROJECT MANAGEMENT INSTITUTE, 2017). A Figura 1 apresenta a estrutura em dois níveis, e o Quadro 5 detalha os pacotes com responsável e semana prevista. A atribuição segue a divisão definida pelo grupo (telas: Luanna; banco de dados: Felipe; requisitos: Tiago); os pacotes sem responsável único serão distribuídos nas reuniões semanais.
+
+**Figura 1 - Estrutura analítica do projeto Escudo Pix**
+
+```mermaid
+flowchart LR
+  R["1.0 ESCUDO PIX<br/>Projeto completo"]
+  G1["1.1 Gestão e requisitos<br/>1.1.1 Documento de requisitos<br/>1.1.2 Planejamento e quadro kanban<br/>1.1.3 Acompanhamento e apresentações semanais"]
+  G2["1.2 Modelagem e dados<br/>1.2.1 Modelo de dados e DER<br/>1.2.2 Banco SQLite e carga inicial por JSON<br/>1.2.3 Repositórios de dados"]
+  G3["1.3 Interface e simulador<br/>1.3.1 Tema acessível e navegação<br/>1.3.2 Telas Perfil, Cenários e Conversa<br/>1.3.3 Feedback, Resumo, saída do treino e RN04"]
+  G4["1.4 Conteúdo<br/>1.4.1 Cenários de golpe<br/>1.4.2 Cenários legítimos<br/>1.4.3 Revisão cruzada dos textos"]
+  G5["1.5 Histórico e apoio ao aprendizado<br/>1.5.1 Histórico e desempenho por tipo<br/>1.5.2 Consulta rápida<br/>1.5.3 Ajuste do tamanho da fonte"]
+  G6["1.6 Testes e validação<br/>1.6.1 Testes automatizados<br/>1.6.2 Verificação de acessibilidade<br/>1.6.3 Teste com pessoas idosas"]
+  G7["1.7 Entrega e apresentação<br/>1.7.1 Correções finais<br/>1.7.2 Documentação final<br/>1.7.3 Apresentação final"]
+  R --> G1
+  R --> G2
+  R --> G3
+  R --> G4
+  R --> G5
+  R --> G6
+  R --> G7
 ```
 
-O aplicativo funciona sem internet. O banco `escudo_pix.db` é criado na primeira execução e os cenários são carregados do arquivo `assets/cenarios.json`.
+*Fonte: Elaborado pelos autores (2026).*
 
-## Estrutura do projeto
+**Quadro 5 - EAP do projeto Escudo Pix**
 
-```text
-lib/
-  core/          tema acessível (app_theme.dart)
-  data/          banco, carga inicial e repositórios
-  models/        uma classe por tabela, com fromMap e toMap
-  providers/     estado da escala de fonte
-  screens/       telas (provisórias: Cenários e Histórico)
-  widgets/       BotaoPrincipal e SeloTreino
-  main.dart      abertura do banco, carga inicial e navegação por abas
-assets/
-  cenarios.json  tipos de golpe, sinais de alerta e cenários
-test/            testes de dados e de interface
+| **Item** | **Pacote de trabalho**                                           | **Responsável**                     | **Semana** |
+|----------|------------------------------------------------------------------|-------------------------------------|------------|
+| 1.0      | **ESCUDO PIX: projeto completo**                                 | Grupo                               | S1 a S6    |
+| 1.1      | **Gestão e requisitos**                                          | Tiago                               | S1 a S6    |
+| 1.1.1    | Documento de requisitos                                          | Tiago                               | S1         |
+| 1.1.2    | Planejamento e quadro kanban por responsável, no GitHub Projects | Tiago                               | S2         |
+| 1.1.3    | Acompanhamento e apresentações semanais                          | Grupo                               | S1 a S6    |
+| 1.2      | **Modelagem e dados**                                            | Felipe                              | S2         |
+| 1.2.1    | Modelo de dados e DER                                            | Felipe                              | S2         |
+| 1.2.2    | Banco SQLite e carga inicial por JSON                            | Felipe                              | S2         |
+| 1.2.3    | Repositórios de dados (usuário, cenário, tentativa e histórico)  | Felipe                              | S2         |
+| 1.3      | **Interface e simulador**                                        | Luanna                              | S2 e S3    |
+| 1.3.1    | Tema acessível e navegação por abas                              | Luanna                              | S2         |
+| 1.3.2    | Telas Perfil, Cenários e Conversa                                | Luanna                              | S3         |
+| 1.3.3    | Feedback, Resumo, saída do treino e integração da RN04           | Luanna e Felipe                     | S3         |
+| 1.4      | **Conteúdo (cenários)**                                          | Grupo (a definir)                   | S2 a S5    |
+| 1.4.1    | Cenários de golpe dos quatro tipos                               | Grupo (a definir)                   | S2 a S4    |
+| 1.4.2    | Cenários legítimos de contraste                                  | Grupo (a definir)                   | S4         |
+| 1.4.3    | Revisão cruzada dos textos                                       | Grupo                               | S4 e S5    |
+| 1.5      | **Histórico e apoio ao aprendizado**                             | Luanna e Felipe                     | S4 e S5    |
+| 1.5.1    | Histórico e desempenho por tipo de golpe (RF07 e RF08)           | Felipe (consulta) e Luanna (tela)   | S4         |
+| 1.5.2    | Consulta rápida por tipo de golpe (RF11)                         | Luanna                              | S5         |
+| 1.5.3    | Ajuste do tamanho da fonte (RF12)                                | Luanna                              | S5         |
+| 1.6      | **Testes e validação**                                           | Grupo                               | S2 a S5    |
+| 1.6.1    | Testes automatizados de dados e de interface                     | Felipe (dados) e Luanna (interface) | S2 a S5    |
+| 1.6.2    | Verificação de acessibilidade (RNF01 a RNF03)                    | Tiago                               | S5         |
+| 1.6.3    | Teste com ao menos três pessoas idosas                           | Grupo                               | S5         |
+| 1.7      | **Entrega e apresentação**                                       | Grupo                               | S6         |
+| 1.7.1    | Correções finais                                                 | Grupo                               | S6         |
+| 1.7.2    | Documentação final e README                                      | Tiago                               | S6         |
+| 1.7.3    | Apresentação final                                               | Grupo                               | S6         |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 6 CRONOGRAMA
+
+O cronograma distribui as atividades em seis semanas de trabalho, encerradas na primeira semana de dezembro de 2026, com uma entrega demonstrável em cada apresentação semanal. O plano está sujeito a ajustes conforme as orientações do docente.
+
+**Quadro 6 - Cronograma do projeto**
+
+| **Sem.** | **Atividades principais**                                                                                                                             | **Entrega na apresentação**   |
+|----------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| **S1**   | Fechamento dos requisitos, definição dos casos de uso, divisão de tarefas e consulta ao docente sobre API e autenticação.                             | Documento de requisitos       |
+| **S2**   | Protótipo de telas, modelagem do banco, estrutura inicial do projeto Flutter (camadas e carga inicial dos cenários) e redação dos primeiros cenários. | Protótipo e modelo de dados   |
+| **S3**   | Implementação do simulador (fluxo do cenário, opções, feedback, cálculo do resultado e saída do treino) com os primeiros cenários.                    | Simulador funcional parcial   |
+| **S4**   | Registro de tentativas, histórico e evolução; redação dos demais cenários, incluindo os legítimos.                                                    | Histórico e conteúdo completo |
+| **S5**   | Ajustes de acessibilidade, consulta rápida, ajuste de fonte e testes com pessoas idosas.                                                              | Versão para testes            |
+| **S6**   | Correções, documentação final e preparação da apresentação.                                                                                           | Versão final                  |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 6.1 Marcos do projeto
+
+**Quadro 7 - Marcos do projeto**
+
+| **Marco**                                      | **Semana** | **Verificação**                                          |
+|------------------------------------------------|------------|----------------------------------------------------------|
+| Requisitos fechados                            | S1         | Documento de requisitos apresentado                      |
+| Modelo de dados e estrutura do projeto prontos | S2         | Banco criado, carga inicial e repositórios testados      |
+| Fluxo completo de um cenário                   | S3         | Conversa, feedback e resumo executando em um cenário     |
+| Conteúdo e histórico completos                 | S4         | Cenários dos quatro tipos e legítimos; histórico exibido |
+| Versão para testes                             | S5         | Teste com ao menos três pessoas idosas registrado        |
+| Entrega final                                  | S6         | Versão final, documentação e apresentação                |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 7 RECURSOS DO PROJETO
+
+### 7.1 Equipe
+
+**Quadro 8 - Equipe e responsabilidades**
+
+| **Integrante**                | **Foco principal**        | **Responsabilidades**                                                                                          |
+|-------------------------------|---------------------------|----------------------------------------------------------------------------------------------------------------|
+| **Tiago Cardoso Ferreira**    | Requisitos e documentação | Coordenação, requisitos, regras de negócio, documentação, verificação de acessibilidade e redação de cenários. |
+| **Felipe Ramos Silva Reis**   | Banco de dados            | Modelo de dados, banco SQLite, carga inicial, repositórios, testes de dados e consultas de histórico.          |
+| **Luanna Fernandes da Silva** | Telas e interface         | Tema acessível, navegação, telas do simulador, perfil, histórico, consulta rápida e testes de interface.       |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A orientação e a avaliação semanal do andamento ficam a cargo do docente da disciplina, Prof. Paulo César Melo. A redação e a revisão dos cenários serão compartilhadas pelo grupo, e seus responsáveis ainda serão definidos (seção 8.2).
+
+### 7.2 Ferramentas e tecnologias
+
+**Quadro 9 - Ferramentas e tecnologias**
+
+| **Categoria**              | **Ferramenta**                                 | **Uso no projeto**                                                          |
+|----------------------------|------------------------------------------------|-----------------------------------------------------------------------------|
+| **Framework**              | Flutter e Dart (compatível com ^3.13.5)        | Aplicativo móvel; plataforma Android como alvo obrigatório (FLUTTER, 2026). |
+| **Persistência**           | SQLite, pelo pacote sqflite                    | Banco local acessado em camada de repositórios (TEKARTIK, 2026).            |
+| **Estado**                 | Provider                                       | Gerenciamento de estado, como a escala de fonte.                            |
+| **Conteúdo**               | Arquivo JSON (assets/cenarios.json)            | Tipos de golpe, sinais de alerta e cenários como dados.                     |
+| **Qualidade**              | flutter analyze e flutter test                 | Análise estática e testes automatizados.                                    |
+| **Gestão e versionamento** | Git, GitHub e GitHub Projects                  | Código, README e quadro kanban por responsável.                             |
+| **Protótipo**              | HTML                                           | Referência visual e de textos das telas.                                    |
+| **Execução**               | Emulador ou aparelho Android com depuração USB | Execução e testes manuais.                                                  |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 7.3 Prazos e ritos de acompanhamento
+
+1. duração total de seis semanas, com entrega final na primeira semana de dezembro de 2026;
+
+2. apresentação semanal de andamento ao docente, com uma entrega demonstrável a cada semana;
+
+3. acompanhamento das tarefas em quadro kanban no GitHub Projects, organizado por responsável;
+
+4. atualização da seção “Estado atual” do README a cada apresentação semanal.
+
+## 8 PLANO DE RISCOS E PENDÊNCIAS
+
+### 8.1 Registro de riscos
+
+O registro de riscos é uma avaliação inicial do grupo e será revisado a cada semana. A probabilidade e o impacto são classificados como alto, médio ou baixo, e a exposição resulta da combinação dos dois fatores: é crítica quando ambos são altos; alta quando um é alto e o outro, médio; média quando ambos são médios ou quando um é alto e o outro, baixo; e baixa nos demais casos.
+
+**Quadro 10 - Registro de riscos do projeto**
+
+| **ID** | **Risco**                                                                               | **Prob.** | **Impacto** | **Exposição** | **Estratégia de mitigação**                                                                                                  |
+|--------|-----------------------------------------------------------------------------------------|-----------|-------------|---------------|------------------------------------------------------------------------------------------------------------------------------|
+| R01    | Cenários insuficientes ou pouco realistas                                               | Média     | Alta        | Alta          | Definir responsáveis pela redação, basear os textos em cartilhas e materiais públicos e fazer revisão cruzada.               |
+| R02    | Crescimento do escopo, como análise de mensagens reais ou aprendizado de máquina        | Média     | Média       | Média         | Manter esses itens fora do escopo e aceitar mudanças só com acordo do grupo e avaliação do prazo.                            |
+| R03    | Ausência de validação com o público real                                                | Média     | Alta        | Alta          | Testar com ao menos três pessoas idosas antes da entrega final e registrar as observações.                                   |
+| R04    | Efeito educativo não comprovado                                                         | Alta      | Média       | Alta          | Limitar o objetivo ao desempenho em cenários simulados, sem prometer redução de golpes reais.                                |
+| R05    | Interface inadequada em fonte, contraste ou área de toque                               | Média     | Alta        | Alta          | Prototipar cedo, adotar o tema acessível desde o início e testar com o público-alvo.                                         |
+| R06    | Tom infantilizado, que afaste o público adulto                                          | Baixa     | Média       | Baixa         | Evitar gamificação excessiva e adotar linguagem respeitosa e objetiva.                                                       |
+| R07    | Divergência entre código, protótipo, DER e documento de requisitos                      | Média     | Média       | Média         | Tratar o README como fonte única, atualizar DER e protótipo a cada mudança do modelo e revisar o código antes de integrá-lo. |
+| R08    | Prazo curto e carga de outras disciplinas no fim do semestre                            | Alta      | Alta        | Crítica       | Priorizar os requisitos essenciais, aceitar cortes nos desejáveis e opcionais e acompanhar o quadro kanban semanalmente.     |
+| R09    | Indisponibilidade de integrante                                                         | Média     | Média       | Média         | Documentar o código continuamente e manter responsável secundário para cada pacote principal.                                |
+| R10    | Conflitos de integração no repositório Git                                              | Média     | Média       | Média         | Usar uma ramificação por funcionalidade e revisar as alterações antes de mesclá-las.                                         |
+| R11    | Falhas de integridade no banco, como chaves estrangeiras desativadas ou carga duplicada | Baixa     | Alta        | Média         | Ativar as chaves estrangeiras em cada conexão, carregar por código estável e cobrir os repositórios com testes.              |
+| R12    | Diferenças de ambiente entre as máquinas dos integrantes                                | Média     | Média       | Média         | Fixar a versão do SDK no pubspec e executar flutter analyze e flutter test antes de integrar.                                |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 8.2 Pendências
+
+**Quadro 11 - Pendências do projeto**
+
+| **ID** | **Pendência**                                                              | **Situação**                              |
+|--------|----------------------------------------------------------------------------|-------------------------------------------|
+| **P1** | Exigência de API ou de autenticação pelo docente                           | Resolvida: não exigida                    |
+| **P2** | Responsáveis pela redação e pela revisão dos cenários e fontes de consulta | Em aberto                                 |
+| **P3** | Identificação de ao menos três pessoas idosas para o teste                 | Em aberto                                 |
+| **P4** | Atualização do DER e do protótipo de telas conforme este documento         | Em aberto                                 |
+| **P5** | Oferta de modo escuro                                                      | Resolvida: apenas tema claro nesta versão |
+| **P6** | Validação dos limites percentuais da RN04 nos testes com usuários          | Em aberto                                 |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 9 REQUISITOS FUNCIONAIS
+
+Os requisitos funcionais descrevem o que o sistema deverá fazer e estão organizados por módulo. A prioridade segue três níveis: essencial, indispensável para a versão mínima; desejável, a ser implementado se o prazo permitir; e opcional, previsto apenas em caso de folga no cronograma. A redação procura atender às recomendações da ISO/IEC/IEEE 29148 (2018) para requisitos bem formados, como serem necessários, não ambíguos e verificáveis.
+
+### 9.1 Módulo 1: Perfil do usuário
+
+**Quadro 12 - RF: Módulo 1 - Perfil do usuário**
+
+| **ID** | **Requisito**                                                                                                                                                                                                                                 | **Prioridade** |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| RF01   | O sistema deve permitir a criação de um perfil local simples, com nome ou apelido, sem exigência de senha, exibindo a tela de perfil apenas na primeira execução. Se o nome for deixado em branco, o sistema deve assumir o nome “Visitante”. | Essencial      |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 9.2 Módulo 2: Cenários e simulação
+
+**Quadro 13 - RF: Módulo 2 - Cenários e simulação**
+
+| **ID** | **Requisito**                                                                                                                                                                                                                                                                               | **Prioridade** |
+|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| RF02   | O sistema deve listar os cenários agrupados por tema neutro (mensagens de familiares, do banco, de benefícios e de cobranças), sem revelar se o cenário é golpe ou comunicação legítima (RN08). Cada tema corresponde a um tipo de golpe previsto.                                          | Essencial      |
+| RF03   | O sistema deve exibir cada cenário como uma conversa simulada, em etapas, em interface semelhante à de um aplicativo de mensagens.                                                                                                                                                          | Essencial      |
+| RF04   | A cada etapa, o sistema deve apresentar de duas a quatro opções de ação, como ignorar, bloquear, responder, ligar para o familiar, clicar no link ou informar dados, em ordem aleatória a cada exibição (RN07).                                                                             | Essencial      |
+| RF05   | Após cada escolha, o sistema deve mostrar a consequência da ação e uma explicação em linguagem simples.                                                                                                                                                                                     | Essencial      |
+| RF06   | Ao final do cenário, o sistema deve exibir um resumo com o resultado (RN04), a classificação do cenário (golpe ou comunicação legítima), os sinais de alerta presentes ou, em cenário legítimo, a explicação de por que é confiável, e a orientação sobre o que fazer em uma situação real. | Essencial      |
+| RF09   | O sistema deve incluir cenários com mensagens legítimas, para que o usuário aprenda a distingui-las de golpes.                                                                                                                                                                              | Essencial      |
+| RF15   | O usuário deve poder sair de um treino em andamento a qualquer momento, por um controle visível em todas as telas de simulação, voltando à lista de cenários. A tentativa interrompida não entra no cálculo de desempenho.                                                                  | Essencial      |
+| RF10   | O usuário deve poder refazer qualquer cenário.                                                                                                                                                                                                                                              | Desejável      |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+A opção “ligar para o familiar”, prevista no RF04, é apenas uma alternativa dentro da simulação, sem integração real com contatos ou com chamadas do dispositivo. O RF09 evita que o usuário passe a desconfiar de toda mensagem recebida.
+
+### 9.3 Módulo 3: Registro e histórico
+
+**Quadro 14 - RF: Módulo 3 - Registro e histórico**
+
+| **ID** | **Requisito**                                                                                                                                                                                                                  | **Prioridade** |
+|--------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| RF07   | O sistema deve registrar cada tentativa (cenário, escolhas, pontos obtidos, resultado e data) em banco de dados local, inclusive as interrompidas, que ficam marcadas como incompletas.                                        | Essencial      |
+| RF08   | O sistema deve exibir o histórico e a evolução do usuário, com cenários concluídos e desempenho por tipo de golpe, calculado como a soma dos pontos obtidos dividida pela soma dos pontos possíveis nas tentativas concluídas. | Essencial      |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 9.4 Módulo 4: Apoio ao aprendizado e acessibilidade
+
+**Quadro 15 - RF: Módulo 4 - Apoio ao aprendizado e acessibilidade**
+
+| **ID** | **Requisito**                                                                                                                                       | **Prioridade** |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
+| RF11   | O sistema deve oferecer uma seção de consulta rápida por tipo de golpe, com sinais comuns e orientações de ação.                                    | Desejável      |
+| RF12   | O usuário deve poder ajustar o tamanho da fonte em ao menos três níveis (normal, grande e muito grande), sendo o nível normal de, no mínimo, 18 sp. | Desejável      |
+| RF13   | O sistema deve permitir a revisão dos erros, reapresentando os cenários em que o usuário teve desempenho inadequado.                                | Opcional       |
+| RF14   | O sistema deve aumentar a dificuldade progressivamente, com golpes mais sofisticados conforme o desempenho do usuário.                              | Opcional       |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 10 REQUISITOS NÃO FUNCIONAIS
+
+Os requisitos não funcionais definem as restrições de qualidade do aplicativo e concentram-se na adequação ao público idoso, na privacidade e na facilidade de manutenção do conteúdo. A coluna de verificação indica como o grupo comprovará o atendimento de cada requisito.
+
+### 10.1 Acessibilidade e usabilidade
+
+**Quadro 16 - RNF: Acessibilidade e usabilidade**
+
+| **ID** | **Requisito**                                                                                                                                                                                                                                                                                                               | **Verificação**                                                                                                        |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| RNF01  | Todo texto exibido ao usuário, inclusive rótulos, legendas e selos, deve ter fonte mínima de 18 sp em qualquer nível de fonte do RF12 e razão de contraste mínima de 4,5:1 em relação ao fundo, conforme o nível AA da WCAG 2.1 (WORLD WIDE WEB CONSORTIUM, 2018). Nenhuma informação deve ser transmitida somente por cor. | Inspeção do tema e dos textos de cada tela, medição do contraste e conferência de que ícone ou texto acompanham a cor. |
+| RNF02  | Os botões devem ter área mínima de 48 dp, com espaçamento que evite toques acidentais.                                                                                                                                                                                                                                      | Inspeção das áreas de toque nas telas e teste de widget das dimensões mínimas.                                         |
+| RNF03  | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo dois níveis: as abas principais (Cenários e Histórico) e as telas de um treino.                                                                                                                                                                     | Revisão do mapa de navegação (Figura 4) e observação nos testes com usuários.                                          |
+| RNF04  | Os textos devem ser escritos sem jargão técnico, e termos como phishing, quando necessários, devem vir acompanhados de explicação.                                                                                                                                                                                          | Revisão cruzada dos textos e teste com pessoas idosas.                                                                 |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 10.2 Privacidade e segurança do conteúdo
+
+**Quadro 17 - RNF: Privacidade e segurança do conteúdo**
+
+| **ID** | **Requisito**                                                                                                                                                                                       | **Verificação**                                    |
+|--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
+| RNF06  | Os dados devem ficar armazenados apenas no dispositivo, sem coleta nem transmissão de dados pessoais reais, em consonância com os princípios da finalidade e da necessidade da LGPD (BRASIL, 2018). | Revisão do código e dos dados armazenados.         |
+| RNF07  | Links e telefones presentes nos cenários não devem ser clicáveis nem discáveis, e toda tela de simulação deve indicar claramente que se trata de um treino.                                         | Inspeção das telas de conversa, feedback e resumo. |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 10.3 Disponibilidade, desempenho e portabilidade
+
+**Quadro 18 - RNF: Disponibilidade, desempenho e portabilidade**
+
+| **ID** | **Requisito**                                                                                                                                         | **Verificação**                                                 |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| RNF05  | Todo o conteúdo e o banco SQLite devem funcionar sem conexão com a internet, sem download de fontes, imagens ou outros recursos em tempo de execução. | Execução do aplicativo sem conexão, percorrendo todas as telas. |
+| RNF09  | O aplicativo deve funcionar em Android; o suporte a iOS é desejável, desde que não comprometa o prazo.                                                | Execução em emulador e em aparelho Android.                     |
+| RNF10  | A abertura do aplicativo e a troca de telas devem ocorrer sem travamentos perceptíveis em aparelhos de entrada.                                       | Observação nos testes em aparelho de entrada.                   |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 10.4 Manutenibilidade e qualidade
+
+**Quadro 19 - RNF: Manutenibilidade e qualidade**
+
+| **ID** | **Requisito**                                                                                                                                                                                                                                                                                                                                   | **Verificação**                                                                                                                                     |
+|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
+| RNF08  | Os cenários devem ser armazenados como dados no SQLite, carregados na primeira execução a partir de um arquivo JSON incluído no aplicativo e identificados por código estável, de modo que seja possível adicionar conteúdo sem alterar o código. A carga deve inserir apenas os cenários ainda ausentes, sem apagar tentativas já registradas. | Inclusão de um cenário apenas no JSON e teste de repositório que repete a carga e confere a ausência de duplicidade e a preservação das tentativas. |
+| RNF11  | O banco deve operar com chaves estrangeiras ativas e com restrições de domínio nos campos de pontos e de resultado (valores de 0 a 2), e as datas devem ser gravadas no formato ISO 8601.                                                                                                                                                       | Testes de repositório que tentam gravar valores inválidos e conferem o formato da data.                                                             |
+| RNF12  | O código deve passar na análise estática (flutter analyze) sem avisos, e a regra de cálculo do resultado (RN04) e os repositórios de dados devem ter testes unitários automatizados.                                                                                                                                                            | Execução de flutter analyze e flutter test antes de cada integração.                                                                                |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 11 REGRAS DE NEGÓCIO
+
+As regras de negócio orientam a elaboração e a avaliação dos cenários e são independentes da interface. O Quadro 20 apresenta as regras, e o Quadro 21 mostra exemplos de aplicação da regra RN04.
+
+**Quadro 20 - Regras de negócio**
+
+| **ID**   | **Regra**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **RN01** | Todo cenário de golpe deve conter ao menos um sinal de alerta identificável, e todo cenário legítimo deve apresentar a explicação de por que é confiável.                                                                                                                                                                                                                                                                                                                                                                                           |
+| **RN02** | Cada etapa deve ter ao menos uma opção de 2 pontos (adequada), e a explicação deve ser apresentada para todas as opções, não somente para a correta.                                                                                                                                                                                                                                                                                                                                                                                                |
+| **RN03** | O aplicativo não deve afirmar que uma mensagem real é segura ou fraudulenta, pois trata exclusivamente de cenários simulados.                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **RN04** | O resultado de um cenário é calculado a partir dos pontos das opções escolhidas: 2 pontos para a opção adequada, 1 para a parcialmente adequada e 0 para a inadequada. Seja P o percentual de pontos obtidos em relação aos pontos possíveis (dois por etapa). O resultado é inadequado se alguma escolha crítica tiver sido feita ou se P for inferior a 50%; é adequado se P for de 80% ou mais, sem escolha crítica; nos demais casos, é parcialmente adequado. Os limites de 50% e 80% são valores iniciais, a validar nos testes com usuários. |
+| **RN05** | Todos os nomes, números de telefone, links, valores e instituições presentes nos cenários devem ser fictícios.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| **RN06** | As orientações ao usuário devem priorizar a confirmação da informação por um canal oficial ou por contato direto com a pessoa envolvida.                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **RN07** | As opções de cada etapa devem ser exibidas em ordem aleatória a cada exibição, de modo que a opção adequada não ocupe uma posição previsível.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **RN08** | A lista de cenários não deve revelar se um cenário é golpe ou comunicação legítima, nem usar o nome do tipo de golpe como título. Essa classificação só é revelada no resumo do cenário.                                                                                                                                                                                                                                                                                                                                                            |
+| **RN09** | O fluxo de cada cenário é linear: a sequência de etapas é a mesma qualquer que seja a escolha do usuário, e a consequência exibida descreve o que ocorreria na situação real.                                                                                                                                                                                                                                                                                                                                                                       |
+| **RN10** | Em cenário legítimo, a desconfiança excessiva (ignorar ou bloquear uma comunicação genuína sem confirmá-la) recebe 0 ou 1 ponto, sem ser marcada como crítica, e a opção adequada é confirmar por canal oficial antes de agir.                                                                                                                                                                                                                                                                                                                      |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+**Quadro 21 - Exemplos de aplicação da regra RN04**
+
+| **Etapas** | **Pontos obtidos** | **P**  | **Escolha crítica** | **Resultado**         |
+|------------|--------------------|--------|---------------------|-----------------------|
+| 3          | 6 de 6             | 100,0% | Não                 | Adequado              |
+| 3          | 5 de 6             | 83,3%  | Não                 | Adequado              |
+| 3          | 5 de 6             | 83,3%  | Sim                 | Inadequado            |
+| 3          | 4 de 6             | 66,7%  | Não                 | Parcialmente adequado |
+| 3          | 3 de 6             | 50,0%  | Não                 | Parcialmente adequado |
+| 3          | 2 de 6             | 33,3%  | Não                 | Inadequado            |
+| 5          | 8 de 10            | 80,0%  | Não                 | Adequado              |
+| 5          | 7 de 10            | 70,0%  | Não                 | Parcialmente adequado |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+## 12 MODELO DE DADOS
+
+### 12.1 Visão geral
+
+O modelo de dados será implementado em SQLite e é composto por nove entidades, que dão suporte tanto ao conteúdo dos cenários quanto ao registro de uso. Os nomes de tabelas e colunas são escritos em português e sem acentos. A Figura 2 apresenta o diagrama entidade-relacionamento em notação pé de galinha: a barra dupla indica o lado “um” e o símbolo de três pontas indica o lado “muitos” de cada relacionamento.
+
+**Figura 2 - Diagrama entidade-relacionamento do Escudo Pix**
+
+```mermaid
+erDiagram
+  tipo_golpe ||--o{ cenario : "agrupa"
+  sinal_alerta ||--o{ cenario_sinal : "aparece em"
+  cenario ||--o{ cenario_sinal : "possui"
+  cenario ||--o{ mensagem : "é composto por"
+  mensagem ||--o{ opcao : "oferece"
+  usuario ||--o{ tentativa : "realiza"
+  cenario ||--o{ tentativa : "é executado em"
+  tentativa ||--o{ escolha : "registra"
+  opcao ||--o{ escolha : "é escolhida em"
+
+  tipo_golpe {
+    INTEGER id PK
+    TEXT codigo UK
+    TEXT nome
+    TEXT tema
+    TEXT descricao
+    TEXT orientacoes
+  }
+  sinal_alerta {
+    INTEGER id PK
+    TEXT codigo UK
+    TEXT descricao
+  }
+  cenario_sinal {
+    INTEGER cenario_id PK, FK
+    INTEGER sinal_id PK, FK
+  }
+  cenario {
+    INTEGER id PK
+    TEXT codigo UK
+    INTEGER tipo_golpe_id FK
+    TEXT titulo
+    INTEGER eh_legitimo
+    INTEGER dificuldade
+    TEXT explicacao_final
+  }
+  mensagem {
+    INTEGER id PK
+    INTEGER cenario_id FK
+    INTEGER ordem
+    TEXT remetente
+    TEXT texto
+  }
+  opcao {
+    INTEGER id PK
+    INTEGER mensagem_id FK
+    TEXT texto
+    INTEGER pontos
+    INTEGER critica
+    TEXT consequencia
+    TEXT explicacao
+  }
+  usuario {
+    INTEGER id PK
+    TEXT nome
+    INTEGER tamanho_fonte
+  }
+  tentativa {
+    INTEGER id PK
+    INTEGER usuario_id FK
+    INTEGER cenario_id FK
+    TEXT data
+    INTEGER concluida
+    INTEGER pontos_obtidos
+    INTEGER pontos_maximos
+    INTEGER resultado
+  }
+  escolha {
+    INTEGER id PK
+    INTEGER tentativa_id FK
+    INTEGER opcao_id FK
+  }
 ```
 
-### Como adicionar um cenário
+*Fonte: Elaborado pelos autores (2026).*
 
-Os cenários são dados, não código (RNF08). Para incluir um novo, basta acrescentá-lo a `assets/cenarios.json` com um `codigo` ainda inexistente, e ele é inserido na próxima abertura do aplicativo. Os cenários já existentes não são alterados.
+### 12.2 Entidades e atributos
+
+O Quadro 22 descreve as entidades de conteúdo, e o Quadro 23, as entidades de uso. Os tipos seguem as afinidades do SQLite (INTEGER e TEXT), e os detalhes de nulidade e valores padrão serão definidos no script de criação do banco.
+
+**Quadro 22 - Entidades de conteúdo**
+
+| **Campo**                                                                                       | **Tipo** | **Restrições**          | **Descrição**                                        |
+|-------------------------------------------------------------------------------------------------|----------|-------------------------|------------------------------------------------------|
+| **tipo_golpe: categoria de golpe, com o tema neutro exibido na lista e as orientações de ação** |          |                         |                                                      |
+| id                                                                                              | INTEGER  | PK                      | Identificador do tipo de golpe                       |
+| codigo                                                                                          | TEXT     | UNIQUE                  | Código estável usado na carga inicial                |
+| nome                                                                                            | TEXT     |                         | Nome do tipo de golpe                                |
+| tema                                                                                            | TEXT     |                         | Tema neutro exibido na lista de cenários             |
+| descricao                                                                                       | TEXT     |                         | Descrição do tipo de golpe                           |
+| orientacoes                                                                                     | TEXT     |                         | Orientações de ação para a situação real             |
+| **sinal_alerta: catálogo de sinais de alerta**                                                  |          |                         |                                                      |
+| id                                                                                              | INTEGER  | PK                      | Identificador do sinal                               |
+| codigo                                                                                          | TEXT     | UNIQUE                  | Código estável usado na carga inicial                |
+| descricao                                                                                       | TEXT     |                         | Descrição do sinal de alerta                         |
+| **cenario: situação simulada, com título neutro e explicação final**                            |          |                         |                                                      |
+| id                                                                                              | INTEGER  | PK                      | Identificador do cenário                             |
+| codigo                                                                                          | TEXT     | UNIQUE                  | Código estável usado na carga inicial                |
+| tipo_golpe_id                                                                                   | INTEGER  | FK tipo_golpe(id)       | Tipo de golpe (ou de contraste, no cenário legítimo) |
+| titulo                                                                                          | TEXT     |                         | Título neutro, sem revelar a classificação (RN08)    |
+| eh_legitimo                                                                                     | INTEGER  | 0 ou 1                  | Indica comunicação legítima                          |
+| dificuldade                                                                                     | INTEGER  |                         | Nível de dificuldade do cenário                      |
+| explicacao_final                                                                                | TEXT     |                         | Orientação ou motivo de ser confiável                |
+| **cenario_sinal: associação entre cenários e sinais de alerta**                                 |          |                         |                                                      |
+| cenario_id                                                                                      | INTEGER  | PK, FK cenario(id)      | Cenário associado                                    |
+| sinal_id                                                                                        | INTEGER  | PK, FK sinal_alerta(id) | Sinal de alerta presente no cenário                  |
+| **mensagem: mensagens de cada cenário, em sequência**                                           |          |                         |                                                      |
+| id                                                                                              | INTEGER  | PK                      | Identificador da mensagem                            |
+| cenario_id                                                                                      | INTEGER  | FK cenario(id)          | Cenário a que pertence                               |
+| ordem                                                                                           | INTEGER  |                         | Posição na conversa                                  |
+| remetente                                                                                       | TEXT     |                         | Quem envia a mensagem                                |
+| texto                                                                                           | TEXT     |                         | Conteúdo da mensagem                                 |
+| **opcao: ações possíveis em cada etapa, com pontos e indicação de escolha crítica**             |          |                         |                                                      |
+| id                                                                                              | INTEGER  | PK                      | Identificador da opção                               |
+| mensagem_id                                                                                     | INTEGER  | FK mensagem(id)         | Etapa em que a opção é oferecida                     |
+| texto                                                                                           | TEXT     |                         | Texto da opção de ação                               |
+| pontos                                                                                          | INTEGER  | 0, 1 ou 2               | Adequação da opção                                   |
+| critica                                                                                         | INTEGER  | 0 ou 1                  | Indica escolha crítica                               |
+| consequencia                                                                                    | TEXT     |                         | O que ocorreria na situação real                     |
+| explicacao                                                                                      | TEXT     |                         | Explicação em linguagem simples                      |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+**Quadro 23 - Entidades de uso**
+
+| **Campo**                                               | **Tipo** | **Restrições**   | **Descrição**                                                         |
+|---------------------------------------------------------|----------|------------------|-----------------------------------------------------------------------|
+| **usuario: perfil local do usuário**                    |          |                  |                                                                       |
+| id                                                      | INTEGER  | PK               | Identificador do usuário                                              |
+| nome                                                    | TEXT     |                  | Nome ou apelido (padrão “Visitante”)                                  |
+| tamanho_fonte                                           | INTEGER  |                  | Nível de fonte escolhido (RF12)                                       |
+| **tentativa: execução de um cenário por um usuário**    |          |                  |                                                                       |
+| id                                                      | INTEGER  | PK               | Identificador da tentativa                                            |
+| usuario_id                                              | INTEGER  | FK usuario(id)   | Usuário que executou                                                  |
+| cenario_id                                              | INTEGER  | FK cenario(id)   | Cenário executado                                                     |
+| data                                                    | TEXT     | ISO 8601         | Data e hora da tentativa                                              |
+| concluida                                               | INTEGER  | 0 ou 1           | Indica tentativa concluída                                            |
+| pontos_obtidos                                          | INTEGER  |                  | Soma dos pontos das opções escolhidas                                 |
+| pontos_maximos                                          | INTEGER  |                  | Dois pontos por etapa, gravado na tentativa                           |
+| resultado                                               | INTEGER  | 0, 1 ou 2; nulo  | 0 inadequado, 1 parcialmente adequado, 2 adequado; nulo se incompleta |
+| **escolha: opção escolhida em cada etapa da tentativa** |          |                  |                                                                       |
+| id                                                      | INTEGER  | PK               | Identificador da escolha                                              |
+| tentativa_id                                            | INTEGER  | FK tentativa(id) | Tentativa a que pertence                                              |
+| opcao_id                                                | INTEGER  | FK opcao(id)     | Opção escolhida                                                       |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 12.3 Relacionamentos
+
+**Quadro 24 - Relacionamentos entre as entidades**
+
+| **Relacionamento**               | **Cardinalidade** | **Descrição**                                                                                               |
+|----------------------------------|-------------------|-------------------------------------------------------------------------------------------------------------|
+| **tipo_golpe e cenario**         | 1 para N          | Um tipo de golpe agrupa vários cenários; o cenário legítimo é associado ao tipo do qual serve de contraste. |
+| **cenario e cenario_sinal**      | 1 para N          | Um cenário pode ter vários sinais de alerta.                                                                |
+| **sinal_alerta e cenario_sinal** | 1 para N          | Um sinal pode estar presente em vários cenários.                                                            |
+| **cenario e mensagem**           | 1 para N          | Um cenário é composto por uma sequência de mensagens.                                                       |
+| **mensagem e opcao**             | 1 para N          | Uma mensagem com opções associadas é uma etapa.                                                             |
+| **usuario e tentativa**          | 1 para N          | Um usuário realiza várias tentativas.                                                                       |
+| **cenario e tentativa**          | 1 para N          | Um cenário pode ser executado em várias tentativas.                                                         |
+| **tentativa e escolha**          | 1 para N          | Uma tentativa registra uma escolha por etapa.                                                               |
+| **opcao e escolha**              | 1 para N          | Uma opção pode ser escolhida em várias tentativas.                                                          |
+
+*Fonte: Elaborado pelos autores (2026).*
+
+### 12.4 Integridade e carga de dados
+
+Para garantir a consistência dos dados, valerão as regras a seguir:
+
+1. as chaves estrangeiras serão ativadas em cada conexão com o banco (PRAGMA foreign_keys = ON);
+
+2. os campos eh_legitimo, critica e concluida armazenam 0 ou 1; o campo pontos armazena 0, 1 ou 2; e o campo resultado armazena 0, 1 ou 2, ou nulo em tentativa incompleta;
+
+3. a data da tentativa será gravada em texto, no formato ISO 8601;
+
+4. os campos codigo de tipo_golpe, cenario e sinal_alerta serão únicos e estáveis, pois identificam o conteúdo na carga inicial;
+
+5. o campo pontos_maximos será gravado na tentativa, para que o histórico não mude caso um cenário seja editado;
+
+6. o desempenho por tipo de golpe será calculado por consulta sobre as tentativas concluídas, sem armazenamento próprio;
+
+7. a carga inicial inserirá apenas os cenários cujo codigo ainda não exista, sem apagar tentativas já registradas.
+
+O Quadro 25 mostra a estrutura do arquivo assets/cenarios.json, que permitirá incluir novos cenários sem alterar o código do aplicativo.
+
+**Quadro 25 - Estrutura do arquivo cenarios.json**
 
 ```text
 cenarios[]
@@ -98,305 +766,195 @@ cenarios[]
       texto, pontos (0 a 2), critica (0 ou 1), consequencia, explicacao
 ```
 
-## 1 INTRODUÇÃO
+*Fonte: Elaborado pelos autores (2026).*
 
-### 1.1 Contexto
+## 13 ARQUITETURA DO SOFTWARE
 
-Golpes aplicados por meios digitais, especialmente por mensagens de texto e aplicativos de conversa, atingem de forma recorrente pessoas idosas, que muitas vezes têm menor familiaridade com recursos tecnológicos e estão expostas a abordagens que exploram urgência, medo e confiança em familiares ou instituições.
+### 13.1 Padrão arquitetural em camadas
 
-Propõe-se, assim, uma abordagem educativa em que o usuário pratica a identificação de sinais de alerta em um ambiente seguro, por meio de simulações, sem que o aplicativo precise acessar as conversas reais da pessoa. Este documento especifica os requisitos do projeto final da disciplina de Programação para Dispositivos Móveis, e adota, de forma simplificada, a estrutura de especificação descrita pela ISO/IEC/IEEE 29148 (2018).
+O aplicativo adotará uma arquitetura em camadas, padrão que organiza o sistema em níveis com responsabilidades distintas e que reduz o acoplamento entre a interface e os dados (SOMMERVILLE, 2018). A interface será construída com widgets do Flutter, o estado será gerenciado com o pacote Provider e o acesso ao SQLite ocorrerá exclusivamente por repositórios, conforme a restrição de que a camada de dados seja separada da interface. A Figura 3 resume a organização.
 
-### 1.2 Objetivos
+**Figura 3 - Arquitetura em camadas do Escudo Pix**
 
-O objetivo geral é especificar os requisitos de um aplicativo móvel, desenvolvido em Flutter, que simula cenários de golpes digitais por mensagens para a educação de pessoas idosas. Os objetivos específicos são:
+```mermaid
+flowchart TB
+  UI["Interface (screens e widgets)<br/>Telas, BotaoPrincipal, SeloTreino e tema acessível"]
+  ST["Estado (providers)<br/>Provider: escala de fonte e estado do treino"]
+  RP["Repositórios (data)<br/>Usuário, cenário, tentativa e histórico"]
+  MD["Modelos (models)<br/>Uma classe por tabela, com fromMap e toMap"]
+  DB[("SQLite local<br/>escudo_pix.db (sqflite)")]
+  JS["assets/cenarios.json<br/>carga inicial"]
+  UI --> ST
+  ST --> RP
+  RP <--> MD
+  RP <--> DB
+  JS -->|"insere só o que falta"| DB
+```
 
-1)  delimitar o escopo da versão mínima do produto;
-
-2)  descrever as funcionalidades e as restrições de qualidade do aplicativo;
-
-3)  estabelecer as regras de negócio que orientam a elaboração dos cenários;
-
-4)  definir o modelo de dados do banco SQLite;
-
-5)  descrever as telas e o fluxo de navegação do aplicativo;
-
-6)  registrar os riscos, as pendências e o cronograma do projeto.
-
-### 1.3 Escopo do produto
-
-O produto é um aplicativo móvel educativo que apresenta ao usuário cenários simulados de golpes aplicados por mensagens, permite que ele escolha como reagir, informa as consequências de cada escolha e explica os sinais de alerta presentes. O aplicativo também registra o histórico de desempenho em banco de dados local.
-
-Estão fora do escopo desta versão:
-
-1)  a leitura automática de mensagens do dispositivo;
-
-2)  a análise de textos ou mensagens reais fornecidos pelo usuário;
-
-3)  o uso de aprendizado de máquina;
-
-4)  a autenticação com senha;
-
-5)  a sincronização com serviços em nuvem;
-
-6)  o envio de notificações;
-
-7)  a integração real com contatos ou com o recurso de chamadas do dispositivo.
-
-A leitura de mensagens reais foi descartada por restrições de acesso impostas pelos sistemas operacionais móveis e por questões de privacidade.
-
-### 1.4 Definições e siglas
-
-Os principais termos utilizados neste documento estão definidos no Quadro 1.
-
-**Quadro 1 - Glossário**
-
-| **Termo**         | **Definição**                                                                                                                                      |
-|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
-| Cenário           | Situação simulada, composta por uma sequência de mensagens fictícias, que representa um golpe digital ou uma comunicação legítima.                 |
-| Golpe digital     | Tentativa de obter dinheiro, dados ou acesso do usuário por meios enganosos, aplicada por canais eletrônicos como SMS e aplicativos de mensagens.  |
-| Sinal de alerta   | Característica de uma mensagem que indica possível fraude, como urgência, pedido de dinheiro ou de código de verificação, ou link suspeito.        |
-| Mensagem legítima | Mensagem genuína, usada em cenários de contraste para que o usuário aprenda a diferenciá-la de uma tentativa de golpe.                             |
-| Tentativa         | Execução completa ou parcial de um cenário por um usuário, com registro das escolhas feitas e do resultado.                                        |
-| Etapa             | Ponto de decisão de um cenário, composto por uma ou mais mensagens recebidas e pelas opções de ação oferecidas ao usuário.                         |
-| Pontos            | Valor de 0 a 2 atribuído a cada opção de ação, conforme sua adequação, usado no cálculo do resultado do cenário.                                   |
-| Escolha crítica   | Opção de ação que, em uma situação real, causaria prejuízo ao usuário, como enviar dinheiro, informar código ou senha, ou clicar em link suspeito. |
-| Tema              | Nome neutro de um grupo de cenários exibido na lista, escolhido de modo a não revelar se o cenário é golpe ou comunicação legítima.                |
-| Flutter           | Framework de código aberto para o desenvolvimento de aplicativos móveis multiplataforma.                                                           |
-| SQLite            | Sistema de banco de dados relacional embarcado, que armazena os dados em um arquivo local no dispositivo.                                          |
-| MVP               | Sigla de produto mínimo viável: versão do produto com as funcionalidades indispensáveis para entregar seu valor principal.                         |
+Regra: a interface não acessa o SQLite diretamente; todo acesso passa pelos repositórios.
 
 *Fonte: Elaborado pelos autores (2026).*
 
-## 2 DESCRIÇÃO GERAL
+### 13.2 Estrutura de diretórios
 
-### 2.1 Perspectiva do produto
+**Quadro 26 - Estrutura de diretórios do projeto**
 
-O produto é um aplicativo móvel autônomo, desenvolvido em Flutter, que funciona sem conexão com a internet e armazena todos os dados em banco SQLite no próprio dispositivo. Não há, nesta versão, servidor, conta de usuário nem comunicação com sistemas externos.
-
-### 2.2 Usuários
-
-O público-alvo são pessoas idosas, assim entendidas aquelas com 60 anos ou mais, conforme o Estatuto da Pessoa Idosa (BRASIL, 2003), que utilizam smartphones e aplicativos de mensagens. Considera-se, como hipótese a ser validada em testes com usuários, que esse público pode apresentar familiaridade variável com tecnologia e eventuais limitações visuais e motoras, o que orienta os requisitos de acessibilidade e simplicidade deste documento. Não há perfil de administrador: todos os usuários dispõem das mesmas funcionalidades.
-
-### 2.3 Restrições
-
-1)  o aplicativo deve ser desenvolvido em Flutter;
-
-2)  o armazenamento de dados deve utilizar SQLite;
-
-3)  o gerenciamento de estado deve utilizar o pacote Provider;
-
-4)  o acesso ao SQLite deve utilizar o pacote `sqflite`, em uma camada de repositórios separada da interface;
-
-5)  os recursos visuais e tipográficos (fontes, ícones e imagens) devem ser empacotados no aplicativo;
-
-6)  a plataforma Android é o alvo obrigatório;
-
-7)  a entrega final ocorre na primeira semana de dezembro de 2026, com apresentações semanais de andamento ao professor;
-
-8)  a equipe é composta por três integrantes;
-
-9)  o funcionamento deve ser integralmente offline.
-
-### 2.4 Premissas e dependências
-
-1)  o professor ainda não definiu a exigência de API ou de autenticação, e este documento assume que não serão necessárias;
-
-2)  os cenários serão elaborados pela equipe com base em fontes públicas sobre golpes digitais;
-
-3)  o protótipo de telas em HTML é referência visual e de textos e, em caso de divergência com este documento, prevalece este documento;
-
-4)  haverá acesso a pessoas idosas para a validação do protótipo.
-
-## 3 REQUISITOS FUNCIONAIS
-
-Os requisitos funcionais estão apresentados no Quadro 2. A prioridade segue três níveis: essencial, indispensável para a versão mínima do produto; desejável, a ser implementado se o prazo permitir; e opcional, previsto apenas em caso de folga no cronograma. A redação procura atender às recomendações da ISO/IEC/IEEE 29148 (2018) para requisitos bem formados, como serem necessários, não ambíguos e verificáveis.
-
-**Quadro 2 - Requisitos funcionais**
-
-| **ID** | **Requisito**                                                                                                                                                                                                                                                                                                                                                     | **Prioridade** |
-|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
-| RF01   | O sistema deve permitir a criação de um perfil local simples, com nome ou apelido, sem exigência de senha, exibindo a tela de perfil apenas na primeira execução. Se o nome for deixado em branco, o sistema deve assumir o nome “Visitante”.                                                                                                                     | Essencial      |
-| RF02   | O sistema deve listar os cenários agrupados por tema neutro (por exemplo, mensagens de familiares, do banco, de benefícios e de cobranças), sem revelar se o cenário é golpe ou comunicação legítima (RN08). Cada tema corresponde a um dos tipos de golpe previstos: falso parente, falsa central bancária, benefício ou INSS falso, e cobrança ou boleto falso. | Essencial      |
-| RF03   | O sistema deve exibir cada cenário como uma conversa simulada, em etapas, em interface semelhante à de um aplicativo de mensagens.                                                                                                                                                                                                                                | Essencial      |
-| RF04   | A cada etapa, o sistema deve apresentar de duas a quatro opções de ação, como ignorar, bloquear, responder, ligar para o familiar, clicar no link ou informar dados, em ordem aleatória a cada exibição (RN07).                                                                                                                                                   | Essencial      |
-| RF05   | Após cada escolha, o sistema deve mostrar a consequência da ação e uma explicação em linguagem simples.                                                                                                                                                                                                                                                           | Essencial      |
-| RF06   | Ao final do cenário, o sistema deve exibir um resumo com o resultado (RN04), a classificação do cenário (golpe ou comunicação legítima), os sinais de alerta presentes na conversa ou, em cenário legítimo, a explicação de por que é confiável, e a orientação sobre o que fazer em uma situação real.                                                           | Essencial      |
-| RF07   | O sistema deve registrar cada tentativa (cenário, escolhas, pontos obtidos, resultado e data) em banco de dados local, inclusive as interrompidas, que ficam marcadas como incompletas.                                                                                                                                                                           | Essencial      |
-| RF08   | O sistema deve exibir o histórico e a evolução do usuário, com cenários concluídos e desempenho por tipo de golpe, calculado como a soma dos pontos obtidos dividida pela soma dos pontos possíveis nas tentativas concluídas.                                                                                                                                    | Essencial      |
-| RF09   | O sistema deve incluir cenários com mensagens legítimas, para que o usuário aprenda a distingui-las de golpes.                                                                                                                                                                                                                                                    | Essencial      |
-| RF10   | O usuário deve poder refazer qualquer cenário.                                                                                                                                                                                                                                                                                                                    | Desejável      |
-| RF11   | O sistema deve oferecer uma seção de consulta rápida por tipo de golpe, com sinais comuns e orientações de ação.                                                                                                                                                                                                                                                  | Desejável      |
-| RF12   | O usuário deve poder ajustar o tamanho da fonte em ao menos três níveis (normal, grande e muito grande), sendo o nível normal de, no mínimo, 18 sp.                                                                                                                                                                                                               | Desejável      |
-| RF13   | O sistema deve permitir a revisão dos erros, reapresentando os cenários em que o usuário teve desempenho inadequado.                                                                                                                                                                                                                                              | Opcional       |
-| RF14   | O sistema deve aumentar a dificuldade progressivamente, com golpes mais sofisticados conforme o desempenho do usuário.                                                                                                                                                                                                                                            | Opcional       |
-| RF15   | O usuário deve poder sair de um treino em andamento a qualquer momento, por um controle visível em todas as telas de simulação, voltando à lista de cenários. A tentativa interrompida não entra no cálculo de desempenho.                                                                                                                                        | Essencial      |
+| **Diretório ou arquivo** | **Responsabilidade**                                                           |
+|--------------------------|--------------------------------------------------------------------------------|
+| **lib/core/**            | Tema acessível (fonte, contraste e área de toque).                             |
+| **lib/data/**            | Banco, carga inicial e repositórios (usuário, cenário, tentativa e histórico). |
+| **lib/models/**          | Uma classe por tabela, com fromMap e toMap.                                    |
+| **lib/providers/**       | Estado da escala de fonte e do treino em andamento.                            |
+| **lib/screens/**         | Telas: Perfil, Cenários, Conversa, Feedback, Resumo e Histórico.               |
+| **lib/widgets/**         | Componentes reutilizáveis, como BotaoPrincipal e SeloTreino.                   |
+| **lib/main.dart**        | Abertura do banco, carga inicial e navegação por abas.                         |
+| **assets/cenarios.json** | Tipos de golpe, sinais de alerta e cenários.                                   |
+| **test/**                | Testes automatizados de dados e de interface.                                  |
 
 *Fonte: Elaborado pelos autores (2026).*
 
-A opção “ligar para o familiar”, prevista no RF04, é apenas uma alternativa dentro da simulação, sem integração real com contatos ou com chamadas do dispositivo. O RF09 evita que o usuário passe a desconfiar de toda mensagem recebida.
+### 13.3 Fluxo de um treino
 
-## 4 REQUISITOS NÃO FUNCIONAIS
+1. o usuário escolhe um cenário na lista, exibida por tema neutro;
 
-Os requisitos não funcionais estão apresentados no Quadro 3 e concentram-se na adequação do aplicativo ao público idoso, na privacidade e na facilidade de manutenção do conteúdo.
+2. o aplicativo carrega as mensagens e as opções do cenário a partir do SQLite;
 
-**Quadro 3 - Requisitos não funcionais**
+3. a conversa é exibida em etapas e, a cada etapa, as opções aparecem em ordem aleatória;
 
-| **ID** | **Categoria**         | **Requisito**                                                                                                                                                                                                                                                                                                                                                  |
-|--------|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| RNF01  | Acessibilidade visual | Todo texto exibido ao usuário, inclusive rótulos, legendas e selos, deve ter fonte mínima de 18 sp em qualquer nível de fonte do RF12, e razão de contraste mínima de 4,5:1 em relação ao fundo, conforme o critério de nível AA da WCAG 2.1 (WORLD WIDE WEB CONSORTIUM, 2018). Nenhuma informação deve ser transmitida somente por cor.                       |
-| RNF02  | Interação por toque   | Os botões devem ter área mínima de 48 dp, com espaçamento que evite toques acidentais.                                                                                                                                                                                                                                                                         |
-| RNF03  | Simplicidade          | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo dois níveis: as abas principais (Cenários e Histórico) e as telas de um treino.                                                                                                                                                                                                        |
-| RNF04  | Linguagem             | Os textos devem ser escritos sem jargão técnico, e termos como phishing, quando necessários, devem vir acompanhados de explicação.                                                                                                                                                                                                                             |
-| RNF05  | Disponibilidade       | Todo o conteúdo e o banco SQLite devem funcionar sem conexão com a internet, sem download de fontes, imagens ou outros recursos em tempo de execução.                                                                                                                                                                                                          |
-| RNF06  | Privacidade           | Os dados devem ficar armazenados apenas no dispositivo, sem coleta nem transmissão de dados pessoais reais, em consonância com os princípios da finalidade e da necessidade previstos na LGPD (BRASIL, 2018).                                                                                                                                                  |
-| RNF07  | Segurança do conteúdo | Links e telefones presentes nos cenários não devem ser clicáveis nem discáveis, e toda tela de simulação deve indicar claramente que se trata de um treino.                                                                                                                                                                                                    |
-| RNF08  | Manutenibilidade      | Os cenários devem ser armazenados como dados no SQLite, carregados na primeira execução a partir de um arquivo JSON incluído no aplicativo e identificados por código estável (campo `codigo`), de modo que seja possível adicionar conteúdo sem alterar o código. A carga deve inserir apenas os cenários ainda ausentes, sem apagar tentativas já registradas. |
-| RNF09  | Portabilidade         | O aplicativo deve funcionar em Android; o suporte a iOS é desejável, desde que não comprometa o prazo.                                                                                                                                                                                                                                                         |
-| RNF10  | Desempenho            | A abertura do aplicativo e a troca de telas devem ocorrer sem travamentos perceptíveis em aparelhos de entrada.                                                                                                                                                                                                                                                |
-| RNF11  | Integridade de dados  | O banco deve operar com chaves estrangeiras ativas e com restrições de domínio nos campos de pontos e de resultado (valores de 0 a 2), e as datas devem ser gravadas no formato ISO 8601.                                                                                                                                                                      |
-| RNF12  | Qualidade de código   | O código deve passar na análise estática (`flutter analyze`) sem avisos, e a regra de cálculo do resultado (RN04) e os repositórios de dados devem ter testes unitários automatizados.                                                                                                                                                                           |
+4. após cada escolha, o feedback mostra a consequência e a explicação, e a escolha é registrada;
 
-*Fonte: Elaborado pelos autores (2026).*
+5. ao final, a regra RN04 calcula o resultado, e a tentativa é gravada com os pontos obtidos e os pontos máximos;
 
-## 5 REGRAS DE NEGÓCIO
+6. o resumo apresenta o resultado, a classificação do cenário, os sinais de alerta ou o motivo de ser confiável e a orientação para a situação real;
 
-As regras de negócio que orientam a elaboração e a avaliação dos cenários estão no Quadro 4.
+7. se o usuário sair antes do fim, a tentativa é gravada como incompleta, com resultado nulo, e não entra no cálculo de desempenho.
 
-**Quadro 4 - Regras de negócio**
+### 13.4 Decisões de projeto
 
-| **ID** | **Regra**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| RN01   | Todo cenário de golpe deve conter ao menos um sinal de alerta identificável, e todo cenário legítimo deve apresentar a explicação de por que é confiável.                                                                                                                                                                                                                                                                                                                                                                                                              |
-| RN02   | Cada etapa deve ter ao menos uma opção de 2 pontos (adequada), e a explicação deve ser apresentada para todas as opções, não somente para a correta.                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| RN03   | O aplicativo não deve afirmar que uma mensagem real é segura ou fraudulenta, pois trata exclusivamente de cenários simulados.                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| RN04   | O resultado de um cenário deve ser calculado a partir dos pontos das opções escolhidas: 2 pontos para a opção adequada, 1 ponto para a parcialmente adequada e 0 ponto para a inadequada. Seja P o percentual de pontos obtidos em relação aos pontos possíveis (dois por etapa). O resultado é inadequado se alguma escolha crítica tiver sido feita ou se P for inferior a 50%; é adequado se P for de 80% ou mais, sem escolha crítica; nos demais casos, é parcialmente adequado. Os limites de 50% e 80% são valores iniciais, a validar nos testes com usuários. |
-| RN05   | Todos os nomes, números de telefone, links, valores e instituições presentes nos cenários devem ser fictícios.                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| RN06   | As orientações ao usuário devem priorizar a confirmação da informação por um canal oficial ou por contato direto com a pessoa envolvida.                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| RN07   | As opções de cada etapa devem ser exibidas em ordem aleatória a cada exibição, de modo que a opção adequada não ocupe uma posição previsível.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| RN08   | A lista de cenários não deve revelar se um cenário é golpe ou comunicação legítima, nem usar o nome do tipo de golpe como título. Essa classificação só é revelada no resumo do cenário.                                                                                                                                                                                                                                                                                                                                                                               |
-| RN09   | O fluxo de cada cenário é linear: a sequência de etapas é a mesma qualquer que seja a escolha do usuário, e a consequência exibida descreve o que ocorreria na situação real.                                                                                                                                                                                                                                                                                                                                                                                          |
-| RN10   | Em cenário legítimo, a desconfiança excessiva (ignorar ou bloquear uma comunicação genuína sem confirmá-la) recebe 0 ou 1 ponto, sem ser marcada como crítica, e a opção adequada é confirmar por canal oficial antes de agir.                                                                                                                                                                                                                                                                                                                                         |
+**Quadro 27 - Decisões de projeto e justificativas**
+
+| **Decisão**                                         | **Justificativa**                                                                          |
+|-----------------------------------------------------|--------------------------------------------------------------------------------------------|
+| **Funcionamento offline, sem API nem autenticação** | Atende às restrições do projeto e à privacidade (RNF05 e RNF06); o docente não exigiu API. |
+| **Cenários como dados, em JSON**                    | Permite ampliar o conteúdo sem alterar o código (RNF08).                                   |
+| **SQLite por meio de repositórios**                 | Separa o acesso a dados da interface e facilita os testes dos repositórios.                |
+| **Provider para o estado**                          | Solução recomendada na documentação do Flutter e adequada ao tamanho do projeto.           |
+| **Navegação linear por etapas**                     | Mantém uma ação principal por tela e reduz a carga cognitiva (RNF03 e RN09).               |
+| **Tema apenas claro**                               | Reduz o escopo e simplifica a verificação de contraste do RNF01.                           |
+| **Fonte padrão do sistema**                         | Evita o download de recursos em tempo de execução (RNF05).                                 |
 
 *Fonte: Elaborado pelos autores (2026).*
 
-## 6 MODELO DE DADOS
+## 14 TELAS E FLUXO DE NAVEGAÇÃO
 
-### 6.1 Entidades
+O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O fluxo principal é: perfil (somente na primeira execução), lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. As abas Cenários e Histórico formam o primeiro nível de navegação, e as telas de um treino formam o segundo, conforme o RNF03. Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles.
 
-O Quadro 5 apresenta as entidades do banco SQLite e seus atributos. Os nomes de tabelas e colunas seguem o quadro, em português e sem acentos, e o diagrama entidade-relacionamento deve ser mantido em acordo com ele.
+**Figura 4 - Fluxo de navegação do aplicativo**
 
-**Quadro 5 - Entidades do banco de dados**
+```mermaid
+flowchart LR
+  P["Perfil<br/>(1ª execução)"] -->|"começar"| C["Cenários (aba)"]
+  C <-->|"abas"| H["Histórico (aba)"]
+  C -->|"iniciar cenário"| CV["Conversa<br/>(uma etapa)"]
+  CV -->|"escolher opção"| F["Feedback<br/>(da escolha)"]
+  F -->|"próxima etapa"| CV
+  F -->|"última etapa"| R["Resumo<br/>(do cenário)"]
+  R -->|"voltar à lista"| C
+  CV -.->|"sair do treino (RF15)"| C
+```
 
-| **Entidade**  | **Atributos**                                                                          | **Descrição**                                                                                     |
-|---------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| `usuario` | `id`, `nome`, `tamanho_fonte` | Perfil local do usuário. |
-| `tipo_golpe` | `id`, `codigo`, `nome`, `tema`, `descricao`, `orientacoes` | Categoria de golpe, com o tema neutro exibido na lista e as orientações de ação. |
-| `cenario` | `id`, `codigo`, `tipo_golpe_id`, `titulo`, `eh_legitimo`, `dificuldade`, `explicacao_final` | Situação simulada, com título neutro e explicação final (orientação, ou motivo de ser confiável). |
-| `mensagem` | `id`, `cenario_id`, `ordem`, `remetente`, `texto` | Mensagens de cada cenário, em sequência. |
-| `opcao` | `id`, `mensagem_id`, `texto`, `pontos`, `critica`, `consequencia`, `explicacao` | Ações possíveis em cada etapa, com pontos de 0 a 2 e indicação de escolha crítica. |
-| `sinal_alerta` | `id`, `codigo`, `descricao` | Catálogo de sinais de alerta. |
-| `cenario_sinal` | `cenario_id`, `sinal_id` | Associação entre cenários e sinais de alerta. |
-| `tentativa` | `id`, `usuario_id`, `cenario_id`, `data`, `concluida`, `pontos_obtidos`, `pontos_maximos`, `resultado` | Execução de um cenário por um usuário; o resultado é nulo se a tentativa for incompleta. |
-| `escolha` | `id`, `tentativa_id`, `opcao_id` | Opção escolhida em cada etapa da tentativa. |
-
-*Fonte: Elaborado pelos autores (2026).*
-
-### 6.2 Integridade e carga de dados
-
-Para garantir a consistência dos dados, valem as regras a seguir:
-
-1)  as chaves estrangeiras devem ser ativadas em cada conexão com o banco (`PRAGMA foreign_keys = ON`);
-
-2)  os campos `eh_legitimo`, critica e concluida armazenam 0 ou 1; o campo pontos armazena 0, 1 ou 2; e o campo resultado armazena 0 (inadequado), 1 (parcialmente adequado) ou 2 (adequado), ou nulo em tentativa incompleta;
-
-3)  a data da tentativa deve ser gravada em texto, no formato ISO 8601;
-
-4)  os campos `codigo` de `tipo_golpe`, `cenario` e `sinal_alerta` devem ser únicos e estáveis, pois identificam o conteúdo na carga inicial;
-
-5)  o campo `pontos_maximos` deve ser gravado na tentativa (dois pontos por etapa), para que o histórico não mude caso um cenário seja editado;
-
-6)  uma mensagem com opções associadas é uma etapa; as mensagens sem opções apenas compõem a conversa;
-
-7)  um cenário legítimo é associado ao tipo de golpe do qual serve de contraste (por exemplo, um aviso verdadeiro do banco, à falsa central bancária);
-
-8)  os cenários, as mensagens, as opções e os sinais de alerta devem ser carregados de um arquivo JSON incluído no aplicativo, inserindo apenas os cenários cujo `codigo` ainda não exista;
-
-9)  o desempenho por tipo de golpe deve ser calculado por consulta sobre as tentativas concluídas, sem armazenamento próprio.
-
-## 7 TELAS E FLUXO DE NAVEGAÇÃO
-
-O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O Quadro 6 relaciona as telas previstas aos requisitos que elas atendem. O fluxo principal é: perfil (somente na primeira execução), lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. As abas Cenários e Histórico formam o primeiro nível de navegação, e as telas de um treino formam o segundo, conforme o RNF03.
-
-**Quadro 6 - Telas do aplicativo**
-
-| **Tela**         | **Conteúdo e comportamento**                                                                                                                                      | **Requisitos**                |
-|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------|
-| Perfil           | Campo de nome ou apelido e botão para começar; exibida apenas na primeira execução; informa que não há senha e que os dados ficam no celular.                     | RF01, RNF06                   |
-| Cenários         | Lista de cenários agrupados por tema neutro, sem indicar se são golpes ou comunicações legítimas; abas Cenários e Histórico.                                      | RF02, RF09, RN08              |
-| Conversa         | Mensagens do cenário em formato de chat, opções de ação em ordem aleatória, indicação da etapa atual, aviso de treino e controle de saída.                        | RF03, RF04, RF15, RN07, RNF07 |
-| Feedback         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.                               | RF05, RN02, RNF01             |
-| Resumo           | Resultado do cenário, classificação (golpe ou legítimo), sinais de alerta ou motivo de ser confiável, orientação para a situação real; voltar à lista ou refazer. | RF06, RF10, RN01, RN04        |
-| Histórico        | Desempenho por tipo de golpe e lista de tentativas concluídas, com resultado e data.                                                                              | RF07, RF08                    |
-| Consulta rápida  | Sinais comuns e orientações de ação por tipo de golpe (prioridade desejável).                                                                                     | RF11                          |
-| Tamanho da fonte | Seleção do tamanho do texto em três níveis (prioridade desejável).                                                                                                | RF12                          |
+Primeiro nível de navegação: abas Cenários e Histórico. Segundo nível: telas de um treino (RNF03).
 
 *Fonte: Elaborado pelos autores (2026).*
 
-Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles, como no caso de rótulos com fonte menor que 18 sp, de títulos de lista que citam o tipo de golpe e da ausência de um controle para sair do treino.
+**Quadro 28 - Telas do aplicativo**
 
-## 8 RISCOS E PENDÊNCIAS
-
-### 8.1 Riscos
-
-Os principais riscos identificados e as respectivas ações de mitigação estão no Quadro 7.
-
-**Quadro 7 - Riscos e mitigação**
-
-| **Risco**                                                                                 | **Mitigação**                                                                                                                                                          |
-|-------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Cenários insuficientes ou pouco realistas, comprometendo o valor educativo.               | Definir responsáveis pela redação, basear os textos em cartilhas e materiais públicos sobre golpes e fazer revisão cruzada entre os integrantes.                       |
-| Crescimento do escopo, como a inclusão de análise de mensagens ou aprendizado de máquina. | Manter os itens fora de escopo e aceitar mudanças somente com acordo do grupo e avaliação do prazo.                                                                    |
-| Ausência de validação com o público real.                                                 | Testar o protótipo com ao menos três pessoas idosas antes da entrega final e registrar as observações.                                                                 |
-| Efeito educativo não comprovado.                                                          | Limitar o objetivo ao desempenho em cenários simulados, sem prometer redução de golpes reais.                                                                          |
-| Definição tardia de exigência de API ou autenticação.                                     | Consultar o professor imediatamente e manter o acesso a dados em camada separada da interface.                                                                         |
-| Interface inadequada em tamanho de fonte, contraste ou área de toque.                     | Prototipar as telas cedo e testá-las com o público-alvo.                                                                                                               |
-| Tom infantilizado, que afaste o público adulto.                                           | Evitar elementos excessivos de gamificação e adotar linguagem respeitosa e objetiva.                                                                                   |
-| Divergência entre o código, o protótipo e o diagrama do banco de dados.                   | Tratar este documento como fonte única de referência, atualizar o diagrama e o protótipo a cada alteração do modelo e revisar o código antes de integrá-lo ao projeto. |
+| **Tela**             | **Conteúdo e comportamento**                                                                                                                   | **Requisitos**                 |
+|----------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
+| **Perfil**           | Campo de nome ou apelido e botão para começar; exibida apenas na primeira execução; informa que não há senha e que os dados ficam no celular.  | RF01 e RNF06                   |
+| **Cenários**         | Lista de cenários agrupados por tema neutro, sem indicar se são golpes ou comunicações legítimas.                                              | RF02, RF09 e RN08              |
+| **Conversa**         | Mensagens do cenário em formato de chat, opções de ação em ordem aleatória, indicação da etapa atual, aviso de treino e controle de saída.     | RF03, RF04, RF15, RN07 e RNF07 |
+| **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |
+| **Resumo**           | Resultado do cenário, classificação, sinais de alerta ou motivo de ser confiável e orientação para a situação real; voltar à lista ou refazer. | RF06, RF10, RN01 e RN04        |
+| **Histórico**        | Desempenho por tipo de golpe e lista de tentativas concluídas, com resultado e data.                                                           | RF07 e RF08                    |
+| **Consulta rápida**  | Sinais comuns e orientações de ação por tipo de golpe (prioridade desejável).                                                                  | RF11                           |
+| **Tamanho da fonte** | Seleção do tamanho do texto em três níveis (prioridade desejável).                                                                             | RF12                           |
 
 *Fonte: Elaborado pelos autores (2026).*
 
-### 8.2 Pendências
+## 15 PLANO DE TESTES E VALIDAÇÃO
 
-Ficam pendentes de definição:
+### 15.1 Estratégia
 
-1)  a confirmação, com o professor, da exigência de API ou de autenticação;
+A estratégia combina quatro frentes: análise estática do código com flutter analyze; testes unitários da regra de cálculo do resultado e dos repositórios de dados; testes de widget do fluxo completo de um cenário; e validação com pessoas idosas. A documentação do Flutter descreve os testes unitários, de widget e de integração como níveis complementares de verificação (FLUTTER, 2026), e o projeto adotará os dois primeiros, em linha com o RNF12. Os testes serão escritos junto com cada funcionalidade e executados antes de cada integração ao repositório.
 
-2)  os responsáveis pela redação e pela revisão dos cenários, e as fontes de consulta;
+### 15.2 Casos de teste planejados
 
-3)  a identificação de ao menos três pessoas idosas para o teste do protótipo;
+**Quadro 29 - Casos de teste planejados**
 
-4)  a atualização do diagrama entidade-relacionamento e do protótipo de telas conforme este documento;
-
-5)  a decisão sobre a oferta de modo escuro, caso em que o contraste do RNF01 deve ser verificado nos dois temas;
-
-6)  a validação, nos testes com usuários, dos limites percentuais da RN04.
-
-## 9 CRONOGRAMA PRELIMINAR
-
-O Quadro 8 apresenta uma proposta de distribuição das atividades em seis semanas, com uma entrega demonstrável em cada apresentação semanal. O cronograma está sujeito a ajustes conforme as orientações recebidas do professor.
-
-**Quadro 8 - Cronograma preliminar**
-
-| **Semana** | **Atividades**                                                                                                                                                            | **Entrega na apresentação**    |
-|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
-| 1          | Fechamento dos requisitos, definição dos casos de uso, divisão de tarefas e consulta ao professor sobre API e autenticação.                                               | Documento de requisitos.       |
-| 2          | Protótipo de telas, modelagem do banco conforme o Quadro 5, estrutura inicial do projeto Flutter (camadas e carga inicial dos cenários) e redação dos primeiros cenários. | Protótipo e modelo de dados.   |
-| 3          | Implementação do simulador (fluxo do cenário, opções, feedback, cálculo do resultado e saída do treino) com os primeiros cenários.                                        | Simulador funcional parcial.   |
-| 4          | Registro de tentativas, histórico e evolução; redação dos demais cenários, incluindo os legítimos.                                                                        | Histórico e conteúdo completo. |
-| 5          | Ajustes de acessibilidade, consulta rápida, ajuste de fonte e testes com pessoas idosas.                                                                                  | Versão para testes.            |
-| 6          | Correções, documentação final e preparação da apresentação.                                                                                                               | Versão final.                  |
+| **ID** | **Caso de teste**                                                                  | **Resultado esperado**                                                              | **Origem**        |
+|--------|------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|-------------------|
+| CT01   | Calcular o resultado com 100% dos pontos e nenhuma escolha crítica.                | Resultado adequado.                                                                 | RN04              |
+| CT02   | Calcular o resultado com exatamente 80% dos pontos (8 de 10), sem escolha crítica. | Resultado adequado (limite inclusivo).                                              | RN04              |
+| CT03   | Calcular o resultado com 70% dos pontos, sem escolha crítica.                      | Resultado parcialmente adequado.                                                    | RN04              |
+| CT04   | Calcular o resultado com exatamente 50% dos pontos, sem escolha crítica.           | Resultado parcialmente adequado (limite inclusivo).                                 | RN04              |
+| CT05   | Calcular o resultado com menos de 50% dos pontos.                                  | Resultado inadequado.                                                               | RN04              |
+| CT06   | Calcular o resultado com mais de 80% dos pontos e uma escolha crítica.             | Resultado inadequado.                                                               | RN04              |
+| CT07   | Executar a carga inicial duas vezes seguidas.                                      | Nenhum registro duplicado.                                                          | RNF08             |
+| CT08   | Acrescentar um cenário ao JSON, com tentativas já gravadas, e repetir a carga.     | Cenário novo inserido; tentativas preservadas.                                      | RNF08             |
+| CT09   | Gravar uma opção com pontos igual a 3 e uma mensagem com cenario_id inexistente.   | Ambas as gravações rejeitadas pelo banco.                                           | RNF11             |
+| CT10   | Sair de um treino antes do fim.                                                    | Tentativa gravada como incompleta, com resultado nulo, fora do desempenho.          | RF07, RF08 e RF15 |
+| CT11   | Calcular o desempenho por tipo de golpe com tentativas concluídas e incompletas.   | Soma dos pontos obtidos dividida pela soma dos pontos possíveis, só das concluídas. | RF08              |
+| CT12   | Exibir a mesma etapa várias vezes.                                                 | A opção adequada não ocupa sempre a mesma posição.                                  | RN07              |
+| CT13   | Exibir a lista de cenários.                                                        | Títulos neutros, sem classificação nem nome do tipo de golpe.                       | RN08              |
+| CT14   | Percorrer perfil, lista, conversa, feedback, resumo e retorno à lista.             | Fluxo concluído sem erros e com tentativa gravada.                                  | RF01 a RF07       |
+| CT15   | Inspecionar links e telefones nas telas de simulação.                              | Nenhum é clicável ou discável; aviso de treino visível.                             | RNF07             |
 
 *Fonte: Elaborado pelos autores (2026).*
+
+### 15.3 Validação com pessoas idosas
+
+O teste de usabilidade será realizado com ao menos três pessoas com 60 anos ou mais, em aparelho Android, com participação voluntária e sem coleta de dados pessoais identificáveis (RNF06). Cada participante executará as seguintes tarefas, enquanto um integrante do grupo observa e registra as dificuldades:
+
+1. abrir o aplicativo, informar um nome ou apelido e começar;
+
+2. escolher um cenário na lista e ler a conversa;
+
+3. escolher uma opção em cada etapa e interpretar o feedback;
+
+4. concluir o cenário e explicar o que o resumo apresenta;
+
+5. consultar o histórico e, se já implementado, ajustar o tamanho da fonte.
+
+Serão registradas as dificuldades de leitura, de toque e de compreensão da linguagem, além dos comentários dos participantes. As observações servirão para ajustar o aplicativo, os textos e os limites de 50% e 80% da RN04 antes da versão final.
+
+### 15.4 Critérios de aceitação da versão final
+
+1. todos os requisitos essenciais implementados e verificados;
+
+2. flutter analyze sem avisos e flutter test sem falhas;
+
+3. cenários dos quatro tipos de golpe e ao menos um cenário legítimo de contraste;
+
+4. aplicativo executando sem internet em Android;
+
+5. teste com ao menos três pessoas idosas realizado e registrado;
+
+6. README atualizado com o estado final, as instruções de execução e a estrutura do projeto.
+
+## 16 ACOMPANHAMENTO, CONTROLE DE MUDANÇAS E ENCERRAMENTO
+
+### 16.1 Acompanhamento
+
+O andamento será acompanhado no quadro kanban do GitHub Projects, organizado por responsável, e apresentado ao docente a cada semana. A seção “Estado atual” do README registrará as entregas concluídas e pendentes, de modo que o repositório reflita a situação real do projeto.
+
+### 16.2 Controle de mudanças
+
+Mudanças de escopo só serão aceitas com acordo do grupo e avaliação do impacto no prazo. Alterações no modelo de dados exigirão a atualização do DER, do protótipo e do README, que permanece como fonte única de referência. Itens desejáveis e opcionais poderão ser cortados para preservar os requisitos essenciais.
+
+### 16.3 Encerramento
+
+Ao final do desenvolvimento, o grupo registrará a avaliação do desempenho do projeto, comparando o planejado com o realizado quanto a prazo, escopo e riscos, e as lições aprendidas. Esse registro será incorporado a este documento depois da entrega final, pois depende de resultados que ainda não existem.
 
 ## REFERÊNCIAS
 
@@ -404,6 +962,22 @@ BRASIL. **Lei nº 10.741, de 1º de outubro de 2003**. Dispõe sobre o Estatuto 
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, \[2018\]. Disponível em: https://www.planalto.gov.br/ccivil_03/\_ato2015-2018/2018/lei/l13709.htm. Acesso em: 21 out. 2026.
 
+FLUTTER. **Flutter documentation**. \[S. l.\]: Google, \[2026\]. Disponível em: https://docs.flutter.dev. Acesso em: 6 nov. 2026.
+
+FÓRUM BRASILEIRO DE SEGURANÇA PÚBLICA. **20º Anuário Brasileiro de Segurança Pública**: 2026. São Paulo: FBSP, 2026. Disponível em: https://publicacoes.forumseguranca.org.br/items/bb542342-3cf8-47a5-a51d-a0eb911914b9. Acesso em: 6 nov. 2026.
+
+GAVETT, Brandon E. *et al*. Phishing suspiciousness in older and younger adults: the role of executive functioning. **PLoS ONE**, San Francisco, v. 12, n. 2, e0171620, 2017. DOI: 10.1371/journal.pone.0171620.
+
+IBGE. Proporção de usuários da internet no país ultrapassou 90% da população de 10 anos ou mais, em 2025. **Agência de Notícias IBGE**, Rio de Janeiro, 2 jul. 2026. Disponível em: https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/47408-proporcao-de-usuarios-da-internet-no-pais-ultrapassou-90-da-populacao-de-10-anos-ou-mais-em-2025. Acesso em: 6 nov. 2026.
+
 ISO/IEC/IEEE. **ISO/IEC/IEEE 29148:2018**: systems and software engineering: life cycle processes: requirements engineering. Geneva: ISO, 2018.
+
+PROJECT MANAGEMENT INSTITUTE. **Um guia do conhecimento em gerenciamento de projetos (Guia PMBOK)**. 6. ed. Newtown Square: PMI, 2017.
+
+SHENG, Steve *et al*. Anti-Phishing Phil: the design and evaluation of a game that teaches people not to fall for phish. In: SYMPOSIUM ON USABLE PRIVACY AND SECURITY, 3., 2007, Pittsburgh. **Proceedings** \[...\]. New York: ACM, 2007. p. 88-99. DOI: 10.1145/1280680.1280692.
+
+SOMMERVILLE, Ian. **Engenharia de software**. 10. ed. São Paulo: Pearson Education do Brasil, 2018.
+
+TEKARTIK. **sqflite**: Flutter plugin for SQLite. \[S. l.\]: pub.dev, \[2026\]. Disponível em: https://pub.dev/packages/sqflite. Acesso em: 6 nov. 2026.
 
 WORLD WIDE WEB CONSORTIUM. **Web content accessibility guidelines (WCAG) 2.1**. \[S. l.\]: W3C, 5 jun. 2018. Disponível em: https://www.w3.org/TR/WCAG21/. Acesso em: 21 out. 2026.
