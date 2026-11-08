@@ -1,10 +1,14 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
 
-import 'package:escudo_pix/data/carga_inicial.dart';
 import 'package:escudo_pix/data/historico_repository.dart';
+import 'package:escudo_pix/data/tentativa_repository.dart';
 
 import 'helpers/banco_teste.dart';
+import 'helpers/cenarios_teste.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -37,9 +41,7 @@ void main() {
   test('a carga inicial é idempotente e preserva dados existentes', () async {
     final banco = await abrirBancoDeTeste();
     addTearDown(banco.close);
-    final carga = CargaInicial(banco);
-
-    await carga.carregar();
+    await carregarCenariosDeTeste(banco);
     final cenarioId = (await banco.query('cenario')).single['id'] as int;
     await banco.update(
       'cenario',
@@ -47,7 +49,7 @@ void main() {
       where: 'id = ?',
       whereArgs: [cenarioId],
     );
-    await carga.carregar();
+    await carregarCenariosDeTeste(banco);
 
     expect(await banco.query('tipo_golpe'), hasLength(1));
     expect(await banco.query('sinal_alerta'), hasLength(3));
@@ -59,6 +61,86 @@ void main() {
       'Título já existente',
     );
   });
+
+  test(
+    'acrescenta cenário e preserva tentativa concluída na recarga',
+    () async {
+      final banco = await abrirBancoDeTeste();
+      addTearDown(banco.close);
+      await carregarCenariosDeTeste(banco);
+
+      final usuarioId = await banco.insert('usuario', {'nome': 'Pessoa'});
+      final cenarioId = (await banco.query('cenario')).single['id'] as int;
+      final repositorio = TentativaRepository(banco);
+      final tentativaId = await repositorio.iniciar(
+        usuarioId: usuarioId,
+        cenarioId: cenarioId,
+      );
+      final mensagens = await banco.query(
+        'mensagem',
+        where: 'cenario_id = ?',
+        whereArgs: [cenarioId],
+        orderBy: 'ordem',
+      );
+      for (final mensagem in mensagens) {
+        final opcoes = await banco.query(
+          'opcao',
+          where: 'mensagem_id = ? AND pontos = 2',
+          whereArgs: [mensagem['id']],
+          limit: 1,
+        );
+        await repositorio.registrarEscolha(
+          tentativaId: tentativaId,
+          opcaoId: opcoes.single['id'] as int,
+        );
+      }
+      await repositorio.concluir(tentativaId: tentativaId);
+      final tentativaAntes = (await banco.query(
+        'tentativa',
+        where: 'id = ?',
+        whereArgs: [tentativaId],
+      )).single;
+
+      final dados = jsonDecode(
+        await File('test/fixtures/cenarios_teste.json').readAsString(),
+      ) as Map<String, dynamic>;
+      final cenarioNovo = Map<String, dynamic>.from(
+        dados['cenarios'].single as Map,
+      );
+      cenarioNovo['codigo'] = 'parente_urgente_02';
+      cenarioNovo['titulo'] = 'Outro cenário de teste';
+      dados['cenarios'] = [...dados['cenarios'] as List<dynamic>, cenarioNovo];
+      await carregarCenariosDeTeste(
+        banco,
+        pacote: CenariosTesteBundle(conteudo: jsonEncode(dados)),
+      );
+
+      expect(await banco.query('tipo_golpe'), hasLength(1));
+      expect(await banco.query('sinal_alerta'), hasLength(3));
+      expect(await banco.query('cenario'), hasLength(2));
+      expect(await banco.query('mensagem'), hasLength(4));
+      expect(await banco.query('opcao'), hasLength(12));
+      expect(await banco.query('cenario_sinal'), hasLength(6));
+      expect(await banco.query('tentativa'), hasLength(1));
+      expect(await banco.query('escolha'), hasLength(2));
+      expect(
+        (await banco.query(
+          'cenario',
+          where: 'codigo = ?',
+          whereArgs: ['parente_urgente_02'],
+        )),
+        hasLength(1),
+      );
+      expect(
+        (await banco.query(
+          'tentativa',
+          where: 'id = ?',
+          whereArgs: [tentativaId],
+        )).single,
+        tentativaAntes,
+      );
+    },
+  );
 
   test('rejeita violações de chave estrangeira e de CHECK', () async {
     final banco = await abrirBancoDeTeste();
@@ -90,10 +172,43 @@ void main() {
     );
   });
 
+  test('rejeita opção com 3 pontos e mensagem_id válido', () async {
+    final banco = await abrirBancoDeTeste();
+    addTearDown(banco.close);
+    await carregarCenariosDeTeste(banco);
+    final mensagemId = (await banco.query('mensagem')).first['id'] as int;
+
+    await expectLater(
+      banco.insert('opcao', {
+        'mensagem_id': mensagemId,
+        'texto': 'Opção inválida',
+        'pontos': 3,
+        'consequencia': 'Inválida',
+        'explicacao': 'Inválida',
+      }),
+      throwsA(isA<DatabaseException>()),
+    );
+  });
+
+  test('rejeita mensagem com cenario_id inexistente', () async {
+    final banco = await abrirBancoDeTeste();
+    addTearDown(banco.close);
+
+    await expectLater(
+      banco.insert('mensagem', {
+        'cenario_id': 999,
+        'ordem': 1,
+        'remetente': 'Pessoa',
+        'texto': 'Mensagem inválida',
+      }),
+      throwsA(isA<DatabaseException>()),
+    );
+  });
+
   test('desempenho ignora tentativas incompletas', () async {
     final banco = await abrirBancoDeTeste();
     addTearDown(banco.close);
-    await CargaInicial(banco).carregar();
+    await carregarCenariosDeTeste(banco);
 
     final usuarioId = await banco.insert('usuario', {'nome': 'Pessoa'});
     final cenarioId = (await banco.query('cenario')).single['id'] as int;

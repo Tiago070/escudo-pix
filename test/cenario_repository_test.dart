@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:escudo_pix/data/carga_inicial.dart';
 import 'package:escudo_pix/data/cenario_repository.dart';
 
 import 'helpers/banco_teste.dart';
+import 'helpers/cenarios_teste.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -10,11 +10,10 @@ void main() {
   test('lista cenários por tema com seus IDs', () async {
     final banco = await abrirBancoDeTeste();
     addTearDown(banco.close);
-    await CargaInicial(banco).carregar();
+    await carregarCenariosDeTeste(banco);
 
-    final cenarios = await CenarioRepository(
-      banco,
-    ).listarPorTema(usuarioId: null);
+    final cenarios = await CenarioRepository(banco)
+        .listarPorTema(usuarioId: null);
     final resumos = cenarios['Mensagens de pessoas conhecidas']!;
 
     expect(resumos, hasLength(1));
@@ -25,7 +24,7 @@ void main() {
   test('carrega cenário completo com mensagens, opções e sinais', () async {
     final banco = await abrirBancoDeTeste();
     addTearDown(banco.close);
-    await CargaInicial(banco).carregar();
+    await carregarCenariosDeTeste(banco);
     final cenarioId = (await banco.query('cenario')).single['id'] as int;
 
     final cenario = await CenarioRepository(banco).carregarCompleto(cenarioId);
@@ -46,9 +45,11 @@ void main() {
   test('marca apenas cenários concluídos pelo usuário informado', () async {
     final banco = await abrirBancoDeTeste();
     addTearDown(banco.close);
-    await CargaInicial(banco).carregar();
+    await carregarCenariosDeTeste(banco);
     final usuarioId = await banco.insert('usuario', {'nome': 'Visitante'});
-    final outroUsuarioId = await banco.insert('usuario', {'nome': 'Outra pessoa'});
+    final outroUsuarioId = await banco.insert('usuario', {
+      'nome': 'Outra pessoa',
+    });
     final cenarioId = (await banco.query('cenario')).single['id'] as int;
     final data = DateTime.utc(2026).toIso8601String();
 

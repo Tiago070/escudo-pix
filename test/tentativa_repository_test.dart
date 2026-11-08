@@ -2,16 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'package:escudo_pix/core/resultado_cenario.dart';
-import 'package:escudo_pix/data/carga_inicial.dart';
 import 'package:escudo_pix/data/tentativa_repository.dart';
 
 import 'helpers/banco_teste.dart';
+import 'helpers/cenarios_teste.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Future<({int usuarioId, int cenarioId})> carregarDados(Database banco) async {
-    await CargaInicial(banco).carregar();
+    await carregarCenariosDeTeste(banco);
     final usuarioId = await banco.insert('usuario', {'nome': 'Pessoa'});
     final cenarioId = (await banco.query('cenario')).single['id'] as int;
     return (usuarioId: usuarioId, cenarioId: cenarioId);

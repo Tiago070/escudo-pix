@@ -1,0 +1,98 @@
+{
+  "tipos_golpe": [
+    {
+      "codigo": "parente_mensagem",
+      "nome": "Falso parente",
+      "tema": "Mensagens de pessoas conhecidas",
+      "descricao": "Mensagens fictícias de alguém que diz ser um familiar e pede ajuda.",
+      "orientacoes": "Confirme a identidade por um canal que você já conhece antes de fazer qualquer coisa."
+    }
+  ],
+  "sinais_alerta": [
+    {
+      "codigo": "numero_desconhecido",
+      "descricao": "A mensagem chega de um número que não está salvo."
+    },
+    {
+      "codigo": "pedido_urgente",
+      "descricao": "A pessoa diz que precisa de ajuda com urgência."
+    },
+    {
+      "codigo": "pedido_dinheiro",
+      "descricao": "Há um pedido inesperado de dinheiro."
+    }
+  ],
+  "cenarios": [
+    {
+      "codigo": "parente_urgente_01",
+      "tipo_golpe": "parente_mensagem",
+      "titulo": "Uma mensagem inesperada",
+      "eh_legitimo": 0,
+      "dificuldade": 1,
+      "explicacao_final": "Uma pessoa desconhecida pode estar fingindo ser um familiar. Confirme a identidade por um contato que você já conhece antes de enviar dinheiro.",
+      "sinais": [
+        "numero_desconhecido",
+        "pedido_urgente",
+        "pedido_dinheiro"
+      ],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Oi, sou eu. Troquei de telefone e estou com um problema. Você pode me ajudar?",
+          "opcoes": [
+            {
+              "texto": "Ligar para o número antigo do familiar, ou para outro parente, para confirmar.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "Você confirma, por um contato que já conhece, se a mensagem é verdadeira.",
+              "explicacao": "Ligar para um número que você já conhece é a forma mais segura de saber com quem está falando."
+            },
+            {
+              "texto": "Continuar a conversa sem compartilhar informações.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "A conversa continua, mas você ainda não confirmou quem enviou a mensagem.",
+              "explicacao": "É melhor confirmar a identidade antes de continuar com um pedido inesperado."
+            },
+            {
+              "texto": "Acreditar que é um familiar sem confirmar.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "Você pode acabar seguindo orientações de uma pessoa desconhecida.",
+              "explicacao": "Uma mensagem de um número novo não confirma a identidade da pessoa."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Preciso pagar uma conta agora. Pode enviar um valor? Depois explico tudo.",
+          "opcoes": [
+            {
+              "texto": "Não enviar dinheiro e confirmar o pedido por um contato conhecido.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "Você evita enviar dinheiro antes de confirmar o pedido.",
+              "explicacao": "Urgência e pedido de dinheiro são motivos para confirmar por outro canal."
+            },
+            {
+              "texto": "Dizer que vai confirmar antes de decidir.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Você adia a decisão enquanto tenta confirmar quem enviou a mensagem.",
+              "explicacao": "Pausar antes de agir é mais seguro; confirme com um contato que você já conhece."
+            },
+            {
+              "texto": "Enviar dinheiro imediatamente para ajudar.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O dinheiro pode ser enviado a uma pessoa desconhecida e não ser recuperado.",
+              "explicacao": "Não envie dinheiro a partir de um pedido inesperado sem confirmar a identidade."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
