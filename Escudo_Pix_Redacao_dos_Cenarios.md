@@ -1,6 +1,6 @@
 **ESCUDO PIX**  
 **Redação dos cenários**  
-Documento de apoio ao desenvolvimento, versão 1 para revisão do grupo  
+Documento de apoio ao desenvolvimento  
 Tiago Cardoso Ferreira, Felipe Ramos Silva Reis e Luanna Fernandes da Silva  
 Ceres, GO, 2026
 
