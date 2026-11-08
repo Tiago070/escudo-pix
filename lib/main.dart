@@ -5,7 +5,12 @@ import 'package:sqflite/sqflite.dart';
 import 'core/app_theme.dart';
 import 'data/banco.dart';
 import 'data/carga_inicial.dart';
+import 'data/cenario_repository.dart';
+import 'data/tentativa_repository.dart';
+import 'data/usuario_repository.dart';
 import 'providers/fonte_provider.dart';
+import 'providers/treino_provider.dart';
+import 'providers/usuario_provider.dart';
 import 'screens/cenarios_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
 import 'screens/historico_screen.dart';
@@ -33,6 +38,16 @@ class MyApp extends StatelessWidget {
       providers: [
         Provider<Database>.value(value: banco),
         ChangeNotifierProvider(create: (_) => FonteProvider()),
+        ChangeNotifierProvider(
+          create: (context) =>
+              UsuarioProvider(UsuarioRepository(context.read<Database>())),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => TreinoProvider(
+            CenarioRepository(context.read<Database>()),
+            TentativaRepository(context.read<Database>()),
+          ),
+        ),
       ],
       child: MaterialApp(
         title: 'Escudo Pix',

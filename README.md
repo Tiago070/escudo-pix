@@ -13,8 +13,25 @@ Ceres - GO, 2026
 
 ---
 
+## Estado atual
+
+*Atualizado em 08/11/2026 (início da S3).*
+
+**Concluído:** estrutura Flutter em camadas, tema acessível e abas, banco SQLite com nove tabelas, carga inicial por JSON, repositórios de usuário, cenário, tentativa e histórico com testes, regra RN04 em função pura e tela Cenários com progresso.
+
+**Em andamento (S3):** providers de usuário e de treino, tela Perfil, Conversa, Feedback, Resumo, saída do treino e integração da RN04.
+
+**Pendente:** histórico e conteúdo completo (S4); consulta rápida, ajuste de fonte, verificação de acessibilidade e teste com pessoas idosas (S5); versão final (S6).
+
+**Pendências em aberto:** P2 (responsáveis pela redação e revisão dos cenários), P3 (três pessoas idosas para o teste), P4 (atualização do DER e do protótipo) e P6 (limites da RN04).
+
+**Mudança de responsabilidades:** a partir da S3, Tiago e Felipe trocaram de frente (ver seção 7.1).
+
+---
+
 ## Sumário
 
+- [Estado atual](#estado-atual)
 - [1 DESCRIÇÃO DO PROBLEMA](#1-descrição-do-problema)
   - [1.1 Contexto](#11-contexto)
   - [1.2 Problema central](#12-problema-central)
@@ -237,7 +254,7 @@ Os entregáveis seguem o formato de apresentações semanais de andamento ao doc
 
 ## 5 ESTRUTURA ANALÍTICA DO PROJETO (EAP)
 
-A EAP decompõe o projeto em pacotes de trabalho, de modo a organizar as entregas, os responsáveis e os prazos (PROJECT MANAGEMENT INSTITUTE, 2017). A Figura 1 apresenta a estrutura em dois níveis, e o Quadro 5 detalha os pacotes com responsável e semana prevista. A atribuição segue a divisão definida pelo grupo (telas: Luanna; banco de dados: Felipe; requisitos: Tiago); os pacotes sem responsável único serão distribuídos nas reuniões semanais.
+A EAP decompõe o projeto em pacotes de trabalho, de modo a organizar as entregas, os responsáveis e os prazos (PROJECT MANAGEMENT INSTITUTE, 2017). A Figura 1 apresenta a estrutura em dois níveis, e o Quadro 5 detalha os pacotes com responsável e semana prevista. A atribuição segue a divisão definida pelo grupo (telas: Luanna; banco de dados: Felipe; requisitos: Tiago); a partir da S3, Tiago e Felipe trocaram de frente nos pacotes pendentes (seção 7.1); os pacotes sem responsável único serão distribuídos nas reuniões semanais.
 
 **Figura 1 - Estrutura analítica do projeto Escudo Pix**
 
@@ -267,7 +284,7 @@ flowchart LR
 | **Item** | **Pacote de trabalho**                                           | **Responsável**                     | **Semana** |
 |----------|------------------------------------------------------------------|-------------------------------------|------------|
 | 1.0      | **ESCUDO PIX: projeto completo**                                 | Grupo                               | S1 a S6    |
-| 1.1      | **Gestão e requisitos**                                          | Tiago                               | S1 a S6    |
+| 1.1      | **Gestão e requisitos**                                          | Tiago (S1 e S2) e Felipe (S3 a S6)  | S1 a S6    |
 | 1.1.1    | Documento de requisitos                                          | Tiago                               | S1         |
 | 1.1.2    | Planejamento e quadro kanban por responsável, no GitHub Projects | Tiago                               | S2         |
 | 1.1.3    | Acompanhamento e apresentações semanais                          | Grupo                               | S1 a S6    |
@@ -278,22 +295,22 @@ flowchart LR
 | 1.3      | **Interface e simulador**                                        | Luanna                              | S2 e S3    |
 | 1.3.1    | Tema acessível e navegação por abas                              | Luanna                              | S2         |
 | 1.3.2    | Telas Perfil, Cenários e Conversa                                | Luanna                              | S3         |
-| 1.3.3    | Feedback, Resumo, saída do treino e integração da RN04           | Luanna e Felipe                     | S3         |
+| 1.3.3    | Feedback, Resumo, saída do treino e integração da RN04           | Luanna e Tiago                      | S3         |
 | 1.4      | **Conteúdo (cenários)**                                          | Grupo (a definir)                   | S2 a S5    |
 | 1.4.1    | Cenários de golpe dos quatro tipos                               | Grupo (a definir)                   | S2 a S4    |
 | 1.4.2    | Cenários legítimos de contraste                                  | Grupo (a definir)                   | S4         |
 | 1.4.3    | Revisão cruzada dos textos                                       | Grupo                               | S4 e S5    |
-| 1.5      | **Histórico e apoio ao aprendizado**                             | Luanna e Felipe                     | S4 e S5    |
-| 1.5.1    | Histórico e desempenho por tipo de golpe (RF07 e RF08)           | Felipe (consulta) e Luanna (tela)   | S4         |
+| 1.5      | **Histórico e apoio ao aprendizado**                             | Luanna e Tiago                      | S4 e S5    |
+| 1.5.1    | Histórico e desempenho por tipo de golpe (RF07 e RF08)           | Felipe (consulta, concluída na S2) e Luanna (tela) | S4 |
 | 1.5.2    | Consulta rápida por tipo de golpe (RF11)                         | Luanna                              | S5         |
 | 1.5.3    | Ajuste do tamanho da fonte (RF12)                                | Luanna                              | S5         |
 | 1.6      | **Testes e validação**                                           | Grupo                               | S2 a S5    |
-| 1.6.1    | Testes automatizados de dados e de interface                     | Felipe (dados) e Luanna (interface) | S2 a S5    |
-| 1.6.2    | Verificação de acessibilidade (RNF01 a RNF03)                    | Tiago                               | S5         |
+| 1.6.1    | Testes automatizados de dados e de interface                     | Tiago (dados, a partir da S3) e Luanna (interface) | S2 a S5 |
+| 1.6.2    | Verificação de acessibilidade (RNF01 a RNF03)                    | Felipe                              | S5         |
 | 1.6.3    | Teste com ao menos três pessoas idosas                           | Grupo                               | S5         |
 | 1.7      | **Entrega e apresentação**                                       | Grupo                               | S6         |
 | 1.7.1    | Correções finais                                                 | Grupo                               | S6         |
-| 1.7.2    | Documentação final e README                                      | Tiago                               | S6         |
+| 1.7.2    | Documentação final e README                                      | Felipe                              | S6         |
 | 1.7.3    | Apresentação final                                               | Grupo                               | S6         |
 
 *Fonte: Elaborado pelos autores (2026).*
@@ -343,6 +360,8 @@ O cronograma distribui as atividades em seis semanas de trabalho, encerradas na 
 | **Luanna Fernandes da Silva** | Telas e interface         | Tema acessível, navegação, telas do simulador, perfil, histórico, consulta rápida e testes de interface.       |
 
 *Fonte: Elaborado pelos autores (2026).*
+
+A partir da S3 (08/11/2026), por acordo do grupo (seção 16.2), Tiago e Felipe trocaram de frente: Tiago passou a responder pelos providers, repositórios e testes de dados, e Felipe, pela documentação, pelo acompanhamento dos requisitos e pela verificação de acessibilidade. O Quadro 8 registra a divisão inicial; os pacotes concluídos na S2 permanecem atribuídos a quem os executou.
 
 A orientação e a avaliação semanal do andamento ficam a cargo do docente da disciplina, Prof. Paulo César Melo. A redação e a revisão dos cenários serão compartilhadas pelo grupo, e seus responsáveis ainda serão definidos (seção 8.2).
 
