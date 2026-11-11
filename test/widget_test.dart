@@ -3,6 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 import 'package:escudo_pix/main.dart';
 import 'package:escudo_pix/screens/erro_inicializacao_screen.dart';
+import 'package:escudo_pix/screens/perfil_screen.dart';
 
 import 'helpers/banco_teste.dart';
 import 'helpers/cenarios_teste.dart';
@@ -43,6 +44,7 @@ void main() {
     await pumpUntilFound(tester, find.text('1 de 1 cenários concluídos'));
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('Cenários'), findsNWidgets(2));
+    expect(find.byType(PerfilScreen), findsNothing);
     expect(find.text('1 de 1 cenários concluídos'), findsOneWidget);
     expect(find.text('Concluído'), findsOneWidget);
     expect(find.text('Histórico'), findsOneWidget);

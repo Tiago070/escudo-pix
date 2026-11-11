@@ -14,6 +14,7 @@ import 'providers/usuario_provider.dart';
 import 'screens/cenarios_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
 import 'screens/historico_screen.dart';
+import 'screens/perfil_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +41,9 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => FonteProvider()),
         ChangeNotifierProvider(
           create: (context) =>
-              UsuarioProvider(UsuarioRepository(context.read<Database>())),
+              UsuarioProvider(
+                UsuarioRepository(context.read<Database>()),
+              )..carregar(),
         ),
         ChangeNotifierProvider(
           create: (context) => TreinoProvider(
@@ -52,8 +55,33 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         title: 'Escudo Pix',
         theme: AppTheme.light,
-        home: const InicioScreen(),
+        home: const RoteadorInicial(),
       ),
+    );
+  }
+}
+
+class RoteadorInicial extends StatelessWidget {
+  const RoteadorInicial({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Consumer<UsuarioProvider>(
+      builder: (context, provedor, _) {
+        if (!provedor.carregado) {
+          return const Scaffold(
+            body: Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: 'Carregando perfil',
+              ),
+            ),
+          );
+        }
+
+        return provedor.usuario == null
+            ? const PerfilScreen()
+            : const InicioScreen();
+      },
     );
   }
 }
