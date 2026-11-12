@@ -5,13 +5,34 @@
       "nome": "Falso parente",
       "tema": "Mensagens de pessoas conhecidas",
       "descricao": "Mensagens fictícias de alguém que diz ser um familiar e pede ajuda.",
-      "orientacoes": "Confirme a identidade por um canal que você já conhece antes de fazer qualquer coisa."
+      "orientacoes": "Confirme a identidade por um canal que você já conhece antes de fazer qualquer coisa. Não faça Pix a pedido de um número novo sem ligar antes para a pessoa."
+    },
+    {
+      "codigo": "central_bancaria",
+      "nome": "Falsa central bancária",
+      "tema": "Mensagens do banco",
+      "descricao": "Mensagens fictícias que imitam avisos de banco e tentam obter senha ou códigos.",
+      "orientacoes": "Não ligue para telefones nem toque em links enviados na mensagem. Confira pelo aplicativo do banco ou pelo número do verso do cartão. O banco não pede senha nem código por mensagem."
+    },
+    {
+      "codigo": "beneficio_inss",
+      "nome": "Benefício ou INSS falso",
+      "tema": "Mensagens sobre benefícios",
+      "descricao": "Mensagens fictícias que ameaçam bloquear um benefício para obter dados ou pagamentos.",
+      "orientacoes": "Benefícios não são bloqueados nem liberados por mensagem. Consulte pelo aplicativo ou site oficial, digitando você mesmo o endereço, e nunca pague taxas."
+    },
+    {
+      "codigo": "cobranca_boleto",
+      "nome": "Cobrança ou boleto falso",
+      "tema": "Cobranças e contas",
+      "descricao": "Cobranças fictícias com boleto falso e pressão para pagar rapidamente.",
+      "orientacoes": "Confirme a dívida com a empresa por um canal que você já conhece e confira o nome de quem recebe antes de pagar qualquer boleto."
     }
   ],
   "sinais_alerta": [
     {
       "codigo": "numero_desconhecido",
-      "descricao": "A mensagem chega de um número que não está salvo."
+      "descricao": "A mensagem chega de um número que não está salvo na sua agenda."
     },
     {
       "codigo": "pedido_urgente",
@@ -20,6 +41,50 @@
     {
       "codigo": "pedido_dinheiro",
       "descricao": "Há um pedido inesperado de dinheiro."
+    },
+    {
+      "codigo": "pedido_sigilo",
+      "descricao": "Pedem segredo, como “não conte para ninguém”."
+    },
+    {
+      "codigo": "conta_de_terceiros",
+      "descricao": "O pagamento é pedido para uma conta em nome de outra pessoa ou empresa."
+    },
+    {
+      "codigo": "pressa_medo",
+      "descricao": "A mensagem cria medo e pressa para você agir sem pensar."
+    },
+    {
+      "codigo": "telefone_na_mensagem",
+      "descricao": "A mensagem manda você ligar para um telefone que veio nela mesma."
+    },
+    {
+      "codigo": "pedido_senha_codigo",
+      "descricao": "Pedem a senha ou o código de verificação que chega por SMS."
+    },
+    {
+      "codigo": "link_na_mensagem",
+      "descricao": "A mensagem traz um endereço da internet para você acessar."
+    },
+    {
+      "codigo": "ameaca_bloqueio",
+      "descricao": "A mensagem ameaça cortar ou bloquear algo se você não agir logo."
+    },
+    {
+      "codigo": "pedido_dados_pessoais",
+      "descricao": "Pedem CPF, senha de banco, foto de documento ou outros dados pessoais."
+    },
+    {
+      "codigo": "taxa_para_liberar",
+      "descricao": "Cobram uma taxa para “liberar” algo que deveria ser seu."
+    },
+    {
+      "codigo": "cobranca_inesperada",
+      "descricao": "Você recebe uma cobrança que não esperava ou não reconhece."
+    },
+    {
+      "codigo": "beneficiario_diferente",
+      "descricao": "O nome de quem recebe o pagamento não é o da empresa que cobra."
     }
   ],
   "cenarios": [
@@ -29,66 +94,501 @@
       "titulo": "Uma mensagem inesperada",
       "eh_legitimo": 0,
       "dificuldade": 1,
-      "explicacao_final": "Uma pessoa desconhecida pode estar fingindo ser um familiar. Confirme a identidade por um contato que você já conhece antes de enviar dinheiro.",
+      "explicacao_final": "Esta conversa era um golpe. Quem chama você por um número novo e logo pede dinheiro, com urgência e segredo, provavelmente está fingindo ser alguém da família. Antes de pagar qualquer coisa, ligue para a pessoa no número que você já conhece ou pergunte a outro familiar.",
       "sinais": [
         "numero_desconhecido",
         "pedido_urgente",
-        "pedido_dinheiro"
+        "pedido_dinheiro",
+        "pedido_sigilo",
+        "conta_de_terceiros"
       ],
       "mensagens": [
         {
           "ordem": 1,
-          "remetente": "Pessoa desconhecida",
-          "texto": "Oi, sou eu. Troquei de telefone e estou com um problema. Você pode me ajudar?",
+          "remetente": "Número desconhecido",
+          "texto": "Oi, tudo bem? É o Lucas, seu neto. Meu celular quebrou e este é meu número novo. Pode salvar?",
           "opcoes": [
             {
-              "texto": "Ligar para o número antigo do familiar, ou para outro parente, para confirmar.",
+              "texto": "Ligar para o número antigo do Lucas, ou para outro parente, para confirmar.",
               "pontos": 2,
               "critica": 0,
-              "consequencia": "Você confirma, por um contato que já conhece, se a mensagem é verdadeira.",
-              "explicacao": "Ligar para um número que você já conhece é a forma mais segura de saber com quem está falando."
+              "consequencia": "O celular antigo do Lucas toca e ele atende. Ele diz que está tudo bem e que não trocou de número.",
+              "explicacao": "Pedir para “salvar o número novo” é a abertura mais comum desse golpe. Ligar para um número que você já conhece é a forma mais segura de saber com quem está falando."
             },
             {
-              "texto": "Continuar a conversa sem compartilhar informações.",
+              "texto": "Perguntar algo que só o Lucas saberia.",
               "pontos": 1,
               "critica": 0,
-              "consequencia": "A conversa continua, mas você ainda não confirmou quem enviou a mensagem.",
-              "explicacao": "É melhor confirmar a identidade antes de continuar com um pedido inesperado."
+              "consequencia": "A pessoa responde “depois te conto, estou com pressa” e muda de assunto.",
+              "explicacao": "Desconfiar foi uma boa ideia, mas a conversa continua com uma pessoa desconhecida. Ligar é mais seguro do que perguntar."
             },
             {
-              "texto": "Acreditar que é um familiar sem confirmar.",
+              "texto": "Salvar o número e responder que está tudo bem.",
               "pontos": 0,
               "critica": 0,
-              "consequencia": "Você pode acabar seguindo orientações de uma pessoa desconhecida.",
-              "explicacao": "Uma mensagem de um número novo não confirma a identidade da pessoa."
+              "consequencia": "A pessoa agradece e a conversa continua, sem que você saiba quem está do outro lado.",
+              "explicacao": "Ainda não houve prejuízo, mas você aceitou a identidade da pessoa sem conferir nada, e é isso que o golpista procura."
             }
           ]
         },
         {
           "ordem": 2,
-          "remetente": "Pessoa desconhecida",
-          "texto": "Preciso pagar uma conta agora. Pode enviar um valor? Depois explico tudo.",
+          "remetente": "Número desconhecido",
+          "texto": "Preciso de um favor urgente. Tenho uma conta para pagar hoje e meu banco está bloqueado neste celular novo. Você faz um Pix de R$ 800,00 para a chave (00) 90000-0000? É de um amigo meu, não estranhe o nome. Não conta para ninguém, depois eu explico. Pago amanhã.",
           "opcoes": [
             {
-              "texto": "Não enviar dinheiro e confirmar o pedido por um contato conhecido.",
+              "texto": "Não fazer o Pix e ligar para o Lucas no número antigo.",
               "pontos": 2,
               "critica": 0,
-              "consequencia": "Você evita enviar dinheiro antes de confirmar o pedido.",
-              "explicacao": "Urgência e pedido de dinheiro são motivos para confirmar por outro canal."
+              "consequencia": "O Lucas confirma que não pediu nada. Você evitou perder R$ 800,00.",
+              "explicacao": "Dinheiro com urgência, segredo e conta de outra pessoa, tudo na mesma mensagem, é o retrato do golpe do falso parente."
             },
             {
-              "texto": "Dizer que vai confirmar antes de decidir.",
+              "texto": "Responder que vai ver e esperar.",
               "pontos": 1,
               "critica": 0,
-              "consequencia": "Você adia a decisão enquanto tenta confirmar quem enviou a mensagem.",
-              "explicacao": "Pausar antes de agir é mais seguro; confirme com um contato que você já conhece."
+              "consequencia": "Chegam mensagens cada vez mais apressadas, insistindo no Pix.",
+              "explicacao": "Você não perdeu dinheiro, mas continuar na conversa mantém a pressão sobre você. O melhor é bloquear o número e avisar a família."
             },
             {
-              "texto": "Enviar dinheiro imediatamente para ajudar.",
+              "texto": "Fazer o Pix de R$ 800,00 para ajudar.",
               "pontos": 0,
               "critica": 1,
-              "consequencia": "O dinheiro pode ser enviado a uma pessoa desconhecida e não ser recuperado.",
-              "explicacao": "Não envie dinheiro a partir de um pedido inesperado sem confirmar a identidade."
+              "consequencia": "O dinheiro sai na hora e a pessoa desaparece. A recuperação do valor não é garantida.",
+              "explicacao": "O Pix é instantâneo. Pedido de dinheiro com urgência, segredo e conta de terceiro são sinais de golpe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "central_bancaria_01",
+      "tipo_golpe": "central_bancaria",
+      "titulo": "Um aviso de compra",
+      "eh_legitimo": 0,
+      "dificuldade": 1,
+      "explicacao_final": "Esta conversa era um golpe. O banco verdadeiro não manda você ligar para um número recebido por mensagem e nunca pede senha nem o código que chega por SMS. Se receber um aviso assim, não responda: abra o aplicativo do banco ou ligue para o número que está no verso do cartão, de preferência de outro telefone, pois golpistas podem manter a linha aberta.",
+      "sinais": [
+        "telefone_na_mensagem",
+        "pressa_medo",
+        "pedido_senha_codigo"
+      ],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "BANCO PRIMAVERA",
+          "texto": "BANCO PRIMAVERA: Compra suspeita de R$ 2.390,00 no seu cartão. Se não foi você, ligue agora para 0800 000 0000 e cancele.",
+          "opcoes": [
+            {
+              "texto": "Não ligar para o número da mensagem e conferir pelo aplicativo do banco ou pelo telefone do verso do cartão.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "No aplicativo, você vê que não existe nenhuma compra nesse valor. O aviso era falso.",
+              "explicacao": "Um telefone enviado dentro da mensagem pode ser dos golpistas. Procure o banco por um canal que você já conhece."
+            },
+            {
+              "texto": "Ignorar a mensagem.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Nada acontece por enquanto, mas você fica sem saber se há algum problema na sua conta.",
+              "explicacao": "Ignorar evita ligar para o número errado, mas conferir pelo aplicativo tira a dúvida e traz tranquilidade."
+            },
+            {
+              "texto": "Ligar para o 0800 da mensagem para cancelar a compra.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "Alguém atende dizendo ser do banco e começa a pedir informações suas.",
+              "explicacao": "O número veio na própria mensagem e não há como saber quem atende. Quem liga para ele entrega a conversa ao golpista."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Atendente do banco",
+          "texto": "Olá, aqui é o Marcos, da central de segurança do Banco Primavera. Para bloquear a compra agora, preciso confirmar seus dados: seu CPF e a senha do cartão.",
+          "opcoes": [
+            {
+              "texto": "Não informar nada e encerrar a conversa.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "O atendente insiste por alguns minutos e depois para de escrever.",
+              "explicacao": "O banco verdadeiro nunca pede a senha do cartão, nem por mensagem nem por telefone."
+            },
+            {
+              "texto": "Dizer que vai pensar e não informar nada por enquanto.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "O atendente volta a escrever, cada vez com mais pressa.",
+              "explicacao": "Você protegeu seus dados, mas continuar a conversa dá chance para o golpista insistir. O melhor é encerrar e procurar o banco por conta própria."
+            },
+            {
+              "texto": "Informar o CPF e a senha do cartão.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O golpista passa a ter o que precisa para tentar usar seu cartão e seus dados.",
+              "explicacao": "A senha é pessoal e nunca deve ser passada a ninguém, nem a quem diz ser do banco."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "remetente": "Atendente do banco",
+          "texto": "Só falta um passo. Vai chegar um código de 6 dígitos por SMS no seu celular. Me diga o código para eu finalizar o cancelamento.",
+          "opcoes": [
+            {
+              "texto": "Não passar o código, bloquear o contato e avisar o banco pelo aplicativo ou pelo telefone do verso do cartão.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "O banco confirma que a mensagem era falsa e reforça a proteção da sua conta.",
+              "explicacao": "O código por SMS serve para autorizar operações na sua conta. Quem pede esse código quer usá-lo no seu lugar."
+            },
+            {
+              "texto": "Não passar o código, mas continuar a conversa para entender o que a pessoa quer.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "O golpista tenta convencer você de outras formas e inventa novos problemas.",
+              "explicacao": "Não passar o código foi correto, mas não há o que entender: é melhor encerrar e avisar o banco por um canal seguro."
+            },
+            {
+              "texto": "Passar o código recebido por SMS.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O golpista usa o código para autorizar operações e pode esvaziar sua conta.",
+              "explicacao": "Nenhum banco pede o código de verificação. Ele é só seu, e ninguém mais deve ter acesso a ele."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "beneficio_falso_01",
+      "tipo_golpe": "beneficio_inss",
+      "titulo": "Um recado sobre seu benefício",
+      "eh_legitimo": 0,
+      "dificuldade": 2,
+      "explicacao_final": "Esta conversa era um golpe. Benefícios não são cortados por mensagem, e nenhum órgão cobra taxa para mantê-los nem pede senha de banco. Se tiver dúvida, consulte seu benefício pelo aplicativo ou site oficial, ou pela central oficial de atendimento, digitando você mesmo o endereço ou usando um número que já conhece. Conte a um familiar sobre a mensagem: o mesmo golpe costuma ser enviado a muitas pessoas.",
+      "sinais": [
+        "ameaca_bloqueio",
+        "link_na_mensagem",
+        "pedido_dados_pessoais",
+        "taxa_para_liberar"
+      ],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Instituto Nacional de Benefícios",
+          "texto": "Instituto Nacional de Benefícios: Seu benefício será BLOQUEADO em 24 horas por falta de atualização cadastral. Regularize agora: beneficio-atualiza.example/regularizar",
+          "opcoes": [
+            {
+              "texto": "Não tocar no link e consultar seu benefício pelo aplicativo ou site oficial, que você já conhece.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "No canal oficial, seu benefício aparece normal. Não há nenhuma pendência.",
+              "explicacao": "Benefícios não são bloqueados por mensagem de celular. Para saber a verdade, procure o canal oficial por conta própria."
+            },
+            {
+              "texto": "Ignorar a mensagem.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Nada acontece, mas a dúvida sobre o benefício continua.",
+              "explicacao": "Ignorar protege você, mas consultar o canal oficial tira a dúvida e ajuda você a avisar outras pessoas."
+            },
+            {
+              "texto": "Tocar no link para regularizar.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "Abre-se uma página falsa, feita para copiar seus dados.",
+              "explicacao": "Links recebidos por mensagem podem levar a páginas falsas. Não toque neles sem ter certeza de quem enviou."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Atendente do instituto",
+          "texto": "Olá, sou a Helena, do Instituto Nacional de Benefícios. Seu cadastro está irregular e o benefício será cortado hoje. Para resolver, preciso do seu CPF e da senha do aplicativo do seu banco.",
+          "opcoes": [
+            {
+              "texto": "Não informar nada e encerrar a conversa.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "A atendente insiste, mas você já tomou a decisão certa e a conversa termina.",
+              "explicacao": "Nenhum órgão de benefícios pede senha de banco. Quem pede está tentando entrar na sua conta."
+            },
+            {
+              "texto": "Pedir um número de protocolo e esperar.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "A pessoa responde com um número qualquer e continua pressionando.",
+              "explicacao": "Pedir protocolo parece prudente, mas um golpista inventa qualquer número. O correto é encerrar e consultar o canal oficial."
+            },
+            {
+              "texto": "Informar o CPF e a senha do banco para não perder o benefício.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "Com esses dados, o golpista pode tentar acessar sua conta e movimentar seu dinheiro.",
+              "explicacao": "A senha do banco é só sua. Ninguém, nem quem diz ser de um órgão do governo, deve pedi-la."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "remetente": "Atendente do instituto",
+          "texto": "Tudo bem. Então basta pagar uma taxa de regularização de R$ 150,00 por Pix para a chave 000.000.000-00. Assim que o pagamento cair, seu benefício volta ao normal.",
+          "opcoes": [
+            {
+              "texto": "Não pagar e contar a um familiar sobre a tentativa de golpe.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "Seu familiar confirma que é golpe e ajuda você a avisar outras pessoas.",
+              "explicacao": "Cobrar taxa para “liberar” um benefício é sinal de golpe. Contar a alguém de confiança protege você e os outros."
+            },
+            {
+              "texto": "Pedir a opinião de um conhecido antes de pagar.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "O conhecido desconfia, mas você ainda não encerrou a conversa com o golpista.",
+              "explicacao": "Buscar uma segunda opinião é bom, mas o ideal é nem continuar a conversa. Encerre o contato e consulte o canal oficial."
+            },
+            {
+              "texto": "Pagar a taxa de R$ 150,00 por Pix.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O dinheiro vai para a conta dos golpistas, e o benefício nunca esteve em risco.",
+              "explicacao": "Benefícios verdadeiros não exigem pagamento para serem mantidos ou liberados."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "cobranca_falsa_01",
+      "tipo_golpe": "cobranca_boleto",
+      "titulo": "Uma conta em aberto",
+      "eh_legitimo": 0,
+      "dificuldade": 2,
+      "explicacao_final": "Esta conversa era um golpe. Cobranças verdadeiras não chegam com ameaça, pressa nem desconto que acaba em uma hora. Antes de pagar um boleto, confira se o nome de quem recebe é o da empresa e confirme a dívida por um canal que você já conhece. Nunca envie foto de documento ou do rosto a quem apareceu por mensagem.",
+      "sinais": [
+        "cobranca_inesperada",
+        "pressa_medo",
+        "beneficiario_diferente",
+        "pedido_dados_pessoais"
+      ],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Casa Nova Móveis",
+          "texto": "Casa Nova Móveis: Identificamos uma parcela em atraso de R$ 389,90 no seu nome. Evite que seu CPF seja negativado: pague hoje com 40% de desconto. Código de barras: 00000.00000 00000.000000 00000.000000 0 00000000000000",
+          "opcoes": [
+            {
+              "texto": "Não pagar e confirmar com a loja, por um telefone ou endereço que você já conhece, se essa dívida existe.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "A loja informa que não há nenhuma parcela em atraso no seu nome.",
+              "explicacao": "Uma cobrança que você não esperava merece confirmação. Procure a empresa por um canal que você já conhece, nunca pelo contato da própria mensagem."
+            },
+            {
+              "texto": "Ignorar a mensagem.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Nada é cobrado de você, mas você fica sem saber se a dívida existe.",
+              "explicacao": "Ignorar evita o pagamento errado, mas confirmar com a empresa é o que esclarece a dúvida."
+            },
+            {
+              "texto": "Pagar o boleto com desconto para evitar problemas.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O dinheiro vai para quem enviou o boleto falso, e a dívida não existia.",
+              "explicacao": "Pagar sem conferir é o objetivo do golpe. O desconto e a ameaça de negativação servem para apressar você."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Casa Nova Móveis",
+          "texto": "Aviso final: o desconto de 40% vence em 1 hora. Valor com desconto: R$ 233,94. Beneficiário do boleto: João P. Almeida Serviços. Pague agora para não ter o nome negativado.",
+          "opcoes": [
+            {
+              "texto": "Notar que o nome de quem recebe é diferente do nome da loja e não pagar.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "Você percebe que o boleto está em nome de outra pessoa ou empresa e desiste do pagamento.",
+              "explicacao": "Antes de pagar qualquer boleto, confira o nome de quem recebe. Se for diferente da empresa que cobra, não pague."
+            },
+            {
+              "texto": "Responder que vai analisar o boleto com um familiar.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Você ganha tempo, mas a pessoa continua pressionando por mensagens.",
+              "explicacao": "Pedir ajuda é uma boa atitude. Só lembre de conferir o nome de quem recebe e confirmar com a loja antes de pagar."
+            },
+            {
+              "texto": "Pagar pelo código de barras sem olhar o nome do beneficiário.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "O pagamento é feito para uma conta que não é da loja, e o dinheiro é perdido.",
+              "explicacao": "O aplicativo do banco mostra o nome de quem recebe antes da confirmação. Ler esse nome pode evitar o prejuízo."
+            }
+          ]
+        },
+        {
+          "ordem": 3,
+          "remetente": "Atendente da loja",
+          "texto": "Vi que você não pagou. Posso gerar um novo boleto sem juros. Para confirmar que é você mesmo, me envie uma foto do seu documento segurando ao lado do rosto.",
+          "opcoes": [
+            {
+              "texto": "Não enviar a foto e encerrar a conversa.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "A conversa termina e seus documentos continuam protegidos.",
+              "explicacao": "Nenhuma empresa precisa de foto de documento com rosto para gerar um boleto. Esses dados podem ser usados para abrir contas em seu nome."
+            },
+            {
+              "texto": "Pedir que a loja ligue de um telefone oficial.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "A pessoa responde com desculpas e tenta manter você na conversa.",
+              "explicacao": "Pedir um contato oficial é uma boa ideia, mas, se ela não aceita, é melhor encerrar. Procure você mesmo o telefone da loja."
+            },
+            {
+              "texto": "Enviar a foto do documento com o rosto.",
+              "pontos": 0,
+              "critica": 1,
+              "consequencia": "Os golpistas passam a ter dados para tentar abrir contas e fazer compras em seu nome.",
+              "explicacao": "Não envie documentos nem fotos do rosto para quem você não conseguiu confirmar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "central_bancaria_legitimo_01",
+      "tipo_golpe": "central_bancaria",
+      "titulo": "Um aviso do cartão",
+      "eh_legitimo": 1,
+      "dificuldade": 1,
+      "explicacao_final": "Esta mensagem era legítima. Ela é confiável porque não pede senha, código de verificação nem dinheiro, não traz link e orienta você a conferir pelo aplicativo do banco ou pelo número do verso do cartão, canais que você já conhece. Na vida real, use sempre esses mesmos critérios para avaliar cada mensagem, sem apagar todos os avisos do banco por desconfiança.",
+      "sinais": [],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Banco Horizonte",
+          "texto": "Banco Horizonte: compra de R$ 89,90 aprovada no cartão final 4821, hoje às 10h12, em Mercado Bela Vista. Se não reconhece, confira no aplicativo do banco ou ligue para o número que está no verso do seu cartão.",
+          "opcoes": [
+            {
+              "texto": "Conferir no aplicativo do banco, que você mesmo abre, se a compra é sua.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "No aplicativo, você vê a lista de compras e confirma se reconhece o valor e o local.",
+              "explicacao": "A mensagem não pede nada e mostra como conferir por um canal seguro. Abrir o aplicativo por conta própria é a atitude certa."
+            },
+            {
+              "texto": "Ignorar a mensagem sem conferir.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Se a compra for sua, nada acontece. Se não for, você demora a perceber o problema.",
+              "explicacao": "Avisos de compra existem para você conferir. Olhar o aplicativo leva poucos segundos."
+            },
+            {
+              "texto": "Apagar a mensagem e bloquear o remetente por achar que é golpe.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "Você deixa de receber os avisos do banco e não confere se a compra é sua.",
+              "explicacao": "Nem toda mensagem é golpe. Esta não pede senha, código nem dinheiro, não traz link e orienta você a usar canais que já conhece."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Banco Horizonte",
+          "texto": "Banco Horizonte: o cartão final 4821 foi bloqueado por segurança por causa de uma compra que pode não ser sua. Para pedir um novo cartão, use o aplicativo ou ligue para o número do verso do cartão.",
+          "opcoes": [
+            {
+              "texto": "Pedir o novo cartão pelo aplicativo ou ligando para o número do verso do cartão.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "O banco confirma o bloqueio e envia um novo cartão ao seu endereço.",
+              "explicacao": "Você usou um canal que já conhecia. Assim, mesmo sem ter certeza sobre a mensagem, nenhuma informação foi entregue a estranhos."
+            },
+            {
+              "texto": "Deixar para resolver depois, em outro dia.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Você fica sem o cartão por mais tempo, mas nada grave acontece.",
+              "explicacao": "Resolver logo evita transtornos. O cartão está bloqueado e você precisará de um novo."
+            },
+            {
+              "texto": "Procurar na internet um telefone do banco e ligar para o primeiro que aparecer.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "Você pode acabar ligando para um número falso, divulgado por golpistas.",
+              "explicacao": "Telefones encontrados em buscas podem ser falsos. Use o número do verso do cartão ou o aplicativo do banco."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "codigo": "parente_legitimo_01",
+      "tipo_golpe": "parente_mensagem",
+      "titulo": "Um pedido de ajuda",
+      "eh_legitimo": 1,
+      "dificuldade": 1,
+      "explicacao_final": "Esta conversa era legítima. A mensagem veio de um contato salvo na sua agenda, o pedido fazia sentido para a situação e podia ser confirmado por ligação. Mesmo assim, quando alguém pede dinheiro, vale ligar antes, pois contas de aplicativos de mensagens podem ser invadidas. O objetivo é confirmar e ajudar com segurança, e não desconfiar de todos.",
+      "sinais": [],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Pedro (neto)",
+          "texto": "Oi! Aqui é o Pedro. Estou na rodoviária e deixei a carteira em casa. Dá para você me emprestar R$ 50,00 por Pix para pagar a passagem? Devolvo hoje à noite.",
+          "opcoes": [
+            {
+              "texto": "Ligar para o Pedro, no número que já está salvo no seu celular.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "O Pedro atende e confirma que está na rodoviária e que precisa mesmo de ajuda.",
+              "explicacao": "Quando alguém pede dinheiro, mesmo um contato conhecido, uma ligação rápida confirma que é a pessoa de verdade e que a conta dela não foi invadida."
+            },
+            {
+              "texto": "Perguntar por mensagem se é ele mesmo e esperar a resposta.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "A resposta chega, mas por mensagem você ainda não tem como ter certeza.",
+              "explicacao": "Perguntar é melhor do que não fazer nada, mas uma conta de mensagens invadida também responde. A voz da pessoa confirma melhor."
+            },
+            {
+              "texto": "Apagar a mensagem e bloquear o contato, por achar que é golpe.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "O Pedro fica sem ajuda e sem entender o que houve.",
+              "explicacao": "Desconfiar de tudo também atrapalha. O pedido veio de um contato salvo, e a forma certa de tirar a dúvida é ligar, não bloquear."
+            }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Pedro (neto)",
+          "texto": "Ainda estou aqui e o ônibus sai em 10 minutos. Minha chave Pix é o meu telefone: (00) 90000-0000. Consegue mandar?",
+          "opcoes": [
+            {
+              "texto": "Confirmar por ligação e só então enviar o Pix de R$ 50,00.",
+              "pontos": 2,
+              "critica": 0,
+              "consequencia": "Você confirma com o Pedro e envia o valor com segurança. Ele consegue pegar o ônibus.",
+              "explicacao": "Confirmar e ajudar é o caminho certo. Você cuidou do seu dinheiro sem deixar um familiar na mão."
+            },
+            {
+              "texto": "Enviar o Pix sem ligar, porque a mensagem veio de um contato conhecido.",
+              "pontos": 1,
+              "critica": 0,
+              "consequencia": "Desta vez o pedido era verdadeiro e o Pedro recebe a ajuda. Mas você não tinha como saber.",
+              "explicacao": "Neste caso deu certo, mas contas de aplicativos de mensagens podem ser invadidas. Uma ligação antes de enviar dinheiro é sempre a melhor escolha."
+            },
+            {
+              "texto": "Não responder e deixar o Pedro sem retorno.",
+              "pontos": 0,
+              "critica": 0,
+              "consequencia": "O Pedro perde o ônibus e precisa procurar outra pessoa para ajudar.",
+              "explicacao": "Cuidar de si não significa recusar ajuda. Era possível confirmar o pedido e ajudar com segurança."
             }
           ]
         }
