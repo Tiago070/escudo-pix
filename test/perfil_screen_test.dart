@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -88,7 +89,7 @@ void main() {
     await _pumpUntilFound(tester, find.text('Cenários'));
 
     expect(find.byType(PerfilScreen), findsNothing);
-    expect(find.text('Cenários'), findsNWidgets(2));
-    expect(find.text('Histórico'), findsOneWidget);
+    expect(find.byType(InicioScreen), findsOneWidget);
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
 }

@@ -6,6 +6,7 @@ import '../core/resultado_cenario.dart';
 import '../data/cenario_repository.dart';
 import '../data/tentativa_repository.dart';
 import '../models/cenario_completo.dart';
+import '../models/cenario_resumo.dart';
 import '../models/mensagem.dart';
 import '../models/opcao.dart';
 
@@ -34,8 +35,10 @@ class TreinoProvider extends ChangeNotifier {
   int _indiceEtapa = 0;
   bool _operacaoEmAndamento = false;
   bool _descartado = false;
+  Map<String, List<CenarioResumo>> _cenariosPorTema = const {};
 
   FaseTreino get fase => _fase;
+  Map<String, List<CenarioResumo>> get cenariosPorTema => _cenariosPorTema;
   CenarioCompleto? get cenario => _cenario;
   Mensagem? get mensagemAtual {
     final mensagens = _cenario?.mensagens;
@@ -57,6 +60,39 @@ class TreinoProvider extends ChangeNotifier {
       _escolhidas.fold(0, (total, opcao) => total + opcao.pontos);
   int get pontosMaximos => 2 * totalEtapas;
   String? get mensagemErro => _mensagemErro;
+
+  Future<void> carregarCenarios({required int usuarioId}) async {
+    if (_descartado || _operacaoEmAndamento) {
+      return;
+    }
+
+    _operacaoEmAndamento = true;
+    _fase = FaseTreino.carregando;
+    _mensagemErro = null;
+    _notificar();
+
+    try {
+      final cenarios = await _cenarioRepository.listarPorTema(
+        usuarioId: usuarioId,
+      );
+      if (_descartado) {
+        return;
+      }
+
+      _cenariosPorTema = Map.unmodifiable({
+        for (final entrada in cenarios.entries)
+          entrada.key: List<CenarioResumo>.unmodifiable(entrada.value),
+      });
+      _fase = FaseTreino.inativo;
+      _notificar();
+    } catch (_) {
+      if (!_descartado) {
+        _definirErro('Não foi possível carregar os cenários.');
+      }
+    } finally {
+      _operacaoEmAndamento = false;
+    }
+  }
 
   Future<void> iniciar({required int usuarioId, required int cenarioId}) async {
     if (_descartado || _operacaoEmAndamento) {
@@ -199,7 +235,9 @@ class TreinoProvider extends ChangeNotifier {
       return;
     }
 
-    if ((_fase == FaseTreino.conversa || _fase == FaseTreino.feedback) &&
+    if ((_fase == FaseTreino.conversa ||
+            _fase == FaseTreino.feedback ||
+            _fase == FaseTreino.erro) &&
         _tentativaId != null) {
       _operacaoEmAndamento = true;
       try {

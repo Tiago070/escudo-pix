@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -29,9 +31,10 @@ Future<void> main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, required this.banco});
+  const MyApp({super.key, required this.banco, this.random});
 
   final Database banco;
+  final Random? random;
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +44,14 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => FonteProvider()),
         ChangeNotifierProvider(
           create: (context) =>
-              UsuarioProvider(
-                UsuarioRepository(context.read<Database>()),
-              )..carregar(),
+              UsuarioProvider(UsuarioRepository(context.read<Database>()))
+                ..carregar(),
         ),
         ChangeNotifierProvider(
           create: (context) => TreinoProvider(
             CenarioRepository(context.read<Database>()),
             TentativaRepository(context.read<Database>()),
+            random: random,
           ),
         ),
       ],
