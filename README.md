@@ -371,7 +371,8 @@ A orientação e a avaliação semanal do andamento ficam a cargo do docente da 
 
 | **Categoria**              | **Ferramenta**                                 | **Uso no projeto**                                                          |
 |----------------------------|------------------------------------------------|-----------------------------------------------------------------------------|
-| **Framework**              | Flutter e Dart (compatível com ^3.13.5)        | Aplicativo móvel; plataforma Android como alvo obrigatório (FLUTTER, 2026). |
+| **Framework**              | Flutter e Dart (compatível com ^3.13.5)        | Aplicativo móvel; plataforma Android como alvo obrigatório (FLUTTER, 2026a). |
+| **Interface**              | material_ui                                    | Widgets Material e tema acessível; pacote oficial que substitui package:flutter/material.dart a partir do Flutter 3.47 (FLUTTER, 2026b). |
 | **Persistência**           | SQLite, pelo pacote sqflite                    | Banco local acessado em camada de repositórios (TEKARTIK, 2026).            |
 | **Estado**                 | Provider                                       | Gerenciamento de estado, como a escala de fonte.                            |
 | **Conteúdo**               | Arquivo JSON (assets/cenarios.json)            | Tipos de golpe, sinais de alerta e cenários como dados.                     |
@@ -905,7 +906,7 @@ Primeiro nível de navegação: abas Cenários e Histórico. Segundo nível: tel
 
 ### 15.1 Estratégia
 
-A estratégia combina quatro frentes: análise estática do código com flutter analyze; testes unitários da regra de cálculo do resultado e dos repositórios de dados; testes de widget do fluxo completo de um cenário; e validação com pessoas idosas. A documentação do Flutter descreve os testes unitários, de widget e de integração como níveis complementares de verificação (FLUTTER, 2026), e o projeto adotará os dois primeiros, em linha com o RNF12. Os testes serão escritos junto com cada funcionalidade e executados antes de cada integração ao repositório.
+A estratégia combina quatro frentes: análise estática do código com flutter analyze; testes unitários da regra de cálculo do resultado e dos repositórios de dados; testes de widget do fluxo completo de um cenário; e validação com pessoas idosas. A documentação do Flutter descreve os testes unitários, de widget e de integração como níveis complementares de verificação (FLUTTER, 2026a), e o projeto adotará os dois primeiros, em linha com o RNF12. Os testes serão escritos junto com cada funcionalidade e executados antes de cada integração ao repositório.
 
 ### 15.2 Casos de teste planejados
 
@@ -981,7 +982,9 @@ BRASIL. **Lei nº 10.741, de 1º de outubro de 2003**. Dispõe sobre o Estatuto 
 
 BRASIL. **Lei nº 13.709, de 14 de agosto de 2018**. Lei Geral de Proteção de Dados Pessoais (LGPD). Brasília, DF: Presidência da República, \[2018\]. Disponível em: https://www.planalto.gov.br/ccivil_03/\_ato2015-2018/2018/lei/l13709.htm. Acesso em: 21 out. 2026.
 
-FLUTTER. **Flutter documentation**. \[S. l.\]: Google, \[2026\]. Disponível em: https://docs.flutter.dev. Acesso em: 6 nov. 2026.
+FLUTTER. **Flutter documentation**. \[S. l.\]: Google, \[2026a\]. Disponível em: https://docs.flutter.dev. Acesso em: 6 nov. 2026.
+
+FLUTTER. **material_ui**: Flutter Material Design library. \[S. l.\]: pub.dev, \[2026b\]. Disponível em: https://pub.dev/packages/material_ui. Acesso em: 12 nov. 2026.
 
 FÓRUM BRASILEIRO DE SEGURANÇA PÚBLICA. **20º Anuário Brasileiro de Segurança Pública**: 2026. São Paulo: FBSP, 2026. Disponível em: https://publicacoes.forumseguranca.org.br/items/bb542342-3cf8-47a5-a51d-a0eb911914b9. Acesso em: 6 nov. 2026.
 

@@ -10,3 +10,7 @@ Banco: ative PRAGMA foreign_keys = ON em toda conexão (onConfigure). Datas em I
 Resultado (RN04): 2 pontos opção adequada, 1 parcialmente adequada, 0 inadequada. P = pontos obtidos / (2 x etapas). Inadequado se houve escolha crítica ou P < 50%; adequado se P >= 80% sem escolha crítica; parcialmente adequado nos demais casos. Esse cálculo fica em uma função pura, com testes.
 Opções de cada etapa são exibidas em ordem aleatória (embaralhe na camada de apresentação, não no banco). A lista de cenários não revela se é golpe ou legítimo.
 Qualidade: sem avisos no flutter analyze; testes unitários para repositórios e para o cálculo de resultado. Altere somente o que o pedido descreve e, ao terminar, liste os arquivos criados ou modificados. Em caso de dúvida sobre o modelo de dados, pergunte, não invente tabelas.
+
+## Tecnologias e convenções
+
+Usar sempre package:material_ui/material_ui.dart. Nunca importar package:flutter/material.dart nem package:flutter/cupertino.dart (o Material foi separado do SDK a partir do Flutter 3.47).
