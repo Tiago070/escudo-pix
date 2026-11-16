@@ -1,12 +1,13 @@
-import 'dart:async';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../core/app_theme.dart';
+import '../data/cenario_repository.dart';
 import '../models/cenario_resumo.dart';
 import '../providers/treino_provider.dart';
 import '../providers/usuario_provider.dart';
+import '../widgets/botao_principal.dart';
 import 'treino_screen.dart';
 
 class CenariosScreen extends StatefulWidget {
@@ -17,83 +18,25 @@ class CenariosScreen extends StatefulWidget {
 }
 
 class _CenariosScreenState extends State<CenariosScreen> {
-  TreinoProvider? _treinoProvider;
-  String? _ultimaMensagemErroExibida;
-  bool _carregamentoIniciado = false;
-  bool _listaCarregada = false;
+  late final CenarioRepository _cenarioRepository;
+  late final int? _usuarioId;
+  late Future<Map<String, List<CenarioResumo>>> _cenariosFuture;
   bool _abrindoTreino = false;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (_carregamentoIniciado) {
-      return;
-    }
-
-    _carregamentoIniciado = true;
-    final treino = context.read<TreinoProvider>();
-    _treinoProvider = treino;
-    treino.addListener(_aoAlterarTreino);
-
-    final usuarioId = context.read<UsuarioProvider>().usuario?.id;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) {
-        return;
-      }
-      if (usuarioId == null) {
-        setState(() {
-          _listaCarregada = true;
-        });
-        _mostrarSnackBar('Não foi possível identificar o perfil.');
-      } else {
-        unawaited(treino.carregarCenarios(usuarioId: usuarioId));
-      }
-    });
+  void initState() {
+    super.initState();
+    _cenarioRepository = CenarioRepository(context.read<Database>());
+    _usuarioId = context.read<UsuarioProvider>().usuario?.id;
+    _cenariosFuture = _carregarCenarios();
   }
 
-  @override
-  void dispose() {
-    _treinoProvider?.removeListener(_aoAlterarTreino);
-    super.dispose();
-  }
+  Future<Map<String, List<CenarioResumo>>> _carregarCenarios() =>
+      _cenarioRepository.listarPorTema(usuarioId: _usuarioId);
 
-  void _aoAlterarTreino() {
-    final treino = _treinoProvider;
-    if (!mounted || treino == null) {
-      return;
-    }
-
-    if (!_listaCarregada &&
-        treino.fase != FaseTreino.carregando &&
-        (treino.fase == FaseTreino.inativo || treino.fase == FaseTreino.erro)) {
-      setState(() {
-        _listaCarregada = true;
-      });
-    }
-
-    if (treino.fase != FaseTreino.erro || treino.mensagemErro == null) {
-      _ultimaMensagemErroExibida = null;
-      return;
-    }
-
-    if (_abrindoTreino ||
-        _ultimaMensagemErroExibida == treino.mensagemErro ||
-        ModalRoute.of(context)?.isCurrent != true) {
-      return;
-    }
-
-    final mensagem = treino.mensagemErro!;
-    _ultimaMensagemErroExibida = mensagem;
-    _mostrarSnackBar(mensagem);
-  }
-
-  void _mostrarSnackBar(String mensagem) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || ModalRoute.of(context)?.isCurrent != true) {
-        return;
-      }
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(mensagem)));
+  void _tentarNovamente() {
+    setState(() {
+      _cenariosFuture = _carregarCenarios();
     });
   }
 
@@ -102,9 +45,11 @@ class _CenariosScreenState extends State<CenariosScreen> {
       return;
     }
 
-    final usuarioId = context.read<UsuarioProvider>().usuario?.id;
+    final usuarioId = _usuarioId;
     if (usuarioId == null) {
-      _mostrarSnackBar('Não foi possível identificar o perfil.');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Não foi possível identificar o perfil.')),
+      );
       return;
     }
 
@@ -119,6 +64,13 @@ class _CenariosScreenState extends State<CenariosScreen> {
         return;
       }
 
+      if (treino.fase == FaseTreino.erro) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(treino.mensagemErro!)));
+        await treino.sair();
+        return;
+      }
+
       await Navigator.of(context).push<void>(
         MaterialPageRoute<void>(builder: (_) => const TreinoScreen()),
       );
@@ -127,11 +79,10 @@ class _CenariosScreenState extends State<CenariosScreen> {
       }
 
       setState(() {
-        _abrindoTreino = false;
+        _cenariosFuture = _carregarCenarios();
       });
-      await treino.carregarCenarios(usuarioId: usuarioId);
     } finally {
-      if (mounted && _abrindoTreino) {
+      if (mounted) {
         setState(() {
           _abrindoTreino = false;
         });
@@ -141,11 +92,10 @@ class _CenariosScreenState extends State<CenariosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<TreinoProvider>(
-      builder: (context, treino, _) {
-        if (_abrindoTreino ||
-            !_listaCarregada ||
-            treino.fase == FaseTreino.carregando) {
+    return FutureBuilder<Map<String, List<CenarioResumo>>>(
+      future: _cenariosFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
           return const Center(
             child: CircularProgressIndicator(
               semanticsLabel: 'Carregando cenários',
@@ -153,7 +103,31 @@ class _CenariosScreenState extends State<CenariosScreen> {
           );
         }
 
-        final porTema = treino.cenariosPorTema;
+        if (snapshot.hasError) {
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Não foi possível carregar os cenários.',
+                    style: Theme.of(context).textTheme.bodyLarge,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                  BotaoPrincipal(
+                    texto: 'Tentar de novo',
+                    onPressed: _tentarNovamente,
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        final porTema = snapshot.data!;
         final cenarios = porTema.values.expand((lista) => lista).toList();
         final concluidos = cenarios
             .where((cenario) => cenario.concluido)
@@ -182,12 +156,7 @@ class _CenariosScreenState extends State<CenariosScreen> {
                 semanticsValue:
                     '${total == 0 ? 0 : (100 * concluidos / total).round()}',
               ),
-              if (treino.fase == FaseTreino.erro &&
-                  treino.mensagemErro != null) ...[
-                const SizedBox(height: 16),
-                Text(treino.mensagemErro!),
-              ],
-              if (porTema.isEmpty && treino.fase != FaseTreino.erro) ...[
+              if (porTema.isEmpty) ...[
                 const SizedBox(height: 24),
                 const Text('Nenhum cenário disponível no momento.'),
               ],
