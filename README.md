@@ -15,13 +15,13 @@ Ceres - GO, 2026
 
 ## Estado atual
 
-*Atualizado em 08/11/2026 (início da S3).*
+*Atualizado em 12/11/2026 (fechamento da S3).*
 
-**Concluído:** estrutura Flutter em camadas, tema acessível e abas, banco SQLite com nove tabelas, carga inicial por JSON, repositórios de usuário, cenário, tentativa e histórico com testes, regra RN04 em função pura e tela Cenários com progresso.
+**Concluído:** estrutura Flutter em camadas, tema acessível alinhado ao protótipo, banco SQLite com nove tabelas, carga inicial por JSON, repositórios de usuário, cenário, tentativa e histórico, regra RN04 em função pura, providers de usuário e de treino, telas Perfil, Cenários, Conversa, Feedback e Resumo, saída do treino com confirmação (RF15), seis cenários em `assets/cenarios.json` (quatro golpes e dois legítimos) e testes automatizados de dados, regra e fluxo completo do treino.
 
-**Em andamento (S3):** providers de usuário e de treino, tela Perfil, Conversa, Feedback, Resumo, saída do treino e integração da RN04.
+**Em andamento (S4):** tela Histórico com desempenho por tipo de golpe, revisão cruzada dos cenários e levantamento das fontes dos cenários de benefício e de cobrança.
 
-**Pendente:** histórico e conteúdo completo (S4); consulta rápida, ajuste de fonte, verificação de acessibilidade e teste com pessoas idosas (S5); versão final (S6).
+**Pendente:** consulta rápida, ajuste de fonte, verificação de acessibilidade e teste com pessoas idosas (S5); versão final (S6). Os cenários de reserva (falso parente com acidente e fatura de energia) só entram se o prazo permitir.
 
 **Pendências em aberto:** P2 (responsáveis pela redação e revisão dos cenários), P3 (três pessoas idosas para o teste), P4 (atualização do DER e do protótipo) e P6 (limites da RN04).
 
