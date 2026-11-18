@@ -15,6 +15,7 @@ import 'providers/treino_provider.dart';
 import 'providers/usuario_provider.dart';
 import 'screens/cenarios_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
+import 'screens/ajuda_screen.dart';
 import 'screens/historico_screen.dart';
 import 'screens/perfil_screen.dart';
 
@@ -70,9 +71,8 @@ class MyApp extends StatelessWidget {
             final fator = max(fonte.multiplicador, escalaSistema).toDouble();
             // Respeita a configuração do celular e nunca fica abaixo de 18 sp.
             return MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(fator)),
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: TextScaler.linear(fator)),
               child: child!,
             );
           },
@@ -123,7 +123,9 @@ class _InicioScreenState extends State<InicioScreen> {
     return Scaffold(
       body: _abaSelecionada == 0
           ? const CenariosScreen()
-          : const HistoricoScreen(),
+          : _abaSelecionada == 1
+          ? const HistoricoScreen()
+          : const AjudaScreen(),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _abaSelecionada,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
@@ -142,6 +144,11 @@ class _InicioScreenState extends State<InicioScreen> {
             icon: Icon(Icons.history_outlined),
             selectedIcon: Icon(Icons.history),
             label: 'Histórico',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.help_outline),
+            selectedIcon: Icon(Icons.help),
+            label: 'Ajuda',
           ),
         ],
       ),
