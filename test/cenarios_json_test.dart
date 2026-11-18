@@ -91,5 +91,19 @@ void main() {
         }
       }
     }
+
+    for (final tipo in tipos) {
+      expect(
+        cenarios.any(
+          (cenario) =>
+              cenario['tipo_golpe'] == tipo['codigo'] &&
+              cenario['eh_legitimo'] == 0 &&
+              (cenario['sinais'] as List<dynamic>).isNotEmpty,
+        ),
+        isTrue,
+        reason:
+            'Tipo sem sinais de alerta em cenário de golpe: ${tipo['codigo']}',
+      );
+    }
   });
 }
