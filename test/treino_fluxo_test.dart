@@ -261,10 +261,13 @@ void main() {
     expect(tentativas, hasLength(1));
     expect(tentativas!.single['concluida'], 0);
     expect(tentativas.single['resultado'], isNull);
-    final desempenho = await tester.runAsync(
+    final desempenho = (await tester.runAsync(
       () => HistoricoRepository(banco).desempenhoPorTipo(),
-    );
-    expect(desempenho, isEmpty);
+    ))!;
+    expect(desempenho, hasLength(1));
+    expect(desempenho.single.pontosObtidos, 0);
+    expect(desempenho.single.pontosMaximos, 0);
+    expect(desempenho.single.proporcao, 0);
   }, semanticsEnabled: false);
 
   testWidgets('CT12, CT13 e CT15 mantêm opções aleatórias e lista neutra', (

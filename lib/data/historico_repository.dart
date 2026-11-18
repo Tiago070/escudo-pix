@@ -14,12 +14,12 @@ class HistoricoRepository {
         tipo_golpe.id AS tipo_golpe_id,
         tipo_golpe.nome AS nome,
         tipo_golpe.tema AS tema,
-        SUM(tentativa.pontos_obtidos) AS pontos_obtidos,
-        SUM(tentativa.pontos_maximos) AS pontos_maximos
-      FROM tentativa
-      INNER JOIN cenario ON cenario.id = tentativa.cenario_id
-      INNER JOIN tipo_golpe ON tipo_golpe.id = cenario.tipo_golpe_id
-      WHERE tentativa.concluida = 1
+        COALESCE(SUM(tentativa.pontos_obtidos), 0) AS pontos_obtidos,
+        COALESCE(SUM(tentativa.pontos_maximos), 0) AS pontos_maximos
+      FROM tipo_golpe
+      LEFT JOIN cenario ON cenario.tipo_golpe_id = tipo_golpe.id
+      LEFT JOIN tentativa ON tentativa.cenario_id = cenario.id
+        AND tentativa.concluida = 1
       GROUP BY tipo_golpe.id, tipo_golpe.nome, tipo_golpe.tema
       ORDER BY tipo_golpe.nome
     ''');

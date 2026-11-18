@@ -110,7 +110,11 @@ void main() {
     final tentativa = (await banco.query('tentativa')).single;
     expect(tentativa['concluida'], 0);
     expect(tentativa['resultado'], isNull);
-    expect(await HistoricoRepository(banco).desempenhoPorTipo(), isEmpty);
+    final desempenho = await HistoricoRepository(banco).desempenhoPorTipo();
+    expect(desempenho, hasLength(1));
+    expect(desempenho.single.pontosObtidos, 0);
+    expect(desempenho.single.pontosMaximos, 0);
+    expect(desempenho.single.proporcao, 0);
     expect(await HistoricoRepository(banco).listarConcluidas(), isEmpty);
   });
 

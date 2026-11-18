@@ -228,16 +228,56 @@ void main() {
       'pontos_obtidos': 99,
       'pontos_maximos': 100,
     });
+    await banco.insert('tipo_golpe', {
+      'codigo': 'sem_tentativas',
+      'nome': 'Sem tentativas',
+      'tema': 'Tema sem tentativas',
+      'descricao': 'Tipo sem tentativas concluídas.',
+      'orientacoes': 'Continue com cuidado.',
+    });
 
     final historico = HistoricoRepository(banco);
     final desempenho = await historico.desempenhoPorTipo();
     final tentativas = await historico.listarConcluidas();
 
-    expect(desempenho, hasLength(1));
-    expect(desempenho.single.pontosObtidos, 5);
-    expect(desempenho.single.pontosMaximos, 10);
-    expect(desempenho.single.proporcao, 0.5);
+    expect(desempenho, hasLength(2));
+    final desempenhoComTentativas = desempenho.firstWhere(
+      (tipo) => tipo.nome == 'Falso parente',
+    );
+    final desempenhoSemTentativas = desempenho.firstWhere(
+      (tipo) => tipo.nome == 'Sem tentativas',
+    );
+    expect(desempenhoComTentativas.pontosObtidos, 5);
+    expect(desempenhoComTentativas.pontosMaximos, 10);
+    expect(desempenhoComTentativas.proporcao, 0.5);
+    expect(desempenhoSemTentativas.pontosObtidos, 0);
+    expect(desempenhoSemTentativas.pontosMaximos, 0);
+    expect(desempenhoSemTentativas.proporcao, 0);
     expect(tentativas, hasLength(1));
     expect(tentativas.single.resultado, 1);
+  });
+
+  test('desempenho inclui tipo sem nenhuma tentativa', () async {
+    final banco = await abrirBancoDeTeste();
+    addTearDown(banco.close);
+    await carregarCenariosDeTeste(banco);
+    await banco.insert('tipo_golpe', {
+      'codigo': 'sem_cenario',
+      'nome': 'Outro tipo',
+      'tema': 'Outro tema',
+      'descricao': 'Tipo sem cenário.',
+      'orientacoes': 'Confirme as informações.',
+    });
+
+    final desempenho = await HistoricoRepository(
+      banco,
+    ).desempenhoPorTipo();
+    final tipo = desempenho.singleWhere(
+      (entrada) => entrada.nome == 'Outro tipo',
+    );
+
+    expect(tipo.pontosObtidos, 0);
+    expect(tipo.pontosMaximos, 0);
+    expect(tipo.proporcao, 0);
   });
 }
