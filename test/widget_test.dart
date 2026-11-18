@@ -1,6 +1,5 @@
-import 'dart:ui' show Size;
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sqflite/sqflite.dart';
 
 import 'package:escudo_pix/main.dart';
@@ -62,6 +61,9 @@ void main() {
         'cenario_id': cenarioId,
         'data': DateTime.utc(2026).toIso8601String(),
         'concluida': 1,
+        'pontos_obtidos': 0,
+        'pontos_maximos': 4,
+        'resultado': 0,
       });
     });
     addTearDown(banco.close);
@@ -74,6 +76,11 @@ void main() {
     expect(find.text('1 de 1 cenários concluídos'), findsOneWidget);
     expect(find.text('Concluído'), findsOneWidget);
     expect(find.text('Histórico'), findsOneWidget);
+    expect(
+      MediaQuery.textScalerOf(tester.element(find.text('Cenários').first))
+          .scale(18),
+      27,
+    );
 
     final cenario = find.text('Uma mensagem inesperada');
     await tester.ensureVisible(cenario);
@@ -127,12 +134,14 @@ void main() {
     );
 
     await tester.tap(find.text('Histórico'));
-    await pumpUntilFound(tester, find.text('Esta tela será implementada.'));
+    await pumpUntilFound(tester, find.text('Seu histórico'));
     await tester.pump(const Duration(seconds: 1));
 
-    expect(find.text('Histórico'), findsNWidgets(2));
-    expect(find.text('Esta tela será implementada.'), findsOneWidget);
+    expect(find.text('Histórico'), findsOneWidget);
+    expect(find.text('Seu histórico'), findsOneWidget);
+    expect(find.text('Uma mensagem inesperada'), findsOneWidget);
     expect(find.text('Cenários'), findsOneWidget);
+    expect(find.text('Ajuda'), findsOneWidget);
 
     await tester.tap(find.text('Cenários').last);
     await pumpUntilFound(tester, find.text('1 de 1 cenários concluídos'));

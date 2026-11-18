@@ -11,7 +11,9 @@ class TamanhoFonteScreen extends StatelessWidget {
     final fonte = context.watch<FonteProvider>();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tamanho do texto')),
+      appBar: AppBar(
+        title: const Text('Tamanho do texto', style: TextStyle(fontSize: 18)),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(18),
@@ -75,7 +77,7 @@ class _OpcaoEscala extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           alignment: Alignment.centerLeft,
-          minimumSize: const Size(double.infinity, 56),
+          minimumSize: const Size(0, 56),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           side: BorderSide(color: corBorda, width: escolhida ? 3 : 1),
         ),
