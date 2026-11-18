@@ -41,11 +41,16 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         Provider<Database>.value(value: banco),
-        ChangeNotifierProvider(create: (_) => FonteProvider()),
         ChangeNotifierProvider(
           create: (context) =>
               UsuarioProvider(UsuarioRepository(context.read<Database>()))
                 ..carregar(),
+        ),
+        ChangeNotifierProxyProvider<UsuarioProvider, FonteProvider>(
+          create: (context) =>
+              FonteProvider(UsuarioRepository(context.read<Database>())),
+          update: (_, usuarioProvider, fonteProvider) =>
+              fonteProvider!..sincronizar(usuarioProvider.usuario),
         ),
         ChangeNotifierProvider(
           create: (context) => TreinoProvider(
@@ -55,10 +60,24 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ],
-      child: MaterialApp(
-        title: 'Escudo Pix',
-        theme: AppTheme.light,
-        home: const RoteadorInicial(),
+      child: Consumer<FonteProvider>(
+        builder: (context, fonte, _) => MaterialApp(
+          title: 'Escudo Pix',
+          theme: AppTheme.light,
+          builder: (context, child) {
+            final escalaSistema =
+                MediaQuery.textScalerOf(context).scale(18) / 18;
+            final fator = max(fonte.multiplicador, escalaSistema).toDouble();
+            // Respeita a configuração do celular e nunca fica abaixo de 18 sp.
+            return MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(fator)),
+              child: child!,
+            );
+          },
+          home: const RoteadorInicial(),
+        ),
       ),
     );
   }
