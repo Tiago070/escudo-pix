@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../core/app_theme.dart';
-import '../core/resultado_cenario.dart';
 import '../providers/treino_provider.dart';
 import '../widgets/botao_principal.dart';
+import '../widgets/selo_resultado.dart';
 
 class ResumoScreen extends StatelessWidget {
   const ResumoScreen({super.key, required this.onVoltarAosCenarios});
@@ -27,25 +26,6 @@ class ResumoScreen extends StatelessWidget {
           );
         }
 
-        final cores = Theme.of(context).extension<AppThemeColors>()!;
-        final (classificacao, icone, cor) = switch (resultado) {
-          ResultadoCenario.adequado => (
-            'Adequado',
-            Icons.check_circle_outline,
-            cores.ok,
-          ),
-          ResultadoCenario.parcial => (
-            'Parcialmente adequado',
-            Icons.warning_amber_outlined,
-            cores.warn,
-          ),
-          ResultadoCenario.inadequado => (
-            'Inadequado',
-            Icons.cancel_outlined,
-            cores.bad,
-          ),
-        };
-
         return SingleChildScrollView(
           padding: const EdgeInsets.all(18),
           child: Column(
@@ -63,22 +43,7 @@ class ResumoScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          Icon(icone, color: cor),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              classificacao,
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    color: cor,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                            ),
-                          ),
-                        ],
-                      ),
+                      SeloResultado(resultado: resultado),
                       const SizedBox(height: 8),
                       Text(
                         'Pontos: ${treino.pontosObtidos} de '
