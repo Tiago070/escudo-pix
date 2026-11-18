@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/linha_navegacao.dart';
+import 'consulta_rapida_screen.dart';
 import 'tamanho_fonte_screen.dart';
 
 class AjudaScreen extends StatelessWidget {
@@ -18,6 +19,18 @@ class AjudaScreen extends StatelessWidget {
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 18),
+          LinhaNavegacao(
+            titulo: 'Consulta rápida',
+            subtitulo: 'Sinais de alerta e o que fazer, por tipo de golpe',
+            onTap: () {
+              Navigator.of(context).push<void>(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ConsultaRapidaScreen(),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 10),
           LinhaNavegacao(
             titulo: 'Tamanho do texto',
             subtitulo: 'Normal, grande ou muito grande',
