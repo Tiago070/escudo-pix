@@ -502,7 +502,7 @@ Os requisitos não funcionais definem as restrições de qualidade do aplicativo
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
 | RNF01  | Todo texto exibido ao usuário, inclusive rótulos, legendas e selos, deve ter fonte mínima de 18 sp em qualquer nível de fonte do RF12 e razão de contraste mínima de 4,5:1 em relação ao fundo, conforme o nível AA da WCAG 2.1 (WORLD WIDE WEB CONSORTIUM, 2018). Nenhuma informação deve ser transmitida somente por cor. | Inspeção do tema e dos textos de cada tela, medição do contraste e conferência de que ícone ou texto acompanham a cor. |
 | RNF02  | Os botões devem ter área mínima de 48 dp, com espaçamento que evite toques acidentais.                                                                                                                                                                                                                                      | Inspeção das áreas de toque nas telas e teste de widget das dimensões mínimas.                                         |
-| RNF03  | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo dois níveis: as abas principais (Cenários e Histórico) e as telas de um treino.                                                                                                                                                                     | Revisão do mapa de navegação (Figura 4) e observação nos testes com usuários.                                          |
+| RNF03  | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo dois níveis: as abas principais (Cenários, Histórico e Ajuda) e as telas de um treino.                                                                                                                                                               | Revisão do mapa de navegação (Figura 4) e observação nos testes com usuários.                                          |
 | RNF04  | Os textos devem ser escritos sem jargão técnico, e termos como phishing, quando necessários, devem vir acompanhados de explicação.                                                                                                                                                                                          | Revisão cruzada dos textos e teste com pessoas idosas.                                                                 |
 
 *Fonte: Elaborado pelos autores (2026).*
@@ -867,7 +867,7 @@ Regra: a interface não acessa o SQLite diretamente; todo acesso passa pelos rep
 
 ## 14 TELAS E FLUXO DE NAVEGAÇÃO
 
-O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O fluxo principal é: perfil (somente na primeira execução), lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. As abas Cenários e Histórico formam o primeiro nível de navegação, e as telas de um treino formam o segundo, conforme o RNF03. Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles.
+O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O fluxo principal é: perfil (somente na primeira execução), lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. As abas Cenários, Histórico e Ajuda formam o primeiro nível de navegação, e as telas de um treino e o ajuste do tamanho do texto formam o segundo, conforme o RNF03. Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles.
 
 **Figura 4 - Fluxo de navegação do aplicativo**
 
@@ -875,6 +875,8 @@ O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O flu
 flowchart LR
   P["Perfil<br/>(1ª execução)"] -->|"começar"| C["Cenários (aba)"]
   C <-->|"abas"| H["Histórico (aba)"]
+  H <-->|"abas"| A["Ajuda (aba)"]
+  A --> T["Tamanho do texto"]
   C -->|"iniciar cenário"| CV["Conversa<br/>(uma etapa)"]
   CV -->|"escolher opção"| F["Feedback<br/>(da escolha)"]
   F -->|"próxima etapa"| CV
@@ -883,7 +885,7 @@ flowchart LR
   CV -.->|"sair do treino (RF15)"| C
 ```
 
-Primeiro nível de navegação: abas Cenários e Histórico. Segundo nível: telas de um treino (RNF03).
+Primeiro nível de navegação: abas Cenários, Histórico e Ajuda. Segundo nível: telas de um treino e ajuste do tamanho do texto (RNF03).
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -897,6 +899,7 @@ Primeiro nível de navegação: abas Cenários e Histórico. Segundo nível: tel
 | **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |
 | **Resumo**           | Resultado do cenário, classificação, sinais de alerta ou motivo de ser confiável e orientação para a situação real; voltar à lista ou refazer. | RF06, RF10, RN01 e RN04        |
 | **Histórico**        | Desempenho por tipo de golpe e lista de tentativas concluídas, com resultado e data.                                                           | RF07 e RF08                    |
+| **Ajuda**            | Lista de ajustes e de consulta rápida por tipo de golpe.                                                                                        | RF11 e RF12                    |
 | **Consulta rápida**  | Sinais comuns e orientações de ação por tipo de golpe (prioridade desejável).                                                                  | RF11                           |
 | **Tamanho da fonte** | Seleção do tamanho do texto em três níveis (prioridade desejável).                                                                             | RF12                           |
 
