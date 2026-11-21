@@ -169,4 +169,15 @@ class TentativaRepository {
       );
     });
   }
+
+  Future<bool> possuiTentativaIncompleta(int usuarioId) async {
+    final linhas = await banco.query(
+      'tentativa',
+      columns: ['id'],
+      where: 'usuario_id = ? AND concluida = 0',
+      whereArgs: [usuarioId],
+      limit: 1,
+    );
+    return linhas.isNotEmpty;
+  }
 }

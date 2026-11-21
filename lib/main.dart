@@ -1,4 +1,4 @@
-import 'dart:math';
+﻿import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -12,6 +12,7 @@ import 'data/tentativa_repository.dart';
 import 'data/usuario_repository.dart';
 import 'providers/aparencia_provider.dart';
 import 'providers/fonte_provider.dart';
+import 'providers/lembrete_provider.dart';
 import 'providers/treino_provider.dart';
 import 'providers/usuario_provider.dart';
 import 'screens/ajuda_screen.dart';
@@ -19,6 +20,7 @@ import 'screens/cenarios_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
 import 'screens/historico_screen.dart';
 import 'screens/perfil_screen.dart';
+import 'services/lembrete_service.dart';
 import 'widgets/logo_escudo_pix.dart';
 
 Future<void> main() async {
@@ -26,17 +28,37 @@ Future<void> main() async {
   try {
     final banco = await Banco.abrir();
     await CargaInicial(banco).carregar();
-    runApp(MyApp(banco: banco));
+    final lembreteService = LembreteServicePlugin();
+    runApp(MyApp(banco: banco, lembreteService: lembreteService));
   } catch (erro, stackTrace) {
     debugPrint('Falha ao inicializar o aplicativo: $erro\n$stackTrace');
-    runApp(const ErroInicializacaoScreen());
+    runApp(const ErroInicializacaoApp());
+  }
+}
+
+class ErroInicializacaoApp extends StatelessWidget {
+  const ErroInicializacaoApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Escudo Pix',
+      theme: AppTheme.claro,
+      home: const ErroInicializacaoScreen(),
+    );
   }
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key, required this.banco, this.random});
+  const MyApp({
+    super.key,
+    required this.banco,
+    required this.lembreteService,
+    this.random,
+  });
 
   final Database banco;
+  final LembreteService lembreteService;
   final Random? random;
 
   @override
@@ -68,6 +90,21 @@ class MyApp extends StatelessWidget {
             random: random,
           ),
         ),
+        ChangeNotifierProxyProvider2<UsuarioProvider, TreinoProvider,
+            LembreteProvider>(
+          create: (context) => LembreteProvider(
+            lembreteService,
+            UsuarioRepository(context.read<Database>()),
+            TentativaRepository(context.read<Database>()),
+            CenarioRepository(context.read<Database>()),
+          ),
+          update: (_, usuarioProvider, treinoProvider, lembreteProvider) {
+            final provider = lembreteProvider!;
+            provider.sincronizar(usuarioProvider.usuario);
+            provider.sincronizarTreino(treinoProvider);
+            return provider;
+          },
+        ),
       ],
       child: Consumer2<FonteProvider, AparenciaProvider>(
         builder: (context, fonte, aparencia, _) => MaterialApp(
@@ -78,10 +115,12 @@ class MyApp extends StatelessWidget {
                 MediaQuery.textScalerOf(context).scale(18) / 18;
             final fator = max(fonte.multiplicador, escalaSistema).toDouble();
             // Respeita a configuração do celular e nunca fica abaixo de 18 sp.
-            return MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(fator)),
-              child: child!,
+            return ObservadorCicloVidaLembretes(
+              child: MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(fator)),
+                child: child!,
+              ),
             );
           },
           home: const RoteadorInicial(),
@@ -89,6 +128,44 @@ class MyApp extends StatelessWidget {
       ),
     );
   }
+}
+
+class ObservadorCicloVidaLembretes extends StatefulWidget {
+  const ObservadorCicloVidaLembretes({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<ObservadorCicloVidaLembretes> createState() =>
+      _ObservadorCicloVidaLembretesState();
+}
+
+class _ObservadorCicloVidaLembretesState
+    extends State<ObservadorCicloVidaLembretes> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final lembretes = context.read<LembreteProvider>();
+    if (state == AppLifecycleState.paused) {
+      lembretes.aoIrParaSegundoPlano();
+    } else if (state == AppLifecycleState.resumed) {
+      lembretes.aoVoltarPrimeiroPlano();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class RoteadorInicial extends StatelessWidget {
