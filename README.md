@@ -376,6 +376,7 @@ A orientação e a avaliação semanal do andamento ficam a cargo do docente da 
 | **Persistência**           | SQLite, pelo pacote sqflite                    | Banco local acessado em camada de repositórios (TEKARTIK, 2026).            |
 | **Estado**                 | Provider                                       | Gerenciamento de estado, como a escala de fonte.                            |
 | **Conteúdo**               | Arquivo JSON (assets/cenarios.json)            | Tipos de golpe, sinais de alerta e cenários como dados.                     |
+| **Fonte**                  | Atkinson Hyperlegible (SIL Open Font License 1.1, OFL.txt em assets/fonts) | Tipografia empacotada no aplicativo, sem download em tempo de execução (RNF05). |
 | **Qualidade**              | flutter analyze e flutter test                 | Análise estática e testes automatizados.                                    |
 | **Gestão e versionamento** | Git, GitHub e GitHub Projects                  | Código, README e quadro kanban por responsável.                             |
 | **Protótipo**              | HTML                                           | Referência visual e de textos das telas.                                    |
@@ -443,7 +444,9 @@ Os requisitos funcionais descrevem o que o sistema deverá fazer e estão organi
 
 | **ID** | **Requisito**                                                                                                                                                                                                                                 | **Prioridade** |
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
-| RF01   | O sistema deve permitir a criação de um perfil local simples, com nome ou apelido, sem exigência de senha, exibindo a tela de perfil apenas na primeira execução. Se o nome for deixado em branco, o sistema deve assumir o nome “Visitante”. | Essencial      |
+| RF01   | O sistema deve permitir a criação de um perfil local simples na primeira execução, com nome ou apelido, sem exigência de senha. Se o nome for deixado em branco, o sistema deve assumir o nome “Visitante”. | Essencial      |
+| RF16   | O sistema deve permitir registrar no perfil, de forma opcional, a faixa etária e o motivo de uso do aplicativo, e deve permitir editar esses dados e o nome a qualquer momento. | Essencial      |
+| RF17   | O sistema deve exibir uma tela inicial com acesso ao treino, ao histórico, à ajuda e ao perfil. | Essencial      |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -502,7 +505,7 @@ Os requisitos não funcionais definem as restrições de qualidade do aplicativo
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
 | RNF01  | Todo texto exibido ao usuário, inclusive rótulos, legendas e selos, deve ter fonte mínima de 18 sp em qualquer nível de fonte do RF12 e razão de contraste mínima de 4,5:1 em relação ao fundo, conforme o nível AA da WCAG 2.1 (WORLD WIDE WEB CONSORTIUM, 2018). Nenhuma informação deve ser transmitida somente por cor. | Inspeção do tema e dos textos de cada tela, medição do contraste e conferência de que ícone ou texto acompanham a cor. |
 | RNF02  | Os botões devem ter área mínima de 48 dp, com espaçamento que evite toques acidentais.                                                                                                                                                                                                                                      | Inspeção das áreas de toque nas telas e teste de widget das dimensões mínimas.                                         |
-| RNF03  | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo dois níveis: as abas principais (Cenários, Histórico e Ajuda) e as telas de um treino.                                                                                                                                                               | Revisão do mapa de navegação (Figura 4) e observação nos testes com usuários.                                          |
+| RNF03  | Cada tela deve ter uma ação principal, e a navegação deve ter no máximo três níveis: Início; as listas (Cenários, Histórico e Ajuda); e as telas de um treino.                                                                                                                                                               | Revisão do mapa de navegação (Figura 4) e observação nos testes com usuários.                                          |
 | RNF04  | Os textos devem ser escritos sem jargão técnico, e termos como phishing, quando necessários, devem vir acompanhados de explicação.                                                                                                                                                                                          | Revisão cruzada dos textos e teste com pessoas idosas.                                                                 |
 
 *Fonte: Elaborado pelos autores (2026).*
@@ -515,6 +518,8 @@ Os requisitos não funcionais definem as restrições de qualidade do aplicativo
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------|
 | RNF06  | Os dados devem ficar armazenados apenas no dispositivo, sem coleta nem transmissão de dados pessoais reais, em consonância com os princípios da finalidade e da necessidade da LGPD (BRASIL, 2018). | Revisão do código e dos dados armazenados.         |
 | RNF07  | Links e telefones presentes nos cenários não devem ser clicáveis nem discáveis, e toda tela de simulação deve indicar claramente que se trata de um treino.                                         | Inspeção das telas de conversa, feedback e resumo. |
+
+Faixa etária e motivo de uso, quando informados, são opcionais, permanecem apenas no aparelho e são usados somente para personalizar a saudação da tela inicial e definir o tamanho de fonte inicial, em atenção à finalidade e à necessidade previstas na LGPD (BRASIL, 2018).
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -644,6 +649,12 @@ erDiagram
     INTEGER id PK
     TEXT nome
     INTEGER tamanho_fonte
+    INTEGER tema
+    INTEGER lembretes
+    INTEGER faixa_etaria
+    INTEGER motivo
+    TEXT data_criacao
+    TEXT data_atualizacao
   }
   tentativa {
     INTEGER id PK
@@ -717,8 +728,14 @@ O Quadro 22 descreve as entidades de conteúdo, e o Quadro 23, as entidades de u
 |---------------------------------------------------------|----------|------------------|-----------------------------------------------------------------------|
 | **usuario: perfil local do usuário**                    |          |                  |                                                                       |
 | id                                                      | INTEGER  | PK               | Identificador do usuário                                              |
-| nome                                                    | TEXT     |                  | Nome ou apelido (padrão “Visitante”)                                  |
-| tamanho_fonte                                           | INTEGER  |                  | Nível de fonte escolhido (RF12)                                       |
+| nome                                                    | TEXT     | NOT NULL         | Nome ou apelido (padrão “Visitante”)                                  |
+| tamanho_fonte                                           | INTEGER  | NOT NULL, 0 a 4  | Nível de tamanho de fonte (RF12)                                      |
+| tema                                                    | INTEGER  | NOT NULL, 0 a 2  | Preferência de tema: 0 claro, 1 escuro, 2 alto contraste              |
+| lembretes                                               | INTEGER  | NOT NULL, 0 a 2  | Lembretes: 0 desligado, 1 diário, 2 semanal                           |
+| faixa_etaria                                            | INTEGER  | nulo ou 0 a 3    | Faixa etária opcional: 0 menos de 60, 1 de 60 a 69, 2 de 70 a 79, 3 de 80 ou mais; nulo indica não informado |
+| motivo                                                  | INTEGER  | nulo ou 0 a 4    | Motivo de uso opcional: 0 prevenir, 1 já foi vítima, 2 ensinar, 3 indicação, 4 outro; nulo indica não informado |
+| data_criacao                                            | TEXT     | NOT NULL, ISO 8601 | Data e hora de criação do perfil                                    |
+| data_atualizacao                                        | TEXT     | ISO 8601         | Data e hora da última atualização do perfil                           |
 | **tentativa: execução de um cenário por um usuário**    |          |                  |                                                                       |
 | id                                                      | INTEGER  | PK               | Identificador da tentativa                                            |
 | usuario_id                                              | INTEGER  | FK usuario(id)   | Usuário que executou                                                  |
@@ -769,7 +786,9 @@ Para garantir a consistência dos dados, valerão as regras a seguir:
 
 6. o desempenho por tipo de golpe será calculado por consulta sobre as tentativas concluídas, sem armazenamento próprio;
 
-7. a carga inicial inserirá apenas os cenários cujo codigo ainda não exista, sem apagar tentativas já registradas.
+7. a carga inicial inserirá apenas os cenários cujo codigo ainda não exista, sem apagar tentativas já registradas;
+
+8. na versão 2 do banco, como o aplicativo ainda não possui usuários reais, a atualização a partir da versão 1 recria todas as tabelas na ordem inversa das chaves estrangeiras e executa novamente a criação das tabelas e a carga inicial do conteúdo.
 
 O Quadro 25 mostra a estrutura do arquivo assets/cenarios.json, que permitirá incluir novos cenários sem alterar o código do aplicativo.
 
@@ -861,22 +880,25 @@ Regra: a interface não acessa o SQLite diretamente; todo acesso passa pelos rep
 | **Provider para o estado**                          | Solução recomendada na documentação do Flutter e adequada ao tamanho do projeto.           |
 | **Navegação linear por etapas**                     | Mantém uma ação principal por tela e reduz a carga cognitiva (RNF03 e RN09).               |
 | **Tema apenas claro**                               | Reduz o escopo e simplifica a verificação de contraste do RNF01.                           |
-| **Fonte padrão do sistema**                         | Evita o download de recursos em tempo de execução (RNF05).                                 |
+| **Atkinson Hyperlegible empacotada no app**         | Fonte empacotada no aplicativo, sem download em tempo de execução (RNF05).                 |
 
 *Fonte: Elaborado pelos autores (2026).*
 
 ## 14 TELAS E FLUXO DE NAVEGAÇÃO
 
-O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O fluxo principal é: perfil (somente na primeira execução), lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. As abas Cenários, Histórico e Ajuda formam o primeiro nível de navegação, e as telas de um treino e o ajuste do tamanho do texto formam o segundo, conforme o RNF03. Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles.
+O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O fluxo principal é: perfil na primeira execução, tela inicial, lista de cenários, conversa, feedback da escolha, nova etapa ou resumo e, por fim, retorno à lista. A navegação tem no máximo três níveis: Início; as listas (Cenários, Histórico e Ajuda); e as telas de um treino, conforme o RNF03. Na implementação, valem os requisitos deste documento sempre que o protótipo divergir deles.
 
 **Figura 4 - Fluxo de navegação do aplicativo**
 
 ```mermaid
 flowchart LR
-  P["Perfil<br/>(1ª execução)"] -->|"começar"| C["Cenários (aba)"]
-  C <-->|"abas"| H["Histórico (aba)"]
-  H <-->|"abas"| A["Ajuda (aba)"]
+  P["Perfil<br/>(1ª execução)"] -->|"começar"| I["Início"]
+  I -->|"perfil"| PE["Perfil<br/>(editar)"]
+  I -->|"treinar"| C["Cenários<br/>(lista)"]
+  I -->|"histórico"| H["Histórico<br/>(lista)"]
+  I -->|"ajuda"| A["Ajuda<br/>(lista)"]
   A --> T["Tamanho do texto"]
+  A --> CR["Consulta rápida"]
   C -->|"iniciar cenário"| CV["Conversa<br/>(uma etapa)"]
   CV -->|"escolher opção"| F["Feedback<br/>(da escolha)"]
   F -->|"próxima etapa"| CV
@@ -885,7 +907,7 @@ flowchart LR
   CV -.->|"sair do treino (RF15)"| C
 ```
 
-Primeiro nível de navegação: abas Cenários, Histórico e Ajuda. Segundo nível: telas de um treino e ajuste do tamanho do texto (RNF03).
+Níveis de navegação: Início; listas de Cenários, Histórico e Ajuda; e telas de um treino (RNF03).
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -893,7 +915,8 @@ Primeiro nível de navegação: abas Cenários, Histórico e Ajuda. Segundo nív
 
 | **Tela**             | **Conteúdo e comportamento**                                                                                                                   | **Requisitos**                 |
 |----------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
-| **Perfil**           | Campo de nome ou apelido e botão para começar; exibida apenas na primeira execução; informa que não há senha e que os dados ficam no celular.  | RF01 e RNF06                   |
+| **Perfil**           | Nome ou apelido e, de forma opcional, faixa etária e motivo de uso; exibida na primeira execução e acessível para edição pela tela inicial. Informa que os dados ficam no celular. | RF01, RF16 e RNF06             |
+| **Início**           | Saudação, acesso ao perfil e ações para treinar, ver o histórico e abrir a ajuda.                                                              | RF17                           |
 | **Cenários**         | Lista de cenários agrupados por tema neutro, sem indicar se são golpes ou comunicações legítimas.                                              | RF02, RF09 e RN08              |
 | **Conversa**         | Mensagens do cenário em formato de chat, opções de ação em ordem aleatória, indicação da etapa atual, aviso de treino e controle de saída.     | RF03, RF04, RF15, RN07 e RNF07 |
 | **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |
