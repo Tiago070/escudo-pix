@@ -50,7 +50,14 @@ class LinhaNavegacao extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.chevron_right, size: 28, color: cores.secundario),
+                Flexible(
+                  flex: 0,
+                  child: Icon(
+                    Icons.chevron_right,
+                    size: 28,
+                    color: cores.secundario,
+                  ),
+                ),
               ],
             ),
           ),

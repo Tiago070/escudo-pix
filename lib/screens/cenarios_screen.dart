@@ -92,95 +92,100 @@ class _CenariosScreenState extends State<CenariosScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Map<String, List<CenarioResumo>>>(
-      future: _cenariosFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(
-            child: CircularProgressIndicator(
-              semanticsLabel: 'Carregando cenários',
-            ),
-          );
-        }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Cenários')),
+      body: FutureBuilder<Map<String, List<CenarioResumo>>>(
+        future: _cenariosFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: 'Carregando cenários',
+              ),
+            );
+          }
 
-        if (snapshot.hasError) {
-          return SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Não foi possível carregar os cenários.',
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  BotaoPrincipal(
-                    texto: 'Tentar de novo',
-                    onPressed: _tentarNovamente,
-                  ),
-                ],
-              ),
-            ),
-          );
-        }
-
-        final porTema = snapshot.data!;
-        final cenarios = porTema.values.expand((lista) => lista).toList();
-        final concluidos = cenarios
-            .where((cenario) => cenario.concluido)
-            .length;
-        final total = cenarios.length;
-
-        return SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(18),
-            children: [
-              Text(
-                'Cenários',
-                style: Theme.of(context).textTheme.displaySmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 18),
-              Text(
-                '$concluidos de $total cenários concluídos',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: 12),
-              LinearProgressIndicator(
-                value: total == 0 ? 0 : concluidos / total,
-                minHeight: 12,
-                semanticsLabel: 'Progresso dos cenários',
-                semanticsValue:
-                    '${total == 0 ? 0 : (100 * concluidos / total).round()}',
-              ),
-              if (porTema.isEmpty) ...[
-                const SizedBox(height: 24),
-                const Text('Nenhum cenário disponível no momento.'),
-              ],
-              for (final entrada in porTema.entries) ...[
-                const SizedBox(height: 24),
-                Text(
-                  entrada.key,
-                  style: Theme.of(context).textTheme.headlineSmall,
+          if (snapshot.hasError) {
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Não foi possível carregar os cenários.',
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    BotaoPrincipal(
+                      texto: 'Tentar de novo',
+                      onPressed: _tentarNovamente,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 10),
-                for (final cenario in entrada.value) ...[
-                  _LinhaCenario(
-                    cenario: cenario,
-                    onTap: _abrindoTreino
-                        ? null
-                        : () => _abrirTreino(cenario.id),
+              ),
+            );
+          }
+
+          final porTema = snapshot.data!;
+          final cenarios = porTema.values.expand((lista) => lista).toList();
+          final concluidos = cenarios
+              .where((cenario) => cenario.concluido)
+              .length;
+          final total = cenarios.length;
+
+          return SafeArea(
+            child: ListView(
+              padding: const EdgeInsets.all(18),
+              children: [
+                Text(
+                  'Cenários',
+                  style: Theme.of(context)
+                      .textTheme
+                      .displaySmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 18),
+                Text(
+                  '$concluidos de $total cenários concluídos',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 12),
+                LinearProgressIndicator(
+                  value: total == 0 ? 0 : concluidos / total,
+                  minHeight: 12,
+                  semanticsLabel: 'Progresso dos cenários',
+                  semanticsValue:
+                      '${total == 0 ? 0 : (100 * concluidos / total).round()}',
+                ),
+                if (porTema.isEmpty) ...[
+                  const SizedBox(height: 24),
+                  const Text('Nenhum cenário disponível no momento.'),
+                ],
+                for (final entrada in porTema.entries) ...[
+                  const SizedBox(height: 24),
+                  Text(
+                    entrada.key,
+                    style: Theme.of(context).textTheme.headlineSmall,
                   ),
                   const SizedBox(height: 10),
+                  for (final cenario in entrada.value) ...[
+                    _LinhaCenario(
+                      cenario: cenario,
+                      onTap: _abrindoTreino
+                          ? null
+                          : () => _abrirTreino(cenario.id),
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                 ],
               ],
-            ],
-          ),
-        );
-      },
+            ),
+          );
+        },
+      ),
     );
   }
 }

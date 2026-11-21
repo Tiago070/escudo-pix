@@ -45,18 +45,21 @@ Future<void> _aguardarEncontrar(WidgetTester tester, Finder finder) async {
 
 Future<void> _abrirAplicativo(WidgetTester tester, Database banco) async {
   await tester.pumpWidget(MyApp(banco: banco));
-  await _aguardarEncontrar(tester, find.text('0 de 1 cenários concluídos'));
+  await _aguardarEncontrar(tester, find.byType(InicioScreen));
 }
 
 Future<void> _abrirAjuda(WidgetTester tester) async {
-  await tester.tap(find.text('Ajuda').last);
+  final botaoAjuda = find.widgetWithText(OutlinedButton, 'Ajuda');
+  await tester.ensureVisible(botaoAjuda);
+  await tester.pumpAndSettle();
+  await tester.tap(botaoAjuda);
   await _aguardarEncontrar(tester, find.text('Tamanho do texto'));
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('a aba Ajuda abre a opção de tamanho do texto', (tester) async {
+  testWidgets('a tela Ajuda abre a opção de tamanho do texto', (tester) async {
     _configurarTela(tester);
     late final Database banco;
     await tester.runAsync(() async {
@@ -65,8 +68,7 @@ void main() {
     addTearDown(banco.close);
     await _abrirAplicativo(tester, banco);
 
-    await tester.tap(find.text('Ajuda').last);
-    await _aguardarEncontrar(tester, find.byType(AjudaScreen));
+    await _abrirAjuda(tester);
 
     expect(find.byType(AjudaScreen), findsOneWidget);
     expect(find.text('Tamanho do texto'), findsOneWidget);
@@ -87,7 +89,10 @@ void main() {
     await tester.tap(find.text('Tamanho do texto'));
     await _aguardarEncontrar(tester, find.byType(TamanhoFonteScreen));
 
-    final botoes = find.byType(OutlinedButton);
+    final botoes = find.descendant(
+      of: find.byType(TamanhoFonteScreen),
+      matching: find.byType(OutlinedButton),
+    );
     expect(botoes, findsNWidgets(3));
     for (var indice = 0; indice < botoes.evaluate().length; indice++) {
       expect(
@@ -120,7 +125,7 @@ void main() {
   });
 
   testWidgets(
-    'escala muito grande não causa overflow nas abas e na tela de ajuste',
+    'escala muito grande não causa overflow nas telas principais e no ajuste',
     (tester) async {
       _configurarTela(tester);
       late final Database banco;
@@ -132,15 +137,16 @@ void main() {
 
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.text('Histórico'));
+      final historico = find.widgetWithText(OutlinedButton, 'Histórico');
+      await tester.ensureVisible(historico);
+      await tester.pumpAndSettle();
+      await tester.tap(historico);
       await _aguardarEncontrar(tester, find.text('Seu histórico'));
       expect(tester.takeException(), isNull);
+      await tester.tap(find.byType(BackButton));
+      await _aguardarEncontrar(tester, find.byType(InicioScreen));
 
-      await tester.tap(find.text('Ajuda').last);
-      await _aguardarEncontrar(
-        tester,
-        find.text('Normal, grande ou muito grande'),
-      );
+      await _abrirAjuda(tester);
       expect(tester.takeException(), isNull);
 
       await tester.tap(find.text('Tamanho do texto'));

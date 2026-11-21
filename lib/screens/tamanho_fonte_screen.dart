@@ -95,7 +95,7 @@ class _OpcaoEscala extends StatelessWidget {
                     color: tema.colorScheme.primary,
                   ),
                   const SizedBox(width: 8),
-                  const Text('(escolhido)'),
+                  const Flexible(child: Text('(escolhido)')),
                 ],
               ),
             ],

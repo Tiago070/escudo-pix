@@ -47,73 +47,80 @@ class _HistoricoScreenState extends State<HistoricoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<_DadosHistorico>(
-      future: _historicoFuture,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(
-            child: CircularProgressIndicator(
-              semanticsLabel: 'Carregando histórico',
-            ),
-          );
-        }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Histórico')),
+      body: FutureBuilder<_DadosHistorico>(
+        future: _historicoFuture,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Center(
+              child: CircularProgressIndicator(
+                semanticsLabel: 'Carregando histórico',
+              ),
+            );
+          }
 
-        if (snapshot.hasError) {
+          if (snapshot.hasError) {
+            return SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      'Não foi possível carregar o histórico.',
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 24),
+                    BotaoPrincipal(
+                      texto: 'Tentar de novo',
+                      onPressed: _tentarNovamente,
+                    ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          final dados = snapshot.data!;
           return SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    'Não foi possível carregar o histórico.',
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  BotaoPrincipal(
-                    texto: 'Tentar de novo',
-                    onPressed: _tentarNovamente,
-                  ),
-                ],
-              ),
+            child: ListView(
+              padding: const EdgeInsets.all(18),
+              children: [
+                Text(
+                  'Seu histórico',
+                  style: Theme.of(context)
+                      .textTheme
+                      .headlineSmall
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 16),
+                _CartaoDesempenho(tipos: dados.desempenho),
+                const SizedBox(height: 24),
+                Text(
+                  'Treinos concluídos',
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 10),
+                if (dados.tentativas.isEmpty)
+                  const Text(
+                    'Você ainda não concluiu nenhum treino. Escolha um cenário '
+                    'na aba Cenários.',
+                  )
+                else
+                  for (final tentativa in dados.tentativas) ...[
+                    _LinhaTentativa(tentativa: tentativa),
+                    const SizedBox(height: 10),
+                  ],
+              ],
             ),
           );
-        }
-
-        final dados = snapshot.data!;
-        return SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.all(18),
-            children: [
-              Text(
-                'Seu histórico',
-                style: Theme.of(context).textTheme.headlineSmall
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              _CartaoDesempenho(tipos: dados.desempenho),
-              const SizedBox(height: 24),
-              Text(
-                'Treinos concluídos',
-                style: Theme.of(context).textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 10),
-              if (dados.tentativas.isEmpty)
-                const Text(
-                  'Você ainda não concluiu nenhum treino. Escolha um cenário '
-                  'na aba Cenários.',
-                )
-              else
-                for (final tentativa in dados.tentativas) ...[
-                  _LinhaTentativa(tentativa: tentativa),
-                  const SizedBox(height: 10),
-                ],
-            ],
-          ),
-        );
-      },
+        },
+      ),
     );
   }
 }

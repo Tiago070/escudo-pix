@@ -41,10 +41,16 @@ Future<void> _aguardarEncontrar(WidgetTester tester, Finder finder) async {
 
 Future<void> _abrirConsulta(WidgetTester tester, Database banco) async {
   await tester.pumpWidget(MyApp(banco: banco));
-  await _aguardarEncontrar(tester, find.text('0 de 1 cenários concluídos'));
-  await tester.tap(find.text('Ajuda').last);
+  await _aguardarEncontrar(tester, find.byType(InicioScreen));
+  final botaoAjuda = find.widgetWithText(OutlinedButton, 'Ajuda');
+  await tester.ensureVisible(botaoAjuda);
+  await tester.pumpAndSettle();
+  await tester.tap(botaoAjuda);
   await _aguardarEncontrar(tester, find.text('Normal, grande ou muito grande'));
-  await tester.tap(find.text('Consulta rápida'));
+  final consulta = find.text('Consulta rápida');
+  await tester.ensureVisible(consulta.last);
+  await tester.pumpAndSettle();
+  await tester.tap(consulta.last);
   await _aguardarEncontrar(tester, find.text('Falso parente'));
 }
 
@@ -64,7 +70,7 @@ void main() {
     await _abrirConsulta(tester, banco);
 
     expect(find.byType(ConsultaRapidaScreen), findsOneWidget);
-    expect(find.text('Consulta rápida'), findsOneWidget);
+    expect(find.text('Consulta rápida'), findsWidgets);
     expect(
       find.text(
         'Este resumo mostra sinais comuns de golpes. Ele não confirma se uma '

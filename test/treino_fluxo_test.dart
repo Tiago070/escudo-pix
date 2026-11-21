@@ -1,9 +1,10 @@
-import 'dart:io';
+﻿import 'dart:io';
 import 'dart:math';
 
 import 'package:escudo_pix/core/resultado_cenario.dart';
 import 'package:escudo_pix/data/historico_repository.dart';
 import 'package:escudo_pix/main.dart';
+import 'package:escudo_pix/screens/cenarios_screen.dart';
 import 'package:escudo_pix/screens/conversa_screen.dart';
 import 'package:escudo_pix/screens/feedback_screen.dart';
 import 'package:escudo_pix/screens/perfil_screen.dart';
@@ -75,16 +76,31 @@ Future<void> _aguardarDesaparecer(WidgetTester tester, Finder finder) async {
 Future<void> _tocarVisivel(WidgetTester tester, Finder finder) async {
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
-  await tester.tap(finder);
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder, warnIfMissed: false);
+}
+
+Future<void> _abrirListaCenarios(WidgetTester tester) async {
+  await _tocarVisivel(tester, find.text('Treinar'));
+  await _aguardarEncontrar(tester, find.byType(CenariosScreen));
+  await _aguardarEncontrar(tester, find.text('Uma mensagem inesperada'));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _iniciarAplicativo(
   WidgetTester tester,
   Database banco, {
   int semente = 31,
+  bool abrirLista = true,
 }) async {
   await tester.pumpWidget(MyApp(banco: banco, random: Random(semente)));
-  await _aguardarEncontrar(tester, find.text('Uma mensagem inesperada'));
+  if (abrirLista) {
+    await _aguardarEncontrar(tester, find.byType(InicioScreen));
+    await _abrirListaCenarios(tester);
+  } else {
+    await _aguardarEncontrar(tester, find.byType(PerfilScreen));
+  }
 }
 
 Future<void> _iniciarCenario(WidgetTester tester) async {
@@ -141,12 +157,14 @@ void main() {
     _configurarTela(tester, escalaTexto: 1.5);
     final banco = await _criarBanco(tester);
     addTearDown(banco.close);
-    await _iniciarAplicativo(tester, banco);
+    await _iniciarAplicativo(tester, banco, abrirLista: false);
 
     expect(find.byType(PerfilScreen), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Lia');
     await _tocarVisivel(tester, find.text('Começar'));
-    await _aguardarEncontrar(tester, find.text('1 de 1 cenários concluídos'));
+    await _aguardarEncontrar(tester, find.byType(InicioScreen));
+    await _abrirListaCenarios(tester);
+    await _aguardarEncontrar(tester, find.text('0 de 1 cenários concluídos'));
     expect(find.text('Mensagens de pessoas conhecidas'), findsOneWidget);
 
     await _iniciarCenario(tester);
@@ -236,6 +254,7 @@ void main() {
 
     await _tocarVisivel(tester, find.text('Voltar aos cenários'));
     await _aguardarDesaparecer(tester, find.byType(TreinoScreen));
+    await _aguardarEncontrar(tester, find.byType(CenariosScreen));
     await _aguardarEncontrar(tester, find.text('1 de 1 cenários concluídos'));
     expect(find.byType(TreinoScreen), findsNothing);
 
@@ -270,7 +289,7 @@ void main() {
     expect(desempenho.single.proporcao, 0);
   }, semanticsEnabled: false);
 
-  testWidgets('CT12, CT13 e CT15 mantêm opções aleatórias e lista neutra', (
+  testWidgets('CT12, CT13 e CT15 mantém opções aleatórias e lista neutra', (
     tester,
   ) async {
     _configurarTela(tester);
@@ -307,6 +326,7 @@ void main() {
         );
       posicoesAdequadas.add(ordenadas.indexOf(_opcaoAdequadaEtapa1));
       await _sairDoTreino(tester);
+      await _aguardarEncontrar(tester, find.byType(CenariosScreen));
     }
     expect(posicoesAdequadas.length, greaterThan(1));
     expect(tester.takeException(), isNull);

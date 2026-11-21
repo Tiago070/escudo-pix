@@ -13,11 +13,12 @@ import 'data/usuario_repository.dart';
 import 'providers/fonte_provider.dart';
 import 'providers/treino_provider.dart';
 import 'providers/usuario_provider.dart';
+import 'screens/ajuda_screen.dart';
 import 'screens/cenarios_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
-import 'screens/ajuda_screen.dart';
 import 'screens/historico_screen.dart';
 import 'screens/perfil_screen.dart';
+import 'widgets/logo_escudo_pix.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -101,56 +102,146 @@ class RoteadorInicial extends StatelessWidget {
         }
 
         return provedor.usuario == null
-            ? const PerfilScreen()
+            ? const PerfilScreen(editar: false)
             : const InicioScreen();
       },
     );
   }
 }
 
-class InicioScreen extends StatefulWidget {
+class InicioScreen extends StatelessWidget {
   const InicioScreen({super.key});
 
-  @override
-  State<InicioScreen> createState() => _InicioScreenState();
-}
-
-class _InicioScreenState extends State<InicioScreen> {
-  int _abaSelecionada = 0;
+  String _saudacaoPorMotivo(int? motivo) {
+    return switch (motivo) {
+      0 => 'Treine um pouco a cada dia para reconhecer sinais de golpe.',
+      1 => 'Aqui você pratica com segurança. Nada do que aparece é real.',
+      2 => 'Experimente os cenários antes de ensinar outras pessoas.',
+      _ => 'Escolha um cenário e treine no seu ritmo.',
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
+    final usuario = context.watch<UsuarioProvider>().usuario;
+    final nome = usuario?.nome ?? 'Visitante';
+    final saudacao = _saudacaoPorMotivo(usuario?.motivo);
+    final cores = Theme.of(context).extension<AppThemeColors>();
+
     return Scaffold(
-      body: _abaSelecionada == 0
-          ? const CenariosScreen()
-          : _abaSelecionada == 1
-          ? const HistoricoScreen()
-          : const AjudaScreen(),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _abaSelecionada,
-        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        onDestinationSelected: (indice) {
-          setState(() {
-            _abaSelecionada = indice;
-          });
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.shield_outlined),
-            selectedIcon: Icon(Icons.shield),
-            label: 'Cenários',
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: () async {
+                    await Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const PerfilScreen(editar: true),
+                      ),
+                    );
+                  },
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                  ),
+                  icon: const Icon(Icons.person),
+                  label: const Text('Perfil'),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Center(child: LogoEscudoPix(altura: 120)),
+              const SizedBox(height: 16),
+              Text(
+                'Escudo Pix',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Olá, $nome.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                saudacao,
+                textAlign: TextAlign.center,
+                style: Theme.of(context)
+                    .textTheme
+                    .bodyLarge
+                    ?.copyWith(color: cores?.secundario),
+              ),
+              const SizedBox(height: 32),
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const CenariosScreen(),
+                    ),
+                  );
+                },
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size(0, 72),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 16,
+                  ),
+                ),
+                icon: const Icon(Icons.shield),
+                label: const Text(
+                  'Treinar',
+                  style: TextStyle(fontSize: 24),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                children: [
+                  SizedBox(
+                    width: 160,
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const HistoricoScreen(),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 56),
+                      ),
+                      child: const Text('Histórico'),
+                    ),
+                  ),
+                  SizedBox(
+                    width: 160,
+                    child: OutlinedButton(
+                      onPressed: () {
+                        Navigator.of(context).push<void>(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const AjudaScreen(),
+                          ),
+                        );
+                      },
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 56),
+                      ),
+                      child: const Text('Ajuda'),
+                    ),
+                  ),
+                ],
+              ),
+            ],
           ),
-          NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
-            label: 'Histórico',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.help_outline),
-            selectedIcon: Icon(Icons.help),
-            label: 'Ajuda',
-          ),
-        ],
+        ),
       ),
     );
   }

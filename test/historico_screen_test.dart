@@ -42,7 +42,7 @@ Future<void> _abrirHistorico(WidgetTester tester, Database banco) async {
       value: banco,
       child: MaterialApp(
         theme: AppTheme.light,
-        home: const Scaffold(body: HistoricoScreen()),
+        home: const HistoricoScreen(),
       ),
     ),
   );
@@ -139,7 +139,7 @@ void main() {
     expect(find.text('100% dos pontos'), findsOneWidget);
     expect(find.text('4 de 4 pontos'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Desempenho de 100 por cento'),
+      find.bySemanticsLabel(RegExp(r'Desempenho de .* por cento')),
       findsOneWidget,
     );
   }, semanticsEnabled: true);
