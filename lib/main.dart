@@ -10,6 +10,7 @@ import 'data/carga_inicial.dart';
 import 'data/cenario_repository.dart';
 import 'data/tentativa_repository.dart';
 import 'data/usuario_repository.dart';
+import 'providers/aparencia_provider.dart';
 import 'providers/fonte_provider.dart';
 import 'providers/treino_provider.dart';
 import 'providers/usuario_provider.dart';
@@ -54,6 +55,12 @@ class MyApp extends StatelessWidget {
           update: (_, usuarioProvider, fonteProvider) =>
               fonteProvider!..sincronizar(usuarioProvider.usuario),
         ),
+        ChangeNotifierProxyProvider<UsuarioProvider, AparenciaProvider>(
+          create: (context) =>
+              AparenciaProvider(UsuarioRepository(context.read<Database>())),
+          update: (_, usuarioProvider, aparenciaProvider) =>
+              aparenciaProvider!..sincronizar(usuarioProvider.usuario),
+        ),
         ChangeNotifierProvider(
           create: (context) => TreinoProvider(
             CenarioRepository(context.read<Database>()),
@@ -62,10 +69,10 @@ class MyApp extends StatelessWidget {
           ),
         ),
       ],
-      child: Consumer<FonteProvider>(
-        builder: (context, fonte, _) => MaterialApp(
+      child: Consumer2<FonteProvider, AparenciaProvider>(
+        builder: (context, fonte, aparencia, _) => MaterialApp(
           title: 'Escudo Pix',
-          theme: AppTheme.light,
+          theme: aparencia.themeData,
           builder: (context, child) {
             final escalaSistema =
                 MediaQuery.textScalerOf(context).scale(18) / 18;
