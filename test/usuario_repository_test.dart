@@ -29,7 +29,7 @@ void main() {
     addTearDown(banco.close);
 
     expect(
-      () => UsuarioRepository(banco).atualizarTamanhoFonte(1, 3),
+      () => UsuarioRepository(banco).atualizarTamanhoFonte(1, 5),
       throwsArgumentError,
     );
   });

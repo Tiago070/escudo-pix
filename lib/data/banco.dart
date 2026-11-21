@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 class Banco {
   static const String nomeArquivo = 'escudo_pix.db';
-  static const int versao = 1;
+  static const int versao = 2;
 
   static Future<Database> abrir() async {
     final caminho = p.join(await getDatabasesPath(), nomeArquivo);
@@ -12,11 +12,38 @@ class Banco {
       version: versao,
       onConfigure: configurar,
       onCreate: criarTabelas,
+      onUpgrade: atualizarTabelas,
     );
   }
 
   static Future<void> configurar(Database banco) async {
     await banco.execute('PRAGMA foreign_keys = ON');
+  }
+
+  static Future<void> atualizarTabelas(
+    Database banco,
+    int versaoAntiga,
+    int versaoNova,
+  ) async {
+    if (versaoAntiga < 2) {
+      // Como o app ainda nao tem usuarios reais, recria o banco para a versao 2 e a carga inicial repopula na abertura.
+      await banco.execute('PRAGMA foreign_keys = OFF');
+      for (final tabela in [
+        'escolha',
+        'tentativa',
+        'cenario_sinal',
+        'opcao',
+        'mensagem',
+        'cenario',
+        'sinal_alerta',
+        'tipo_golpe',
+        'usuario',
+      ]) {
+        await banco.execute('DROP TABLE IF EXISTS $tabela');
+      }
+      await banco.execute('PRAGMA foreign_keys = ON');
+      await criarTabelas(banco, versaoNova);
+    }
   }
 
   static Future<void> criarTabelas(Database banco, int versao) async {
@@ -25,7 +52,15 @@ class Banco {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT NOT NULL,
         tamanho_fonte INTEGER NOT NULL DEFAULT 0
-          CHECK (tamanho_fonte BETWEEN 0 AND 2)
+          CHECK (tamanho_fonte BETWEEN 0 AND 4),
+        tema INTEGER NOT NULL DEFAULT 0
+          CHECK (tema BETWEEN 0 AND 2),
+        lembretes INTEGER NOT NULL DEFAULT 0
+          CHECK (lembretes BETWEEN 0 AND 2),
+        faixa_etaria INTEGER
+          CHECK (faixa_etaria IS NULL OR faixa_etaria BETWEEN 0 AND 3),
+        motivo INTEGER
+          CHECK (motivo IS NULL OR motivo BETWEEN 0 AND 4)
       )
     ''');
     await banco.execute('''
