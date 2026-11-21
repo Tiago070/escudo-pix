@@ -29,7 +29,7 @@ class AjudaScreen extends StatelessWidget {
             const SizedBox(height: 10),
             LinhaNavegacao(
               titulo: 'Tamanho do texto',
-              subtitulo: 'Normal, grande ou muito grande',
+              subtitulo: 'Escolha o tamanho que for melhor para você',
               onTap: () {
                 Navigator.of(context).push<void>(
                   MaterialPageRoute<void>(

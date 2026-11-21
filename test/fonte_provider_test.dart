@@ -56,7 +56,7 @@ void main() {
       const Usuario(id: 1, nome: 'Pessoa', tamanhoFonte: 99),
     );
 
-    expect(provedor.escala, EscalaFonte.muitoGrande);
+    expect(provedor.escala, EscalaFonte.maximo);
   });
 
   test('falha ao salvar restaura a escala anterior', () async {

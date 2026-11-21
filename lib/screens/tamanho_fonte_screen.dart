@@ -105,9 +105,5 @@ class _OpcaoEscala extends StatelessWidget {
     );
   }
 
-  String _rotulo(EscalaFonte escala) => switch (escala) {
-    EscalaFonte.normal => 'Normal',
-    EscalaFonte.grande => 'Grande',
-    EscalaFonte.muitoGrande => 'Muito grande',
-  };
+  String _rotulo(EscalaFonte escala) => escala.rotulo;
 }

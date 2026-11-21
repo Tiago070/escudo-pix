@@ -72,7 +72,10 @@ void main() {
 
     expect(find.byType(AjudaScreen), findsOneWidget);
     expect(find.text('Tamanho do texto'), findsOneWidget);
-    expect(find.text('Normal, grande ou muito grande'), findsOneWidget);
+    expect(
+      find.text('Escolha o tamanho que for melhor para você'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('selecionar Grande atualiza a escala e grava no banco', (
@@ -93,7 +96,7 @@ void main() {
       of: find.byType(TamanhoFonteScreen),
       matching: find.byType(OutlinedButton),
     );
-    expect(botoes, findsNWidgets(3));
+    expect(botoes, findsNWidgets(5));
     for (var indice = 0; indice < botoes.evaluate().length; indice++) {
       expect(
         tester.getSize(botoes.at(indice)).height,

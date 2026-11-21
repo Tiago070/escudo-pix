@@ -4,13 +4,16 @@ import '../data/usuario_repository.dart';
 import '../models/usuario.dart';
 
 enum EscalaFonte {
-  normal(1.0),
-  grande(1.25),
-  muitoGrande(1.5);
+  normal(1.0, 'Normal'),
+  grande(1.25, 'Grande'),
+  muitoGrande(1.5, 'Muito grande'),
+  extraGrande(1.75, 'Extra grande'),
+  maximo(2.0, 'Máximo');
 
-  const EscalaFonte(this.multiplicador);
+  const EscalaFonte(this.multiplicador, this.rotulo);
 
   final double multiplicador;
+  final String rotulo;
 }
 
 class FonteProvider extends ChangeNotifier {

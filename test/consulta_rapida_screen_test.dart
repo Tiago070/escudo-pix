@@ -46,7 +46,7 @@ Future<void> _abrirConsulta(WidgetTester tester, Database banco) async {
   await tester.ensureVisible(botaoAjuda);
   await tester.pumpAndSettle();
   await tester.tap(botaoAjuda);
-  await _aguardarEncontrar(tester, find.text('Normal, grande ou muito grande'));
+  await _aguardarEncontrar(tester, find.text('Tamanho do texto'));
   final consulta = find.text('Consulta rápida');
   await tester.ensureVisible(consulta.last);
   await tester.pumpAndSettle();
