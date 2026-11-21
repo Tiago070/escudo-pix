@@ -14,3 +14,4 @@ Qualidade: sem avisos no flutter analyze; testes unitários para repositórios e
 ## Tecnologias e convenções
 
 Usar sempre package:material_ui/material_ui.dart. Nunca importar package:flutter/material.dart nem package:flutter/cupertino.dart (o Material foi separado do SDK a partir do Flutter 3.47).
+Fonte padrão: AtkinsonHyperlegible, empacotada em assets/fonts (licença OFL em assets/fonts/OFL.txt). Nunca baixar fontes em tempo de execução.

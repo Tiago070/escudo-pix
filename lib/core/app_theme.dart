@@ -74,6 +74,7 @@ class AppTheme {
 
   static final ThemeData light = ThemeData(
     useMaterial3: true,
+    fontFamily: 'AtkinsonHyperlegible',
     colorScheme: const ColorScheme.light(
       primary: _primaria,
       onPrimary: Colors.white,
@@ -115,26 +116,87 @@ class AppTheme {
       focusedErrorBorder: _inputBorder(_bad),
     ),
     textTheme: const TextTheme(
-      displayLarge: TextStyle(fontSize: 36, color: _texto),
-      displayMedium: TextStyle(fontSize: 32, color: _texto),
-      displaySmall: TextStyle(fontSize: 28, color: _texto),
-      headlineLarge: TextStyle(fontSize: 28, color: _texto),
-      headlineMedium: TextStyle(fontSize: 26, color: _texto),
-      headlineSmall: TextStyle(fontSize: 24, color: _texto),
-      titleLarge: TextStyle(fontSize: 24, color: _texto),
-      titleMedium: TextStyle(fontSize: 22, color: _texto),
-      titleSmall: TextStyle(fontSize: 20, color: _texto),
-      bodyLarge: TextStyle(fontSize: 20, color: _texto),
-      bodyMedium: TextStyle(fontSize: 18, color: _texto),
-      bodySmall: TextStyle(fontSize: 18, color: _texto),
-      labelLarge: TextStyle(fontSize: 18, color: _texto),
-      labelMedium: TextStyle(fontSize: 18, color: _texto),
-      labelSmall: TextStyle(fontSize: 18, color: _texto),
+      displayLarge: TextStyle(
+        fontSize: 36,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      displayMedium: TextStyle(
+        fontSize: 32,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      displaySmall: TextStyle(
+        fontSize: 28,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      headlineLarge: TextStyle(
+        fontSize: 28,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 26,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 24,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      titleLarge: TextStyle(
+        fontSize: 24,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      titleMedium: TextStyle(
+        fontSize: 22,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      titleSmall: TextStyle(
+        fontSize: 20,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      bodyLarge: TextStyle(
+        fontSize: 20,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 18,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      bodySmall: TextStyle(
+        fontSize: 18,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      labelLarge: TextStyle(
+        fontSize: 18,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      labelMedium: TextStyle(
+        fontSize: 18,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
+      labelSmall: TextStyle(
+        fontSize: 18,
+        color: _texto,
+        fontFamily: 'AtkinsonHyperlegible',
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>(
         (estados) => TextStyle(
           fontSize: 18,
+          fontFamily: 'AtkinsonHyperlegible',
           fontWeight: estados.contains(WidgetState.selected)
               ? FontWeight.bold
               : FontWeight.normal,
