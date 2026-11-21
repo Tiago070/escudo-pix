@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../widgets/linha_navegacao.dart';
+import 'aparencia_screen.dart';
 import 'consulta_rapida_screen.dart';
 import 'tamanho_fonte_screen.dart';
 
@@ -34,6 +35,18 @@ class AjudaScreen extends StatelessWidget {
                 Navigator.of(context).push<void>(
                   MaterialPageRoute<void>(
                     builder: (_) => const TamanhoFonteScreen(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+            LinhaNavegacao(
+              titulo: 'Aparência',
+              subtitulo: 'Claro, escuro ou alto contraste',
+              onTap: () {
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const AparenciaScreen(),
                   ),
                 );
               },
