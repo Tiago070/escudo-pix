@@ -1,8 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
 import '../widgets/linha_navegacao.dart';
 import 'aparencia_screen.dart';
 import 'consulta_rapida_screen.dart';
+import 'lembretes_screen.dart';
 import 'tamanho_fonte_screen.dart';
 
 class AjudaScreen extends StatelessWidget {
@@ -47,6 +48,18 @@ class AjudaScreen extends StatelessWidget {
                 Navigator.of(context).push<void>(
                   MaterialPageRoute<void>(
                     builder: (_) => const AparenciaScreen(),
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 10),
+            LinhaNavegacao(
+              titulo: 'Lembretes',
+              subtitulo: 'Avisos para treinar e terminar cenários',
+              onTap: () {
+                Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LembretesScreen(),
                   ),
                 );
               },
