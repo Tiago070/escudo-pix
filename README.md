@@ -207,7 +207,7 @@ Esses trabalhos, porém, tratam de e-mails e sites, e não de mensagens em aplic
 
 4. **Perfil local simples:** nome ou apelido, sem senha;
 
-5. **Acessibilidade:** fonte mínima de 18 sp, contraste mínimo de 4,5:1, botões de ao menos 48 dp, aviso de treino em todas as telas de simulação e tema apenas claro nesta versão;
+5. **Acessibilidade:** fonte mínima de 18 sp, contraste mínimo de 4,5:1 (e 7:1 no tema de alto contraste), botões de ao menos 48 dp, aviso de treino em todas as telas de simulação e temas claro, escuro e alto contraste;
 
 6. **Recursos desejáveis e opcionais, conforme o prazo:** refazer cenário, consulta rápida por tipo de golpe, ajuste do tamanho da fonte, revisão de erros e dificuldade progressiva;
 
@@ -429,7 +429,7 @@ O registro de riscos é uma avaliação inicial do grupo e será revisado a cada
 | **P2** | Responsáveis pela redação e pela revisão dos cenários e fontes de consulta | Em aberto                                 |
 | **P3** | Identificação de ao menos três pessoas idosas para o teste                 | Em aberto                                 |
 | **P4** | Atualização do DER e do protótipo de telas conforme este documento         | Em aberto                                 |
-| **P5** | Oferta de modo escuro                                                      | Resolvida: apenas tema claro nesta versão |
+| **P5** | Oferta de modo escuro                                                      | Resolvida: tema claro, escuro e alto contraste |
 | **P6** | Validação dos limites percentuais da RN04 nos testes com usuários          | Em aberto                                 |
 
 *Fonte: Elaborado pelos autores (2026).*
@@ -487,9 +487,10 @@ A opção “ligar para o familiar”, prevista no RF04, é apenas uma alternati
 | **ID** | **Requisito**                                                                                                                                       | **Prioridade** |
 |--------|-----------------------------------------------------------------------------------------------------------------------------------------------------|----------------|
 | RF11   | O sistema deve oferecer uma seção de consulta rápida por tipo de golpe, com sinais comuns e orientações de ação.                                    | Desejável      |
-| RF12   | O usuário deve poder ajustar o tamanho da fonte em ao menos três níveis (normal, grande e muito grande), sendo o nível normal de, no mínimo, 18 sp. | Desejável      |
+| RF12   | O usuário deve poder ajustar o tamanho do texto em cinco níveis (normal, grande, muito grande, extra grande e máximo), sendo o nível normal de, no mínimo, 18 sp. | Implementado   |
 | RF13   | O sistema deve permitir a revisão dos erros, reapresentando os cenários em que o usuário teve desempenho inadequado.                                | Opcional       |
 | RF14   | O sistema deve aumentar a dificuldade progressivamente, com golpes mais sofisticados conforme o desempenho do usuário.                              | Opcional       |
+| RF18   | O usuário deve poder escolher a aparência do aplicativo entre os temas claro, escuro e alto contraste e ajustar o tamanho do texto em cinco níveis (normal, grande, muito grande, extra grande e máximo). | Implementado   |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -879,7 +880,7 @@ Regra: a interface não acessa o SQLite diretamente; todo acesso passa pelos rep
 | **SQLite por meio de repositórios**                 | Separa o acesso a dados da interface e facilita os testes dos repositórios.                |
 | **Provider para o estado**                          | Solução recomendada na documentação do Flutter e adequada ao tamanho do projeto.           |
 | **Navegação linear por etapas**                     | Mantém uma ação principal por tela e reduz a carga cognitiva (RNF03 e RN09).               |
-| **Tema apenas claro**                               | Reduz o escopo e simplifica a verificação de contraste do RNF01.                           |
+| **Três temas de aparência**                         | Oferece tema claro, escuro e alto contraste para atender diferentes necessidades visuais, com contraste verificado no RNF01. |
 | **Atkinson Hyperlegible empacotada no app**         | Fonte empacotada no aplicativo, sem download em tempo de execução (RNF05).                 |
 
 *Fonte: Elaborado pelos autores (2026).*
@@ -922,9 +923,10 @@ Níveis de navegação: Início; listas de Cenários, Histórico e Ajuda; e tela
 | **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |
 | **Resumo**           | Resultado do cenário, classificação, sinais de alerta ou motivo de ser confiável e orientação para a situação real; voltar à lista ou refazer. | RF06, RF10, RN01 e RN04        |
 | **Histórico**        | Desempenho por tipo de golpe e lista de tentativas concluídas, com resultado e data.                                                           | RF07 e RF08                    |
-| **Ajuda**            | Lista de ajustes e de consulta rápida por tipo de golpe.                                                                                        | RF11 e RF12                    |
+| **Ajuda**            | Lista de consulta rápida e de ajustes de aparência e tamanho do texto.                                                                         | RF11, RF12 e RF18              |
 | **Consulta rápida**  | Sinais comuns e orientações de ação por tipo de golpe (prioridade desejável).                                                                  | RF11                           |
-| **Tamanho da fonte** | Seleção do tamanho do texto em três níveis (prioridade desejável).                                                                             | RF12                           |
+| **Aparência**        | Seleção do tema claro, escuro ou alto contraste.                                                                                                | RF18                           |
+| **Tamanho da fonte** | Seleção do tamanho do texto em cinco níveis.                                                                                                    | RF12                           |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -987,6 +989,16 @@ Serão registradas as dificuldades de leitura, de toque e de compreensão da lin
 5. teste com ao menos três pessoas idosas realizado e registrado;
 
 6. README atualizado com o estado final, as instruções de execução e a estrutura do projeto.
+
+### 15.6 Contraste dos temas
+
+A verificação de contraste das cores dos três temas considera os pares texto e fundo, texto e cartão, secundário e fundo, secundário e cartão, secundário e balão de entrada, texto e balão de entrada, texto e balão de saída, sobre-primária e primária, primária e fundo, primária e cartão, e ok, bad e warn sobre cartão e sobre fundo.
+
+| **Tema**       | **Contraste mínimo verificado** |
+|----------------|---------------------------------|
+| Claro          | Maior ou igual a 4,5:1          |
+| Escuro         | Maior ou igual a 4,5:1          |
+| Alto contraste | Maior ou igual a 8,39:1         |
 
 ## 16 ACOMPANHAMENTO, CONTROLE DE MUDANÇAS E ENCERRAMENTO
 
