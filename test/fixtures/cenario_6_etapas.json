@@ -1,0 +1,102 @@
+﻿{
+  "tipos_golpe": [
+    {
+      "codigo": "parente_mensagem",
+      "nome": "Falso parente",
+      "tema": "Mensagens de pessoas conhecidas",
+      "descricao": "Mensagens ficticias para teste.",
+      "orientacoes": "Confirme por um canal que voce ja conhece."
+    }
+  ],
+  "sinais_alerta": [
+    {
+      "codigo": "numero_desconhecido",
+      "descricao": "Numero desconhecido."
+    },
+    {
+      "codigo": "pedido_urgente",
+      "descricao": "Pedido com urgencia."
+    },
+    {
+      "codigo": "pedido_dinheiro",
+      "descricao": "Pedido de dinheiro."
+    }
+  ],
+  "cenarios": [
+    {
+      "codigo": "cenario_seis_etapas_01",
+      "tipo_golpe": "parente_mensagem",
+      "titulo": "Mensagem em seis etapas",
+      "eh_legitimo": 0,
+      "dificuldade": 1,
+      "explicacao_final": "Confirmar por outro canal ajuda a evitar problemas.",
+      "sinais": [
+        "numero_desconhecido",
+        "pedido_urgente",
+        "pedido_dinheiro"
+      ],
+      "mensagens": [
+        {
+          "ordem": 1,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Oi, sou eu. Troquei de numero e preciso falar com voce. Etapa 1.",
+          "opcoes": [
+            { "texto": "Confirmar por um contato conhecido antes de continuar.", "pontos": 2, "critica": 0, "consequencia": "Voce busca confirmar quem enviou.", "explicacao": "Confirmar por outro canal e mais seguro." },
+            { "texto": "Responder com cuidado e pedir mais detalhes.", "pontos": 1, "critica": 0, "consequencia": "Voce continua sem confirmar.", "explicacao": "Ainda falta confirmar a identidade." },
+            { "texto": "Confiar na mensagem sem confirmar.", "pontos": 0, "critica": 0, "consequencia": "Voce pode seguir orientacoes erradas.", "explicacao": "Numero novo nao confirma identidade." }
+          ]
+        },
+        {
+          "ordem": 2,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Estou com pressa para resolver uma coisa. Etapa 2.",
+          "opcoes": [
+            { "texto": "Pausar e confirmar a identidade por outro canal.", "pontos": 2, "critica": 0, "consequencia": "Voce evita agir com pressa.", "explicacao": "Pausar ajuda a confirmar." },
+            { "texto": "Dizer que vai verificar depois.", "pontos": 1, "critica": 0, "consequencia": "Voce ganha tempo, mas ainda nao confirmou.", "explicacao": "Verificar e importante." },
+            { "texto": "Agir rapido sem confirmar.", "pontos": 0, "critica": 0, "consequencia": "A pressa pode levar a erro.", "explicacao": "Urgencia pede cuidado." }
+          ]
+        },
+        {
+          "ordem": 3,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Preciso de um favor simples agora. Etapa 3.",
+          "opcoes": [
+            { "texto": "Perguntar por outro canal se o pedido e verdadeiro.", "pontos": 2, "critica": 0, "consequencia": "Voce confirma o pedido.", "explicacao": "Outro canal confirma melhor." },
+            { "texto": "Pedir mais informacoes antes de decidir.", "pontos": 1, "critica": 0, "consequencia": "Voce ainda nao confirmou.", "explicacao": "Informacao extra nao substitui confirmacao." },
+            { "texto": "Aceitar o pedido sem confirmar.", "pontos": 0, "critica": 0, "consequencia": "Voce pode cair em um golpe.", "explicacao": "Confirme antes de agir." }
+          ]
+        },
+        {
+          "ordem": 4,
+          "remetente": "Pessoa desconhecida",
+          "texto": "E so uma ajuda rapida, confia em mim. Etapa 4.",
+          "opcoes": [
+            { "texto": "Manter a confirmacao por um contato que voce ja conhece.", "pontos": 2, "critica": 0, "consequencia": "Voce segue com seguranca.", "explicacao": "Contato conhecido traz seguranca." },
+            { "texto": "Continuar conversando sem compartilhar nada.", "pontos": 1, "critica": 0, "consequencia": "Voce evita riscos imediatos.", "explicacao": "Ainda e preciso confirmar." },
+            { "texto": "Confiar porque a pessoa insiste.", "pontos": 0, "critica": 0, "consequencia": "A insistencia nao prova identidade.", "explicacao": "Insistencia pode ser sinal de risco." }
+          ]
+        },
+        {
+          "ordem": 5,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Pode me ajudar com um valor pequeno? Etapa 5.",
+          "opcoes": [
+            { "texto": "Nao enviar e confirmar com alguem de confianca.", "pontos": 2, "critica": 0, "consequencia": "Voce protege seu dinheiro.", "explicacao": "Confirmar evita prejuizo." },
+            { "texto": "Dizer que nao pode agora e vai confirmar.", "pontos": 1, "critica": 0, "consequencia": "Voce adia sem confirmar.", "explicacao": "Adiar e melhor que agir sem certeza." },
+            { "texto": "Enviar o valor sem confirmar.", "pontos": 0, "critica": 1, "consequencia": "Voce pode perder dinheiro.", "explicacao": "Nao envie sem confirmar." }
+          ]
+        },
+        {
+          "ordem": 6,
+          "remetente": "Pessoa desconhecida",
+          "texto": "Ultima mensagem: preciso da resposta agora. Etapa 6.",
+          "opcoes": [
+            { "texto": "Encerrar e confirmar por um canal conhecido.", "pontos": 2, "critica": 0, "consequencia": "Voce termina em seguranca.", "explicacao": "Confirmacao por canal conhecido e a melhor escolha." },
+            { "texto": "Nao responder por enquanto.", "pontos": 1, "critica": 0, "consequencia": "Voce evita agir, mas nao confirma.", "explicacao": "Nao responder ajuda, mas confirme depois." },
+            { "texto": "Fazer o que a pessoa pede.", "pontos": 0, "critica": 1, "consequencia": "Voce pode ter prejuizo.", "explicacao": "Nao atenda pedidos sem confirmar." }
+          ]
+        }
+      ]
+    }
+  ]
+}

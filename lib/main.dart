@@ -1,4 +1,4 @@
-﻿import 'dart:math';
+import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -53,7 +53,7 @@ class MyApp extends StatelessWidget {
   const MyApp({
     super.key,
     required this.banco,
-    required this.lembreteService,
+    this.lembreteService = const LembreteServiceNulo(),
     this.random,
   });
 

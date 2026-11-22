@@ -26,6 +26,11 @@ void main() {
       cenarios.map((cenario) => cenario['codigo']).toSet(),
       hasLength(cenarios.length),
     );
+    expect(cenarios.length, greaterThanOrEqualTo(8));
+    expect(
+      cenarios.where((cenario) => cenario['eh_legitimo'] == 1).length,
+      greaterThanOrEqualTo(2),
+    );
 
     for (final cenario in cenarios) {
       expect(
@@ -40,6 +45,15 @@ void main() {
         reason: 'Sinal não cadastrado no cenário ${cenario['codigo']}',
       );
 
+      final titulo = (cenario['titulo'] as String).toLowerCase();
+      expect(
+        titulo.contains('golpe') ||
+            titulo.contains('falso') ||
+            titulo.contains('legítim'),
+        isFalse,
+        reason: 'Título revela a natureza do cenário: ${cenario['codigo']}',
+      );
+
       final ehLegitimo = cenario['eh_legitimo'] == 1;
       final explicacaoFinal = cenario['explicacao_final'] as String;
       expect(explicacaoFinal.trim(), isNotEmpty);
@@ -52,6 +66,19 @@ void main() {
       }
 
       final mensagens = cenario['mensagens'] as List<dynamic>;
+      expect(
+        mensagens.length,
+        inInclusiveRange(4, 6),
+        reason: 'Quantidade de etapas inválida no cenário ${cenario['codigo']}',
+      );
+      final ordens = mensagens
+          .map((item) => Map<String, dynamic>.from(item as Map)['ordem'] as int)
+          .toList();
+      expect(
+        ordens,
+        List<int>.generate(mensagens.length, (indice) => indice + 1),
+        reason: 'Ordem das etapas inválida no cenário ${cenario['codigo']}',
+      );
       for (final itemMensagem in mensagens) {
         final mensagem = Map<String, dynamic>.from(itemMensagem as Map);
         final opcoes = (mensagem['opcoes'] as List<dynamic>)
@@ -63,10 +90,12 @@ void main() {
           reason:
               'Quantidade de opções inválida no cenário ${cenario['codigo']}',
         );
+        final pontos = opcoes.map((opcao) => opcao['pontos']).toList()..sort();
         expect(
-          opcoes.any((opcao) => opcao['pontos'] == 2),
-          isTrue,
-          reason: 'Etapa sem opção adequada no cenário ${cenario['codigo']}',
+          pontos,
+          [0, 1, 2],
+          reason:
+              'Cada etapa deve ter uma opção de 0, 1 e 2 pontos: ${cenario['codigo']}',
         );
 
         for (final opcao in opcoes) {
@@ -80,6 +109,13 @@ void main() {
             isIn([0, 1]),
             reason: 'Valor crítica inválido no cenário ${cenario['codigo']}',
           );
+          if (opcao['pontos'] == 2) {
+            expect(
+              opcao['critica'],
+              0,
+              reason: 'Opção de 2 pontos crítica no cenário ${cenario['codigo']}',
+            );
+          }
           if (ehLegitimo) {
             expect(
               opcao['critica'],
@@ -90,6 +126,19 @@ void main() {
           }
         }
       }
+    }
+
+    final codigosTiposGolpe = <String>{'parente_mensagem', 'central_bancaria', 'beneficio_inss', 'cobranca_boleto'};
+    for (final codigoTipo in codigosTiposGolpe) {
+      expect(
+        cenarios.any(
+          (cenario) =>
+              cenario['tipo_golpe'] == codigoTipo &&
+              cenario['eh_legitimo'] == 0,
+        ),
+        isTrue,
+        reason: 'Tipo de golpe sem cenário de golpe: $codigoTipo',
+      );
     }
 
     for (final tipo in tipos) {

@@ -199,7 +199,7 @@ Esses trabalhos, porém, tratam de e-mails e sites, e não de mensagens em aplic
 
 ### 3.1 Dentro do escopo
 
-1. **Simulador de cenários:** conversa simulada em etapas, com duas a quatro opções por etapa em ordem aleatória, consequência e explicação após cada escolha, e resumo final com resultado, classificação, sinais de alerta e orientação para a situação real;
+1. **Simulador de cenários:** conversa simulada em cenários de quatro a seis etapas, com duas a quatro opções por etapa em ordem aleatória, consequência e explicação após cada escolha, e resumo final com resultado, classificação, sinais de alerta e orientação para a situação real;
 
 2. **Conteúdo:** cenários para os quatro tipos de golpe e cenários legítimos de contraste, armazenados em arquivo JSON incluído no aplicativo;
 
@@ -225,11 +225,10 @@ Esses trabalhos, porém, tratam de e-mails e sites, e não de mensagens em aplic
 
 5. a sincronização com serviços em nuvem e qualquer servidor ou API;
 
-6. o envio de notificações;
 
-7. a integração real com contatos ou com o recurso de chamadas do dispositivo;
+6. a integração real com contatos ou com o recurso de chamadas do dispositivo;
 
-8. o suporte a iOS, que é desejável apenas se não comprometer o prazo.
+7. o suporte a iOS, que é desejável apenas se não comprometer o prazo.
 
 A leitura de mensagens reais foi descartada por restrições de acesso impostas pelos sistemas operacionais móveis e por questões de privacidade.
 
@@ -377,6 +376,7 @@ A orientação e a avaliação semanal do andamento ficam a cargo do docente da 
 | **Estado**                 | Provider                                       | Gerenciamento de estado, como a escala de fonte.                            |
 | **Conteúdo**               | Arquivo JSON (assets/cenarios.json)            | Tipos de golpe, sinais de alerta e cenários como dados.                     |
 | **Fonte**                  | Atkinson Hyperlegible (SIL Open Font License 1.1, OFL.txt em assets/fonts) | Tipografia empacotada no aplicativo, sem download em tempo de execução (RNF05). |
+| **Notificações**           | flutter_local_notifications e timezone          | Lembretes locais de treino agendados no aparelho, sem servidor e sem conexão com a internet. |
 | **Qualidade**              | flutter analyze e flutter test                 | Análise estática e testes automatizados.                                    |
 | **Gestão e versionamento** | Git, GitHub e GitHub Projects                  | Código, README e quadro kanban por responsável.                             |
 | **Protótipo**              | HTML                                           | Referência visual e de textos das telas.                                    |
@@ -416,6 +416,7 @@ O registro de riscos é uma avaliação inicial do grupo e será revisado a cada
 | R10    | Conflitos de integração no repositório Git                                              | Média     | Média       | Média         | Usar uma ramificação por funcionalidade e revisar as alterações antes de mesclá-las.                                         |
 | R11    | Falhas de integridade no banco, como chaves estrangeiras desativadas ou carga duplicada | Baixa     | Alta        | Média         | Ativar as chaves estrangeiras em cada conexão, carregar por código estável e cobrir os repositórios com testes.              |
 | R12    | Diferenças de ambiente entre as máquinas dos integrantes                                | Média     | Média       | Média         | Fixar a versão do SDK no pubspec e executar flutter analyze e flutter test antes de integrar.                                |
+| R13    | Permissão de notificação negada ou bloqueio de agendamento pelo fabricante              | Média     | Média       | Média         | Informar quando a permissão for negada, orientar a ativação nas configurações e considerar que o agendamento pode variar conforme o fabricante. |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -491,6 +492,7 @@ A opção “ligar para o familiar”, prevista no RF04, é apenas uma alternati
 | RF13   | O sistema deve permitir a revisão dos erros, reapresentando os cenários em que o usuário teve desempenho inadequado.                                | Opcional       |
 | RF14   | O sistema deve aumentar a dificuldade progressivamente, com golpes mais sofisticados conforme o desempenho do usuário.                              | Opcional       |
 | RF18   | O usuário deve poder escolher a aparência do aplicativo entre os temas claro, escuro e alto contraste e ajustar o tamanho do texto em cinco níveis (normal, grande, muito grande, extra grande e máximo). | Implementado   |
+| RF19   | O sistema deve oferecer lembretes locais para treinar e retomar treinos incompletos, com frequência diária ou semanal, sem servidor e sem conexão com a internet. | Implementado   |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -530,7 +532,7 @@ Faixa etária e motivo de uso, quando informados, são opcionais, permanecem ape
 
 | **ID** | **Requisito**                                                                                                                                         | **Verificação**                                                 |
 |--------|-------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------|
-| RNF05  | Todo o conteúdo e o banco SQLite devem funcionar sem conexão com a internet, sem download de fontes, imagens ou outros recursos em tempo de execução. | Execução do aplicativo sem conexão, percorrendo todas as telas. |
+| RNF05  | Todo o conteúdo, o banco SQLite e os lembretes locais devem funcionar sem conexão com a internet, sem download de fontes, imagens ou outros recursos em tempo de execução. | Execução do aplicativo sem conexão, percorrendo todas as telas. |
 | RNF09  | O aplicativo deve funcionar em Android; o suporte a iOS é desejável, desde que não comprometa o prazo.                                                | Execução em emulador e em aparelho Android.                     |
 | RNF10  | A abertura do aplicativo e a troca de telas devem ocorrer sem travamentos perceptíveis em aparelhos de entrada.                                       | Observação nos testes em aparelho de entrada.                   |
 
@@ -566,6 +568,7 @@ As regras de negócio orientam a elaboração e a avaliação dos cenários e s�
 | **RN08** | A lista de cenários não deve revelar se um cenário é golpe ou comunicação legítima, nem usar o nome do tipo de golpe como título. Essa classificação só é revelada no resumo do cenário.                                                                                                                                                                                                                                                                                                                                                            |
 | **RN09** | O fluxo de cada cenário é linear: a sequência de etapas é a mesma qualquer que seja a escolha do usuário, e a consequência exibida descreve o que ocorreria na situação real.                                                                                                                                                                                                                                                                                                                                                                       |
 | **RN10** | Em cenário legítimo, a desconfiança excessiva (ignorar ou bloquear uma comunicação genuína sem confirmá-la) recebe 0 ou 1 ponto, sem ser marcada como crítica, e a opção adequada é confirmar por canal oficial antes de agir.                                                                                                                                                                                                                                                                                                                      |
+| **RN11** | Cada cenário tem de quatro a seis etapas.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -923,7 +926,7 @@ Níveis de navegação: Início; listas de Cenários, Histórico e Ajuda; e tela
 | **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |
 | **Resumo**           | Resultado do cenário, classificação, sinais de alerta ou motivo de ser confiável e orientação para a situação real; voltar à lista ou refazer. | RF06, RF10, RN01 e RN04        |
 | **Histórico**        | Desempenho por tipo de golpe e lista de tentativas concluídas, com resultado e data.                                                           | RF07 e RF08                    |
-| **Ajuda**            | Lista de consulta rápida e de ajustes de aparência e tamanho do texto.                                                                         | RF11, RF12 e RF18              |
+| **Ajuda**            | Lista de consulta rápida, ajustes de aparência e tamanho do texto e lembretes.                                                                 | RF11, RF12, RF18 e RF19        |
 | **Consulta rápida**  | Sinais comuns e orientações de ação por tipo de golpe (prioridade desejável).                                                                  | RF11                           |
 | **Aparência**        | Seleção do tema claro, escuro ou alto contraste.                                                                                                | RF18                           |
 | **Tamanho da fonte** | Seleção do tamanho do texto em cinco níveis.                                                                                                    | RF12                           |
@@ -1009,6 +1012,8 @@ O andamento será acompanhado no quadro kanban do GitHub Projects, organizado po
 ### 16.2 Controle de mudanças
 
 Mudanças de escopo só serão aceitas com acordo do grupo e avaliação do impacto no prazo. Alterações no modelo de dados exigirão a atualização do DER, do protótipo e do README, que permanece como fonte única de referência. Itens desejáveis e opcionais poderão ser cortados para preservar os requisitos essenciais.
+
+Em 21/11/2026, os lembretes locais (RF19), antes fora do escopo, passaram a ser implementados com notificações agendadas no próprio aparelho, sem servidor e sem conexão com a internet. O item 6 da seção 3.2 foi removido e os riscos e dependências correlatos foram atualizados (Quadros 9 e 10 e RNF05).
 
 ### 16.3 Encerramento
 
