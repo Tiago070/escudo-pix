@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "br.edu.ifgoiano.escudo_pix"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
