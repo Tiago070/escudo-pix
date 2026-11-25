@@ -216,6 +216,12 @@ class _LinhaCenario extends StatelessWidget {
               children: [
                 Row(
                   children: [
+                    Icon(
+                      Icons.chat_bubble_outline,
+                      size: 24,
+                      color: cores.secundario,
+                    ),
+                    const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         cenario.titulo,

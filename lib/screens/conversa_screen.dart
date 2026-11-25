@@ -68,6 +68,14 @@ class _ConversaScreenState extends State<ConversaScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
+                '💬 ${cenario.cenario.titulo}',
+                style: Theme.of(context)
+                    .textTheme
+                    .titleLarge
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 4),
+              Text(
                 'Etapa ${treino.numeroEtapa} de ${treino.totalEtapas}',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context)
@@ -126,44 +134,60 @@ class _MensagemEntrada extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cores = Theme.of(context).extension<AppThemeColors>()!;
-    final larguraMaxima = MediaQuery.sizeOf(context).width * 0.88;
+    final larguraMaxima = MediaQuery.sizeOf(context).width * 0.82;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 4, bottom: 4),
-          child: Text(
-            mensagem.remetente,
-            style: Theme.of(context).textTheme.bodyMedium
-                ?.copyWith(color: cores.secundario),
-          ),
-        ),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: larguraMaxima),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: cores.balaoEntrada,
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16),
-                  topRight: Radius.circular(16),
-                  bottomRight: Radius.circular(16),
-                  bottomLeft: Radius.circular(4),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 12,
-                ),
-                child: Text(mensagem.texto),
+    return Padding(
+      padding: const EdgeInsets.only(right: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 12, bottom: 4),
+            child: Text(
+              mensagem.remetente,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: cores.secundario,
+                fontWeight: FontWeight.bold,
               ),
             ),
           ),
-        ),
-      ],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CustomPaint(
+                size: const Size(8, 12),
+                painter: _CaudaBolhaPainter(
+                  cor: cores.balaoEntrada,
+                  entrada: true,
+                ),
+              ),
+              Flexible(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: larguraMaxima),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: cores.balaoEntrada,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(4),
+                        topRight: Radius.circular(16),
+                        bottomRight: Radius.circular(16),
+                        bottomLeft: Radius.circular(16),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      child: Text(mensagem.texto),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -176,30 +200,78 @@ class _MensagemSaida extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cores = Theme.of(context).extension<AppThemeColors>()!;
-    final larguraMaxima = MediaQuery.sizeOf(context).width * 0.88;
+    final larguraMaxima = MediaQuery.sizeOf(context).width * 0.82;
 
-    return Align(
-      alignment: Alignment.centerRight,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: larguraMaxima),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: cores.balaoSaida,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(16),
-              topRight: Radius.circular(16),
-              bottomLeft: Radius.circular(4),
-              bottomRight: Radius.circular(16),
+    return Padding(
+      padding: const EdgeInsets.only(left: 24),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Flexible(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: larguraMaxima),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: cores.balaoSaida,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    topRight: Radius.circular(4),
+                    bottomLeft: Radius.circular(16),
+                    bottomRight: Radius.circular(16),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 12,
+                  ),
+                  child: Text(opcao.texto),
+                ),
+              ),
             ),
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Text(opcao.texto),
+          CustomPaint(
+            size: const Size(8, 12),
+            painter: _CaudaBolhaPainter(
+              cor: cores.balaoSaida,
+              entrada: false,
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
+}
+
+class _CaudaBolhaPainter extends CustomPainter {
+  const _CaudaBolhaPainter({required this.cor, required this.entrada});
+
+  final Color cor;
+  final bool entrada;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = cor
+      ..style = PaintingStyle.fill;
+    final path = Path();
+    if (entrada) {
+      path.moveTo(size.width, 0);
+      path.lineTo(size.width, size.height);
+      path.lineTo(0, 0);
+    } else {
+      path.moveTo(0, 0);
+      path.lineTo(0, size.height);
+      path.lineTo(size.width, 0);
+    }
+    path.close();
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _CaudaBolhaPainter oldDelegate) =>
+      oldDelegate.cor != cor || oldDelegate.entrada != entrada;
 }
 
 class _BotaoOpcao extends StatelessWidget {

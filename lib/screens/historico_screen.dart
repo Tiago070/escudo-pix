@@ -88,22 +88,38 @@ class _HistoricoScreenState extends State<HistoricoScreen> {
             child: ListView(
               padding: const EdgeInsets.all(18),
               children: [
-                Text(
-                  'Seu histórico',
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineSmall
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                Row(
+                  children: [
+                    const Icon(Icons.history, size: 28),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Seu histórico',
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineSmall
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 _CartaoDesempenho(tipos: dados.desempenho),
                 const SizedBox(height: 24),
-                Text(
-                  'Treinos concluídos',
-                  style: Theme.of(context)
-                      .textTheme
-                      .titleLarge
-                      ?.copyWith(fontWeight: FontWeight.bold),
+                Row(
+                  children: [
+                    const Icon(Icons.check_circle_outline, size: 24),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Treinos concluídos',
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleLarge
+                            ?.copyWith(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 10),
                 if (dados.tentativas.isEmpty)
@@ -139,10 +155,18 @@ class _CartaoDesempenho extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              'Desempenho por tipo',
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                const Icon(Icons.bar_chart, size: 24),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Desempenho por tipo',
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             for (var indice = 0; indice < tipos.length; indice++) ...[
@@ -209,10 +233,18 @@ class _LinhaTentativa extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              tentativa.tituloCenario,
-              style: Theme.of(context).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.bold),
+            Row(
+              children: [
+                const Icon(Icons.chat_bubble_outline, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    tentativa.tituloCenario,
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 6),
             Text(tentativa.tema),

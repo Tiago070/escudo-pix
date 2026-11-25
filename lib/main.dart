@@ -15,10 +15,9 @@ import 'providers/fonte_provider.dart';
 import 'providers/lembrete_provider.dart';
 import 'providers/treino_provider.dart';
 import 'providers/usuario_provider.dart';
-import 'screens/ajuda_screen.dart';
-import 'screens/cenarios_screen.dart';
+import 'screens/consulta_rapida_screen.dart';
 import 'screens/erro_inicializacao_screen.dart';
-import 'screens/historico_screen.dart';
+import 'screens/navegacao_screen.dart';
 import 'screens/perfil_screen.dart';
 import 'services/lembrete_service.dart';
 import 'widgets/logo_escudo_pix.dart';
@@ -43,6 +42,7 @@ class ErroInicializacaoApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Escudo Pix',
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.claro,
       home: const ErroInicializacaoScreen(),
     );
@@ -219,22 +219,38 @@ class InicioScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  onPressed: () async {
-                    await Navigator.of(context).push<void>(
-                      MaterialPageRoute<void>(
-                        builder: (_) => const PerfilScreen(editar: true),
-                      ),
-                    );
-                  },
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size(48, 48),
+              Row(
+                children: [
+                  TextButton.icon(
+                    onPressed: () async {
+                      await Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ConsultaRapidaScreen(),
+                        ),
+                      );
+                    },
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    icon: const Icon(Icons.search),
+                    label: const Text('Consulta rápida'),
                   ),
-                  icon: const Icon(Icons.person),
-                  label: const Text('Perfil'),
-                ),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: () async {
+                      await Navigator.of(context).push<void>(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const PerfilScreen(editar: true),
+                        ),
+                      );
+                    },
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size(48, 48),
+                    ),
+                    icon: const Icon(Icons.person),
+                    label: const Text('Perfil'),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               const Center(child: LogoEscudoPix(altura: 120)),
@@ -267,7 +283,7 @@ class InicioScreen extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(context).push<void>(
                     MaterialPageRoute<void>(
-                      builder: (_) => const CenariosScreen(),
+                      builder: (_) => const NavegacaoScreen(indiceInicial: 0),
                     ),
                   );
                 },
@@ -286,36 +302,60 @@ class InicioScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Wrap(
+                alignment: WrapAlignment.center,
                 spacing: 12,
                 runSpacing: 12,
                 children: [
-                  OutlinedButton(
+                  OutlinedButton.icon(
                     onPressed: () {
                       Navigator.of(context).push<void>(
                         MaterialPageRoute<void>(
-                          builder: (_) => const HistoricoScreen(),
+                          builder: (_) =>
+                              const NavegacaoScreen(indiceInicial: 1),
                         ),
                       );
                     },
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 56),
                     ),
-                    child: const Text('Histórico'),
+                    icon: const Icon(Icons.history),
+                    label: const Text('Histórico'),
                   ),
-                  OutlinedButton(
+                  OutlinedButton.icon(
                     onPressed: () {
                       Navigator.of(context).push<void>(
                         MaterialPageRoute<void>(
-                          builder: (_) => const AjudaScreen(),
+                          builder: (_) =>
+                              const NavegacaoScreen(indiceInicial: 2),
                         ),
                       );
                     },
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size(0, 56),
                     ),
-                    child: const Text('Ajuda'),
+                    icon: const Icon(Icons.help_outline),
+                    label: const Text('Ajuda'),
                   ),
                 ],
+              ),
+              const SizedBox(height: 32),
+              Text(
+                'Autores',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: cores?.secundario,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Tiago Cardoso Ferreira\nFelipe Ramos Silva Reis\nLuanna Fernandes da Silva',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                  color: cores?.secundario,
+                  fontSize: 18,
+                ),
               ),
             ],
           ),

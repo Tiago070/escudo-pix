@@ -898,20 +898,24 @@ O protótipo de telas em HTML ilustra o aspecto e os textos do aplicativo. O flu
 flowchart LR
   P["Perfil<br/>(1ª execução)"] -->|"começar"| I["Início"]
   I -->|"perfil"| PE["Perfil<br/>(editar)"]
-  I -->|"treinar"| C["Cenários<br/>(lista)"]
-  I -->|"histórico"| H["Histórico<br/>(lista)"]
-  I -->|"ajuda"| A["Ajuda<br/>(lista)"]
+  I -->|"consulta rápida"| CR["Consulta rápida"]
+  I -->|"treinar / histórico / ajuda"| N["Menu inferior<br/>Cenários · Histórico · Ajuda"]
+  N --> C["Cenários<br/>(aba)"]
+  N --> H["Histórico<br/>(aba)"]
+  N --> A["Ajuda<br/>(aba)"]
   A --> T["Tamanho do texto"]
-  A --> CR["Consulta rápida"]
+  A --> AP["Aparência"]
+  A --> L["Lembretes"]
+  A --> CR
   C -->|"iniciar cenário"| CV["Conversa<br/>(uma etapa)"]
   CV -->|"escolher opção"| F["Feedback<br/>(da escolha)"]
   F -->|"próxima etapa"| CV
   F -->|"última etapa"| R["Resumo<br/>(do cenário)"]
-  R -->|"voltar à lista"| C
+  R -->|"voltar aos cenários"| C
   CV -.->|"sair do treino (RF15)"| C
 ```
 
-Níveis de navegação: Início; listas de Cenários, Histórico e Ajuda; e telas de um treino (RNF03).
+Níveis de navegação: Início; menu inferior com Cenários, Histórico e Ajuda; telas de detalhe/configuração; e telas de um treino (RNF03).
 
 *Fonte: Elaborado pelos autores (2026).*
 
@@ -920,7 +924,7 @@ Níveis de navegação: Início; listas de Cenários, Histórico e Ajuda; e tela
 | **Tela**             | **Conteúdo e comportamento**                                                                                                                   | **Requisitos**                 |
 |----------------------|------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|
 | **Perfil**           | Nome ou apelido e, de forma opcional, faixa etária e motivo de uso; exibida na primeira execução e acessível para edição pela tela inicial. Informa que os dados ficam no celular. | RF01, RF16 e RNF06             |
-| **Início**           | Saudação, acesso ao perfil e ações para treinar, ver o histórico e abrir a ajuda.                                                              | RF17                           |
+| **Início**           | Saudação, acesso à Consulta rápida e ao Perfil, ação principal para treinar e atalhos para Histórico e Ajuda.                                  | RF17                           |
 | **Cenários**         | Lista de cenários agrupados por tema neutro, sem indicar se são golpes ou comunicações legítimas.                                              | RF02, RF09 e RN08              |
 | **Conversa**         | Mensagens do cenário em formato de chat, opções de ação em ordem aleatória, indicação da etapa atual, aviso de treino e controle de saída.     | RF03, RF04, RF15, RN07 e RNF07 |
 | **Feedback**         | Classificação da opção escolhida (por ícone e texto, além da cor), consequência e explicação; botão para continuar ou ver o resumo.            | RF05, RN02 e RNF01             |

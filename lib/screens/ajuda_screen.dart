@@ -18,6 +18,7 @@ class AjudaScreen extends StatelessWidget {
           padding: const EdgeInsets.all(18),
           children: [
             LinhaNavegacao(
+              icone: Icons.search,
               titulo: 'Consulta rápida',
               subtitulo: 'Sinais de alerta e o que fazer, por tipo de golpe',
               onTap: () {
@@ -30,6 +31,7 @@ class AjudaScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             LinhaNavegacao(
+              icone: Icons.format_size,
               titulo: 'Tamanho do texto',
               subtitulo: 'Escolha o tamanho que for melhor para você',
               onTap: () {
@@ -42,6 +44,7 @@ class AjudaScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             LinhaNavegacao(
+              icone: Icons.contrast,
               titulo: 'Aparência',
               subtitulo: 'Claro, escuro ou alto contraste',
               onTap: () {
@@ -54,6 +57,7 @@ class AjudaScreen extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             LinhaNavegacao(
+              icone: Icons.notifications_outlined,
               titulo: 'Lembretes',
               subtitulo: 'Avisos para treinar e terminar cenários',
               onTap: () {

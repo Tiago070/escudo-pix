@@ -7,11 +7,13 @@ class LinhaNavegacao extends StatelessWidget {
     super.key,
     required this.titulo,
     this.subtitulo,
+    this.icone,
     required this.onTap,
   });
 
   final String titulo;
   final String? subtitulo;
+  final IconData? icone;
   final VoidCallback onTap;
 
   @override
@@ -29,6 +31,10 @@ class LinhaNavegacao extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             child: Row(
               children: [
+                if (icone != null) ...[
+                  Icon(icone, size: 28, color: cores.secundario),
+                  const SizedBox(width: 12),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
