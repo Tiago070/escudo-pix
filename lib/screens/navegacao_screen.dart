@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'ajuda_screen.dart';
 import 'cenarios_screen.dart';
@@ -15,11 +15,12 @@ class NavegacaoScreen extends StatefulWidget {
 
 class _NavegacaoScreenState extends State<NavegacaoScreen> {
   late int _indiceAtual;
+  int _versaoHistorico = 0;
 
-  static const _telas = <Widget>[
-    CenariosScreen(),
-    HistoricoScreen(),
-    AjudaScreen(),
+  List<Widget> get _telas => [
+    const CenariosScreen(),
+    HistoricoScreen(key: ValueKey(_versaoHistorico)),
+    const AjudaScreen(),
   ];
 
   @override
@@ -39,6 +40,9 @@ class _NavegacaoScreenState extends State<NavegacaoScreen> {
         selectedIndex: _indiceAtual,
         onDestinationSelected: (indice) {
           setState(() {
+            if (indice == 1) {
+              _versaoHistorico++;
+            }
             _indiceAtual = indice;
           });
         },

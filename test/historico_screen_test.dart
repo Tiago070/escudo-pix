@@ -1,7 +1,12 @@
 import 'package:escudo_pix/core/app_theme.dart';
+import 'package:escudo_pix/data/cenario_repository.dart';
 import 'package:escudo_pix/data/historico_repository.dart';
 import 'package:escudo_pix/data/tentativa_repository.dart';
+import 'package:escudo_pix/data/usuario_repository.dart';
 import 'package:escudo_pix/screens/historico_screen.dart';
+import 'package:escudo_pix/screens/navegacao_screen.dart';
+import 'package:escudo_pix/providers/treino_provider.dart';
+import 'package:escudo_pix/providers/usuario_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -143,6 +148,77 @@ void main() {
       findsOneWidget,
     );
   }, semanticsEnabled: true);
+
+  testWidgets('atualiza ao abrir a aba Histórico novamente', (tester) async {
+    _configurarTela(tester);
+    late final Database banco;
+    await tester.runAsync(() async {
+      banco = await _criarBanco();
+    });
+    addTearDown(banco.close);
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<Database>.value(value: banco),
+          ChangeNotifierProvider(
+            create: (_) => UsuarioProvider(UsuarioRepository(banco)),
+          ),
+          ChangeNotifierProvider(
+            create: (_) => TreinoProvider(
+              CenarioRepository(banco),
+              TentativaRepository(banco),
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light,
+          home: const NavegacaoScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('Histórico'));
+    await tester.pump();
+    for (
+      var tentativa = 0;
+      tentativa < 40 &&
+          find
+              .text(
+                'Você ainda não concluiu nenhum treino. Escolha um cenário '
+                'na aba Cenários.',
+              )
+              .evaluate()
+              .isEmpty;
+      tentativa++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 25));
+    }
+
+    await tester.tap(find.text('Cenários'));
+    await tester.pump();
+
+    await tester.runAsync(() => _concluirTentativa(banco));
+    await tester.tap(find.text('Histórico'));
+    await tester.pump();
+    for (
+      var tentativa = 0;
+      tentativa < 40 && find.text('100% dos pontos').evaluate().isEmpty;
+      tentativa++
+    ) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 25));
+    }
+
+    expect(find.text('Uma mensagem inesperada'), findsOneWidget);
+    expect(find.text('100% dos pontos'), findsOneWidget);
+  });
 
   testWidgets('não apresenta overflow com texto ampliado', (tester) async {
     _configurarTela(tester, escalaTexto: 1.5);
