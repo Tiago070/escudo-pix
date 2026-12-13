@@ -15,17 +15,11 @@ Ceres - GO, 2026
 
 ## Estado atual
 
-*Atualizado em 12/11/2026 (fechamento da S3).*
+*Atualizado em 13/12/2026.*
 
-**Concluído:** estrutura Flutter em camadas, tema acessível alinhado ao protótipo, banco SQLite com nove tabelas, carga inicial por JSON, repositórios de usuário, cenário, tentativa e histórico, regra RN04 em função pura, providers de usuário e de treino, telas Perfil, Cenários, Conversa, Feedback e Resumo, saída do treino com confirmação (RF15), seis cenários em `assets/cenarios.json` (quatro golpes e dois legítimos) e testes automatizados de dados, regra e fluxo completo do treino.
+**Concluído:** o aplicativo ficou pronto e funcional e foi apresentado na disciplina. Inclui estrutura Flutter em camadas, tema acessível alinhado ao protótipo, banco SQLite com nove tabelas e carga inicial por JSON, seis cenários de treino (quatro golpes e dois legítimos), regra de resultado RN04 em função pura, telas de Perfil, Cenários, Conversa, Feedback, Resumo, Histórico, Consulta rápida, Lembretes, Ajuda, Aparência e Tamanho da fonte, e testes automatizados de dados, regra e fluxo completo do treino.
 
-**Em andamento (S4):** tela Histórico com desempenho por tipo de golpe, revisão cruzada dos cenários e levantamento das fontes dos cenários de benefício e de cobrança.
-
-**Pendente:** consulta rápida, ajuste de fonte, verificação de acessibilidade e teste com pessoas idosas (S5); versão final (S6). Os cenários de reserva (falso parente com acidente e fatura de energia) só entram se o prazo permitir.
-
-**Pendências em aberto:** P2 (responsáveis pela redação e revisão dos cenários), P3 (três pessoas idosas para o teste), P4 (atualização do DER e do protótipo) e P6 (limites da RN04).
-
-**Mudança de responsabilidades:** a partir da S3, Tiago e Felipe trocaram de frente (ver seção 7.1).
+**Não realizado:** o teste com pessoas idosas não aconteceu dentro do prazo da disciplina. É o próximo passo natural para validar o aplicativo com o público para o qual ele foi pensado.
 
 ---
 
